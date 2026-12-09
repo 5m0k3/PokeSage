@@ -1,0 +1,6 @@
+#!/bin/sh
+# util-linux setsid forks when its caller leads a process group, and the wrapper exits at once: on the R13 box
+# (2026-12-07) `$!` was then a dead pid while vLLM ran on. The fake always forks, the case that broke serve.sh.
+exec python3 -c 'import os, sys
+if os.fork(): sys.exit(0)
+os.setsid(); os.execvp(sys.argv[1], sys.argv[1:])' "$@"

@@ -1,0 +1,1158 @@
+{
+  "source": "pokeapi",
+  "snapshot": "2026-10-20",
+  "created_at": "2026-10-21T07:23:07+00:00",
+  "licence": "BSD-3-Clause (code); data compiled from the games, see repo README",
+  "upstream": {
+    "repo": "https://github.com/PokeAPI/pokeapi.git",
+    "ref": "e2710d30d14b3f4dc6a02a4a71e8619cd835b7ff",
+    "commit": "e2710d30d14b3f4dc6a02a4a71e8619cd835b7ff",
+    "commit_date": "2026-10-20T02:48:03+02:00"
+  },
+  "config": {
+    "enabled": true,
+    "repo": "https://github.com/PokeAPI/pokeapi.git",
+    "ref": "e2710d30d14b3f4dc6a02a4a71e8619cd835b7ff",
+    "paths": [
+      "data/v2/csv"
+    ],
+    "licence": "BSD-3-Clause (code); data compiled from the games, see repo README",
+    "kinds": [],
+    "gens": []
+  },
+  "stats": {
+    "csv_files": 187
+  },
+  "totals": {
+    "files": 187,
+    "bytes": 41658536
+  },
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-15.8.1-arm64-arm-64bit"
+  },
+  "files": [
+    {
+      "path": "csv/abilities.csv",
+      "bytes": 7074,
+      "sha256": "74c3588ad48e08e54ff01f432899a4028c3e91508bbd53201df85e1f6b9e9ef3",
+      "records": 374
+    },
+    {
+      "path": "csv/ability_changelog.csv",
+      "bytes": 469,
+      "sha256": "ed7a66329078ef29185549d3e0476bc088de6cef0c1413aeb87403ad8badad66",
+      "records": 52
+    },
+    {
+      "path": "csv/ability_changelog_prose.csv",
+      "bytes": 20809,
+      "sha256": "a036a66d6de48bc13343072313f2dde76bf854f97543857e1ebb3d3ddae40062",
+      "records": 156
+    },
+    {
+      "path": "csv/ability_flavor_text.csv",
+      "bytes": 1261989,
+      "sha256": "5ab2165547dce3897b1d88e654f0159511680b1d84f93fd4f265752b66904adb",
+      "records": 16450
+    },
+    {
+      "path": "csv/ability_names.csv",
+      "bytes": 65239,
+      "sha256": "8acb80c42210f86ae747dc3347b060d69cd2574a9dbfaf74774ae632ca6348da",
+      "records": 3499
+    },
+    {
+      "path": "csv/ability_prose.csv",
+      "bytes": 268690,
+      "sha256": "8547ffe366f48145796e14ed1848042d838c7273340a84c107fac755367cbb22",
+      "records": 810
+    },
+    {
+      "path": "csv/berries.csv",
+      "bytes": 1986,
+      "sha256": "921167a249604e8fb3e70a01300205e497499614f3d2b0e0638e15b75572db2c",
+      "records": 68
+    },
+    {
+      "path": "csv/berry_firmness.csv",
+      "bytes": 65,
+      "sha256": "7a9f6f6fd5f2376139f3fed41fc1397022bd753b32921f304bbb97d2c35e7d5f",
+      "records": 5
+    },
+    {
+      "path": "csv/berry_firmness_names.csv",
+      "bytes": 558,
+      "sha256": "2a8bdf80e2a35880712a1e580457ace4d20858c4b4cee9c36599ecc44f6d8647",
+      "records": 35
+    },
+    {
+      "path": "csv/berry_flavors.csv",
+      "bytes": 2371,
+      "sha256": "10f624c523293bed54760bae40da62872890cd5447e847cfded2f44e3727f7d2",
+      "records": 320
+    },
+    {
+      "path": "csv/characteristic_text.csv",
+      "bytes": 8660,
+      "sha256": "bfccf59fdb4e0448ccb65adde58ed89fab83e582a523095c0a06a053e37dfcc7",
+      "records": 330
+    },
+    {
+      "path": "csv/characteristics.csv",
+      "bytes": 223,
+      "sha256": "2a4557f2535407900b9d005a418b1a483e3d111bd6249d5abaafb437a8bae993",
+      "records": 30
+    },
+    {
+      "path": "csv/conquest_episode_names.csv",
+      "bytes": 3194,
+      "sha256": "81bac7bbccb9a1b6b4fa404f1d70c3cbe076ba40bd955a309d1d3128c0421068",
+      "records": 114
+    },
+    {
+      "path": "csv/conquest_episode_warriors.csv",
+      "bytes": 241,
+      "sha256": "47fc3ab4dfd8548ff0dc9bdc162fe676171521e0f28525d831796c481cf9115b",
+      "records": 40
+    },
+    {
+      "path": "csv/conquest_episodes.csv",
+      "bytes": 913,
+      "sha256": "f0b1336be21c67d8ef525c0cfe0b580a2636b0c472598942081a9bb9a0a2cb1d",
+      "records": 38
+    },
+    {
+      "path": "csv/conquest_kingdom_names.csv",
+      "bytes": 245,
+      "sha256": "b3d2c5e17a722b1ba4a28f4c113ebc4f57fce07525d38dc2add57e909673c384",
+      "records": 17
+    },
+    {
+      "path": "csv/conquest_kingdoms.csv",
+      "bytes": 241,
+      "sha256": "798396906b5e0439929b02597ca3a7907829c178afc13550f3b8a899644b88ff",
+      "records": 17
+    },
+    {
+      "path": "csv/conquest_max_links.csv",
+      "bytes": 495992,
+      "sha256": "d193783971f54948d171b64519557882b10ccdee96fc991169ec32e873ba5468",
+      "records": 48400
+    },
+    {
+      "path": "csv/conquest_move_data.csv",
+      "bytes": 2357,
+      "sha256": "f7a805ef6cb8751dcceffe5d49d20d27926f8e264de173e755dffa95023c208c",
+      "records": 123
+    },
+    {
+      "path": "csv/conquest_move_displacement_prose.csv",
+      "bytes": 1257,
+      "sha256": "fab8acd10f102410ead7c58915d14907e018d1149f933ffc8170f78804517f96",
+      "records": 5
+    },
+    {
+      "path": "csv/conquest_move_displacements.csv",
+      "bytes": 108,
+      "sha256": "21501e8b87391be944ae3e35c2fa1d59de71a61aee5d98a6a8454e1153de1b86",
+      "records": 5
+    },
+    {
+      "path": "csv/conquest_move_effect_prose.csv",
+      "bytes": 8302,
+      "sha256": "65bb9e134aa8fee08c401c97f75aad06f7973922d544e11de9d6f93eea3c02f9",
+      "records": 51
+    },
+    {
+      "path": "csv/conquest_move_effects.csv",
+      "bytes": 147,
+      "sha256": "5f84afde41470c955608f6c09e5f3a69f5a77c454f50d5cc4ff12aa5e277adac",
+      "records": 51
+    },
+    {
+      "path": "csv/conquest_move_range_prose.csv",
+      "bytes": 1864,
+      "sha256": "2d85d6736c2264b8226dc4830919e9b8a458e1e0432e4c8684d07c51bacd2834",
+      "records": 21
+    },
+    {
+      "path": "csv/conquest_move_ranges.csv",
+      "bytes": 354,
+      "sha256": "9336342762687ae37fbe670f4770485ead11552f5d9562dfb41ed486f7d72533",
+      "records": 21
+    },
+    {
+      "path": "csv/conquest_pokemon_abilities.csv",
+      "bytes": 6188,
+      "sha256": "002a0c21858aac4a95c7bccf4fe65321099e14be31e4f6a12880bed9c7a5499c",
+      "records": 560
+    },
+    {
+      "path": "csv/conquest_pokemon_evolution.csv",
+      "bytes": 1815,
+      "sha256": "8c1ce9e28ced9b42cc582124f591249a05ce802f1de9df39276de5dae9274d16",
+      "records": 113
+    },
+    {
+      "path": "csv/conquest_pokemon_moves.csv",
+      "bytes": 1531,
+      "sha256": "835ee6fc863b5a7a2441b30a20977eff50ff47dad06224deb31bc16d4a1b855e",
+      "records": 200
+    },
+    {
+      "path": "csv/conquest_pokemon_stats.csv",
+      "bytes": 9398,
+      "sha256": "528a93e946d6bb36b97ec015edbb069d93ecd97788c3e35127597b57ff5ae3b0",
+      "records": 1000
+    },
+    {
+      "path": "csv/conquest_stat_names.csv",
+      "bytes": 241,
+      "sha256": "0b2266a4df0ce91ba1f1a1dfff7c3075af7c3a205c6a5e19b574538d47e5bae9",
+      "records": 18
+    },
+    {
+      "path": "csv/conquest_stats.csv",
+      "bytes": 83,
+      "sha256": "ee052dbaadf95061b392dd280013d677d380194931f78604d6fd516d8e2436f7",
+      "records": 6
+    },
+    {
+      "path": "csv/conquest_transformation_pokemon.csv",
+      "bytes": 629,
+      "sha256": "48f5aa04b183569feb005efa1f2c5d018ac73838a478e82d30551bcdf6c8f0d0",
+      "records": 89
+    },
+    {
+      "path": "csv/conquest_transformation_warriors.csv",
+      "bytes": 78,
+      "sha256": "b4903fb22a239688e56d1ce19c6d3043af2b5497506b4085188e2e40258ad54b",
+      "records": 7
+    },
+    {
+      "path": "csv/conquest_warrior_archetypes.csv",
+      "bytes": 425,
+      "sha256": "f543b232347a65c032b83f6db307e8fbad722c4be29b4942bc99cb961776944f",
+      "records": 30
+    },
+    {
+      "path": "csv/conquest_warrior_names.csv",
+      "bytes": 2775,
+      "sha256": "1272e2be78363ff7fa95f9a5ac51490dd76d0639053699fe0d97d4a9bab0d1d9",
+      "records": 201
+    },
+    {
+      "path": "csv/conquest_warrior_rank_stat_map.csv",
+      "bytes": 8078,
+      "sha256": "dae021563256954a2f8b3ada3cfe9f1b16167d6a132056ea06d43ee79c19a4f1",
+      "records": 968
+    },
+    {
+      "path": "csv/conquest_warrior_ranks.csv",
+      "bytes": 2820,
+      "sha256": "7f0df2c680d148399d794add957b46548cd9627f11cf6b8225039d5c95c4e113",
+      "records": 242
+    },
+    {
+      "path": "csv/conquest_warrior_skill_names.csv",
+      "bytes": 959,
+      "sha256": "795591974190687b5fc25af7ff83e32c667ad2e67c466084d1c87a9081533290",
+      "records": 63
+    },
+    {
+      "path": "csv/conquest_warrior_skills.csv",
+      "bytes": 813,
+      "sha256": "5a4a14a444f8ef824421f2ae21cd4dd502643b6ae4bc83bc3cec47772b2dede1",
+      "records": 63
+    },
+    {
+      "path": "csv/conquest_warrior_specialties.csv",
+      "bytes": 2378,
+      "sha256": "c0189c93e348a9df93ede49ec90b2764b7ce1be2b284ac5c0051293559973856",
+      "records": 297
+    },
+    {
+      "path": "csv/conquest_warrior_stat_names.csv",
+      "bytes": 86,
+      "sha256": "a547064535a56ad5d117db01ffe7b253b31c65122505fb55ab507004f5abf9d8",
+      "records": 4
+    },
+    {
+      "path": "csv/conquest_warrior_stats.csv",
+      "bytes": 53,
+      "sha256": "dbebd583f97df2a223e0ff0b8446f5e4891a8f0d44cf0877d4c2ebe7a9f0822b",
+      "records": 4
+    },
+    {
+      "path": "csv/conquest_warrior_transformation.csv",
+      "bytes": 810,
+      "sha256": "a1e0d35609088b03f0b6da5e47ac7796ca7a057124dedbfb457a1a0d0c2d681c",
+      "records": 41
+    },
+    {
+      "path": "csv/conquest_warriors.csv",
+      "bytes": 3206,
+      "sha256": "29038c4df4391053b6ece2b09a672fae34e7586cdc3a793fc3535767c685aac8",
+      "records": 201
+    },
+    {
+      "path": "csv/contest_combos.csv",
+      "bytes": 1735,
+      "sha256": "9a7694c381c37c2cc0d1322d11c19937317f79db335527ecbeea1f31ec010c4c",
+      "records": 235
+    },
+    {
+      "path": "csv/contest_effect_prose.csv",
+      "bytes": 9844,
+      "sha256": "e7e76922945820a772191a29c50a6f90f8a8ef6a3fc884ee35d9b9ccc51b3ed4",
+      "records": 66
+    },
+    {
+      "path": "csv/contest_effects.csv",
+      "bytes": 236,
+      "sha256": "c9c1bb12f783a85d2a0efcd78cbfc3a542e8593b48da30364f746eb1fa0e8172",
+      "records": 33
+    },
+    {
+      "path": "csv/contest_type_names.csv",
+      "bytes": 638,
+      "sha256": "6475238aa83d0f37e7457466531035496b2d97d5e59c703fd46ab4f29d7e4d03",
+      "records": 25
+    },
+    {
+      "path": "csv/contest_types.csv",
+      "bytes": 53,
+      "sha256": "44574724cb7aa862fadd4078ff9b65d933ce9d525a51be70fb4a1e0821eff43f",
+      "records": 5
+    },
+    {
+      "path": "csv/currencies.csv",
+      "bytes": 285,
+      "sha256": "e68cc6a2dacd9f1283406299345b8be2dda3b8ae40e152f4949198c87dac4f9d",
+      "records": 19
+    },
+    {
+      "path": "csv/currency_names.csv",
+      "bytes": 347,
+      "sha256": "4fc6b1258037a00cee86df2805430f461044097292c4b750c119af2720f64236",
+      "records": 19
+    },
+    {
+      "path": "csv/egg_group_prose.csv",
+      "bytes": 2041,
+      "sha256": "c5aab1da36e3c225b04613a778ffe9796b0e9e7825ef73849a0733379001b6a9",
+      "records": 150
+    },
+    {
+      "path": "csv/egg_groups.csv",
+      "bytes": 163,
+      "sha256": "71c825ac27eab7a08d8d42d2c9726276f167e3f6a22d4747598c6838c8d9680e",
+      "records": 15
+    },
+    {
+      "path": "csv/encounter_condition_prose.csv",
+      "bytes": 1261,
+      "sha256": "bd2823b613b2ab6cec6ac19f7c489784959afe2295fc5968dde33802826fe69d",
+      "records": 50
+    },
+    {
+      "path": "csv/encounter_condition_value_map.csv",
+      "bytes": 1122337,
+      "sha256": "e7e566eb07f53aab34065869a245359cc8c0313ca97872de5fd07d1867a46c7a",
+      "records": 112031
+    },
+    {
+      "path": "csv/encounter_condition_value_prose.csv",
+      "bytes": 18943,
+      "sha256": "4e8c6d1bdc98dc6bf5b9502a4faec0e5681537527f99993c2e7f4be59563741b",
+      "records": 483
+    },
+    {
+      "path": "csv/encounter_condition_values.csv",
+      "bytes": 11345,
+      "sha256": "f55fc7c4b4d821631695ff30d74f34b2122859c412d29b98d4d973cb6d2df902",
+      "records": 361
+    },
+    {
+      "path": "csv/encounter_conditions.csv",
+      "bytes": 455,
+      "sha256": "489a58710644df3daef44e86227fba98ecfe9fc4349e86901997f9d9b20c8a18",
+      "records": 30
+    },
+    {
+      "path": "csv/encounter_method_prose.csv",
+      "bytes": 6337,
+      "sha256": "5d5b524683444c8fb603276605a673c0f6be3ddfcc143c8326a962563f2a0125",
+      "records": 149
+    },
+    {
+      "path": "csv/encounter_methods.csv",
+      "bytes": 1299,
+      "sha256": "99327ac41c463b8bcca18d04b56cad3d5532fec70dd7eb869b9ca650a007e291",
+      "records": 66
+    },
+    {
+      "path": "csv/encounter_pokemon_details.csv",
+      "bytes": 1948,
+      "sha256": "93b6cec7907b97c0809095fd5d6bea1cbe4f72698936366811138bf8edf36fba",
+      "records": 145
+    },
+    {
+      "path": "csv/encounter_slots.csv",
+      "bytes": 57659,
+      "sha256": "597dc58df2b0a2c64cedce6d6a2a08feeecbd1cf860bdf926cd27f119417d87a",
+      "records": 3809
+    },
+    {
+      "path": "csv/encounters.csv",
+      "bytes": 3172057,
+      "sha256": "93ba8853ac871719d230a6406c91f8418754fdc773f2f4b9f476007f743b4955",
+      "records": 117127
+    },
+    {
+      "path": "csv/evolution_chains.csv",
+      "bytes": 2643,
+      "sha256": "5159f0481eaa786f2b08e58356bcc6271e0982dceeb69746aaac4637d5a47125",
+      "records": 540
+    },
+    {
+      "path": "csv/evolution_trigger_prose.csv",
+      "bytes": 1374,
+      "sha256": "991e90e89d8f72ee78fd27eaa9d444caf9deff128a4030c5f55be9d155f83f39",
+      "records": 40
+    },
+    {
+      "path": "csv/evolution_triggers.csv",
+      "bytes": 304,
+      "sha256": "fb4b055fdb022eab3110147de669ae243c5497559257ad1f370c929ab6309a8c",
+      "records": 18
+    },
+    {
+      "path": "csv/evolution_variable_prose.csv",
+      "bytes": 2547,
+      "sha256": "afec0c856d2087f3427dba235ea0ac6cc63a6b3684fed34c9ade5a8167369a7e",
+      "records": 8
+    },
+    {
+      "path": "csv/evolution_variables.csv",
+      "bytes": 234,
+      "sha256": "06285983acd7036523a05f8b90d4e01d2a49a2a7222586e920acc74dc509e12b",
+      "records": 4
+    },
+    {
+      "path": "csv/experience.csv",
+      "bytes": 6713,
+      "sha256": "246d5d215bb90ee47206b57bfb9d9f639f73080ee8e99147382814e44e4f417b",
+      "records": 600
+    },
+    {
+      "path": "csv/genders.csv",
+      "bytes": 43,
+      "sha256": "8073fb3647ff98f0c6349539f4232ee4b66c1a31b9540657f33cf10044032d68",
+      "records": 3
+    },
+    {
+      "path": "csv/generation_names.csv",
+      "bytes": 1717,
+      "sha256": "cc9a12f1952b3ecc58a38c909f3488abd65bf19a9589c16ce61e39bc736c9231",
+      "records": 90
+    },
+    {
+      "path": "csv/generations.csv",
+      "bytes": 194,
+      "sha256": "d39634465251f1334aa0389b5adc4b4f2754eaec61f305fceb9432a3d4c96748",
+      "records": 9
+    },
+    {
+      "path": "csv/growth_rate_prose.csv",
+      "bytes": 309,
+      "sha256": "48d724cc9c53a6f56c97ab2fafddcc30c08a8b89b2fe2050e82950f297706dbb",
+      "records": 18
+    },
+    {
+      "path": "csv/growth_rates.csv",
+      "bytes": 879,
+      "sha256": "2691fea161441ce97085d70c0f466c0329a9a5a587a9797bb3b757da0e8090d0",
+      "records": 6
+    },
+    {
+      "path": "csv/item_categories.csv",
+      "bytes": 922,
+      "sha256": "8bfcaaf1dfe45d33a8cc374a602f2424e1c37ad68bab222f090cd95c691660d7",
+      "records": 54
+    },
+    {
+      "path": "csv/item_category_prose.csv",
+      "bytes": 2025,
+      "sha256": "781fb35227811efed1f82a4478e01fe62587adaeab5acecbda42d250e83ec0e0",
+      "records": 108
+    },
+    {
+      "path": "csv/item_flag_map.csv",
+      "bytes": 3347,
+      "sha256": "95f94c17edbd2f7f429f490ea04b20c50aeba337ea6a4bc65080ed5f1c62b3cd",
+      "records": 615
+    },
+    {
+      "path": "csv/item_flag_prose.csv",
+      "bytes": 789,
+      "sha256": "e76d2357621e88b31a102300049710621cb7ebf7fb06c5d84d437a5844b62a06",
+      "records": 16
+    },
+    {
+      "path": "csv/item_flags.csv",
+      "bytes": 139,
+      "sha256": "ac9f0fe5376b9a6b3cba23688866221149354dd761d182092aa7fdee5d312985",
+      "records": 8
+    },
+    {
+      "path": "csv/item_flavor_summaries.csv",
+      "bytes": 41,
+      "sha256": "94315af59d9079ec4913a4757320a646145bfb8ab08da887b3d2e4445f8d9fec",
+      "records": 0
+    },
+    {
+      "path": "csv/item_flavor_text.csv",
+      "bytes": 6281294,
+      "sha256": "f85281c97e4a423fb6ae673a3d2cfab116ac2e7bb9fcdecfb43ac8b1e1fb8676",
+      "records": 57507
+    },
+    {
+      "path": "csv/item_fling_effect_prose.csv",
+      "bytes": 577,
+      "sha256": "473a0c9675b6acad2f09a58cf3b2143f0c82b345faa4ee7869930a56be8ad5b5",
+      "records": 14
+    },
+    {
+      "path": "csv/item_fling_effects.csv",
+      "bytes": 94,
+      "sha256": "e6e32de53269b97af9118698f0b79ed1dd0b459dcffe35cd9675ebcf8a97f4a7",
+      "records": 7
+    },
+    {
+      "path": "csv/item_game_indices.csv",
+      "bytes": 75060,
+      "sha256": "ad7576a23dea4e136ea887f5f04b680abc4f72131812fa011bdddeb54760c653",
+      "records": 7296
+    },
+    {
+      "path": "csv/item_names.csv",
+      "bytes": 498452,
+      "sha256": "c4ad0b446e395c378d8ba75d6900f051cc9ebb99431d4000adeac35f492852f0",
+      "records": 23554
+    },
+    {
+      "path": "csv/item_pocket_names.csv",
+      "bytes": 745,
+      "sha256": "3a7d5366d4749efbe24ae7d1b110aabcd18f528af660f4ef223c2999bb7cb48e",
+      "records": 48
+    },
+    {
+      "path": "csv/item_pockets.csv",
+      "bytes": 87,
+      "sha256": "8ba8329ca4a72fca13df87cebe1b67ea389ed61ac856d2c9b8073e6bd077aff4",
+      "records": 8
+    },
+    {
+      "path": "csv/item_prices.csv",
+      "bytes": 4439,
+      "sha256": "a4c9e2165600959edd5c7c91df7e2747b0244556f9eff6f96b2b27d1c3647ea5",
+      "records": 291
+    },
+    {
+      "path": "csv/item_prose.csv",
+      "bytes": 342317,
+      "sha256": "510fc4a9e58951dcaacf156d4cc6655dce1b173dcaea45495a29f6f343076373",
+      "records": 1910
+    },
+    {
+      "path": "csv/items.csv",
+      "bytes": 59564,
+      "sha256": "f08cd6dc30b447cb91cbe9232c79052e8521f32f6105bb1489b5bfabf4ca3241",
+      "records": 2223
+    },
+    {
+      "path": "csv/language_names.csv",
+      "bytes": 2475,
+      "sha256": "9695321f11df7851a583497892ac7411fc014e6900f4739ad86929b768af9af5",
+      "records": 123
+    },
+    {
+      "path": "csv/languages.csv",
+      "bytes": 291,
+      "sha256": "fbb60019a6a461783d5671a995d5f590db61792a273e90faa0ed630d102a19b8",
+      "records": 14
+    },
+    {
+      "path": "csv/location_area_encounter_rates.csv",
+      "bytes": 44948,
+      "sha256": "a633bc92028683619d6e2c2b4247b75f6dbfc4316668e65c00d82e87a7ae20c7",
+      "records": 3913
+    },
+    {
+      "path": "csv/location_area_prose.csv",
+      "bytes": 88721,
+      "sha256": "b98b41b439b68c418199b07b518ce99c2193828ecbedfb0bf2742b77aef70582",
+      "records": 3210
+    },
+    {
+      "path": "csv/location_areas.csv",
+      "bytes": 26734,
+      "sha256": "4706b96842166a44ca619da0add34c212088669270a478d9e84bc78e9f581840",
+      "records": 1539
+    },
+    {
+      "path": "csv/location_game_indices.csv",
+      "bytes": 13761,
+      "sha256": "3a3e6795f037fd785690208297bc5433d60652c167785c3816892fcdb40601f7",
+      "records": 1417
+    },
+    {
+      "path": "csv/location_names.csv",
+      "bytes": 116637,
+      "sha256": "4f901da13ab1fcd4cfeee99dd653652c2bd10afe21739f47a99ee906a99a004e",
+      "records": 5252
+    },
+    {
+      "path": "csv/locations.csv",
+      "bytes": 23389,
+      "sha256": "2af5d6a1151d5ae402f9da1d5513bc1c7437795e69b140787c7aab3f6ed7eaa3",
+      "records": 1104
+    },
+    {
+      "path": "csv/machines.csv",
+      "bytes": 32831,
+      "sha256": "f9df7faaf0a60896fa344abd2b639f83f79c2a24e1fd4bb3560ca7da76e9a6ad",
+      "records": 2372
+    },
+    {
+      "path": "csv/move_battle_style_prose.csv",
+      "bytes": 119,
+      "sha256": "c34e7341ef3b4124e89c59664edb9b3c16842bb6c890ad2a491cbfff8597f0a6",
+      "records": 6
+    },
+    {
+      "path": "csv/move_battle_styles.csv",
+      "bytes": 43,
+      "sha256": "d6247c3cde2de4c8059ade38b571b1a8b0cc8bfc816f46c655ed79039c890445",
+      "records": 3
+    },
+    {
+      "path": "csv/move_changelog.csv",
+      "bytes": 3475,
+      "sha256": "86c1511f6a0e29dcc5a885c5b8f125ffd502afbec9f69c7f2b85a3e0e8b001f8",
+      "records": 198
+    },
+    {
+      "path": "csv/move_damage_class_prose.csv",
+      "bytes": 1415,
+      "sha256": "f890c70036dd5390964fd671146cc78e8781b5e9d55740bc584ab216a74d9fcb",
+      "records": 24
+    },
+    {
+      "path": "csv/move_damage_classes.csv",
+      "bytes": 44,
+      "sha256": "b7101ceca4dff152537a2fb5c439ca4030b05f86442c643812c0b7b6ccf16f1b",
+      "records": 3
+    },
+    {
+      "path": "csv/move_effect_changelog.csv",
+      "bytes": 282,
+      "sha256": "b91d0ce3565c86e7592a528643c613c862d3247efeb5d20faa75d03381a84fab",
+      "records": 28
+    },
+    {
+      "path": "csv/move_effect_changelog_prose.csv",
+      "bytes": 4922,
+      "sha256": "d59e545768510ff4659550de6a12ddd414c3fe4d8b9749f4b5dd36877b7d4dfc",
+      "records": 56
+    },
+    {
+      "path": "csv/move_effect_prose.csv",
+      "bytes": 253898,
+      "sha256": "f6d9bf0d28433a010a8b8b6a0a14d1ef72fbfcb997717f71b0e34483b7ee9697",
+      "records": 872
+    },
+    {
+      "path": "csv/move_effects.csv",
+      "bytes": 1813,
+      "sha256": "062f397d449a222c6401cf316cad4fc3063559e2a01603c087ce5947b666eb16",
+      "records": 474
+    },
+    {
+      "path": "csv/move_flag_map.csv",
+      "bytes": 11840,
+      "sha256": "399cf005933418f406b94729903bd1528e9088bddc3bc1966be6c442a625da1b",
+      "records": 1969
+    },
+    {
+      "path": "csv/move_flag_prose.csv",
+      "bytes": 6306,
+      "sha256": "dc365ca035d1921d9fbcfc3cbfb97f39d9ab6446cfbdfa916cc1dcd8ed3b0806",
+      "records": 62
+    },
+    {
+      "path": "csv/move_flags.csv",
+      "bytes": 235,
+      "sha256": "1ebc43dfcbc635afcf4d34913158dbfd4cccbca0a496055c4a03e7ee5b9bc4d4",
+      "records": 21
+    },
+    {
+      "path": "csv/move_flavor_summaries.csv",
+      "bytes": 41,
+      "sha256": "ec2afa967cab868b6284ab8cea0e8f767c749851f2efe1ba4db48215e457a7b9",
+      "records": 0
+    },
+    {
+      "path": "csv/move_flavor_text.csv",
+      "bytes": 5392794,
+      "sha256": "43177df8d76dac477fc837aa19b2a50d74ee2c94e47fb827506768c58b360087",
+      "records": 50360
+    },
+    {
+      "path": "csv/move_meta.csv",
+      "bytes": 20555,
+      "sha256": "93b92d5bddf4fc1536ca0a647c20453bf92e6389010f33ca6fc4c5e9c54363be",
+      "records": 827
+    },
+    {
+      "path": "csv/move_meta_ailment_names.csv",
+      "bytes": 1197,
+      "sha256": "f4bf930ddf28e2e182641c04610a0fd86e5fc33a31480118bddaedba654db0c0",
+      "records": 82
+    },
+    {
+      "path": "csv/move_meta_ailments.csv",
+      "bytes": 271,
+      "sha256": "4c6e3ce3afe276478a45730de3d15f65496f646ce927c3e374b32295fbe24ed4",
+      "records": 23
+    },
+    {
+      "path": "csv/move_meta_categories.csv",
+      "bytes": 199,
+      "sha256": "a684ba21cb3e6836bbd002078d1b5cd904fddb2ea19f8d49a829387334860c2d",
+      "records": 14
+    },
+    {
+      "path": "csv/move_meta_category_prose.csv",
+      "bytes": 1286,
+      "sha256": "757e38ea05e3d3758f0870c0280af8e30f193e2f1392d909e92faf7b763fc179",
+      "records": 28
+    },
+    {
+      "path": "csv/move_meta_stat_changes.csv",
+      "bytes": 2091,
+      "sha256": "489edd9ee45ea7e60c99c5a860c4c0957b337af21f8ae9bf03dd121fd548d5ab",
+      "records": 245
+    },
+    {
+      "path": "csv/move_names.csv",
+      "bytes": 202670,
+      "sha256": "99e23ee38ea53d1473474d463b87651deac3cd4928750f8186feae66da45c147",
+      "records": 10235
+    },
+    {
+      "path": "csv/move_target_prose.csv",
+      "bytes": 3214,
+      "sha256": "0f08014d79e7e1f039081f583e8744239410e5ca81e487accdac002cc3160660",
+      "records": 44
+    },
+    {
+      "path": "csv/move_targets.csv",
+      "bytes": 278,
+      "sha256": "47600dd1ec76bc6e9f117116686ea5d44219623658b2cfcb140711fc9f021db9",
+      "records": 16
+    },
+    {
+      "path": "csv/moves.csv",
+      "bytes": 42322,
+      "sha256": "8aafd37bf78f19471495c05b201545180f50f0a08a2a2a844d69f9837dd39ac9",
+      "records": 937
+    },
+    {
+      "path": "csv/nature_battle_style_preferences.csv",
+      "bytes": 843,
+      "sha256": "5ba8d0188c216a326d34415d4febddc104eb49a4a5c5eff48f73985d5091f162",
+      "records": 75
+    },
+    {
+      "path": "csv/nature_names.csv",
+      "bytes": 3667,
+      "sha256": "94d7d6adbfe4c8207f7896dd64dc1490f83d3bf7744beac83e6e03cd459ed70b",
+      "records": 275
+    },
+    {
+      "path": "csv/nature_pokeathlon_stats.csv",
+      "bytes": 397,
+      "sha256": "7cff0dd741c9e34cceac1a885c4cc3032d0367af7f4842f62f302e6e0e9f22ee",
+      "records": 50
+    },
+    {
+      "path": "csv/natures.csv",
+      "bytes": 586,
+      "sha256": "3536990f6adeaa1735551a6afe798649d22426e161c937da09d3ae9a5381309c",
+      "records": 25
+    },
+    {
+      "path": "csv/pal_park.csv",
+      "bytes": 5767,
+      "sha256": "3c2ef7a0ec81ab99e990e3119d3eae021577353a62d64247fd142f049c2a2b89",
+      "records": 493
+    },
+    {
+      "path": "csv/pal_park_area_names.csv",
+      "bytes": 260,
+      "sha256": "a8e1759ff4f6cf5b5c660f7d59ac6ba6180fefc54fc0e8bf5ec46e8e634fcd7d",
+      "records": 20
+    },
+    {
+      "path": "csv/pal_park_areas.csv",
+      "bytes": 55,
+      "sha256": "ce5a466c24209fe3f1f8fc8870bb4820246579ae3c82cd018e309cb9fef389ba",
+      "records": 5
+    },
+    {
+      "path": "csv/pokeathlon_stat_names.csv",
+      "bytes": 479,
+      "sha256": "b6e03747f5064cf536c14c2f7df9ac9c1a11710c76b9db57ec35029e51a1d01e",
+      "records": 35
+    },
+    {
+      "path": "csv/pokeathlon_stats.csv",
+      "bytes": 55,
+      "sha256": "3e602c231364f15f90a362a59bd294d8ab47063221a3841352eeeca1e8f00128",
+      "records": 5
+    },
+    {
+      "path": "csv/pokedex_prose.csv",
+      "bytes": 9342,
+      "sha256": "fa4d6765cfddbcfcb405917b293323fba823c13af6621ec2f0261e89eb0505e2",
+      "records": 161
+    },
+    {
+      "path": "csv/pokedex_version_groups.csv",
+      "bytes": 274,
+      "sha256": "e842691103129f6ad30b8a4de3503edfa5086f55a117630cbab6fddcfa83e82c",
+      "records": 45
+    },
+    {
+      "path": "csv/pokedexes.csv",
+      "bytes": 723,
+      "sha256": "aa6570e15092f80750431a59a8712410cc114d74ffffb75b3334df64b33b3d07",
+      "records": 35
+    },
+    {
+      "path": "csv/pokemon.csv",
+      "bytes": 47082,
+      "sha256": "16c81c33188b0eac403aa2f759fcbe9e42c611f722d263f5b5a6a5bff9f8ce6b",
+      "records": 1351
+    },
+    {
+      "path": "csv/pokemon_abilities.csv",
+      "bytes": 37224,
+      "sha256": "4a79ee53d386a8ad3a89657483ddfd31594e05a5d52400fe131e5e4dfd7ec04a",
+      "records": 2943
+    },
+    {
+      "path": "csv/pokemon_abilities_past.csv",
+      "bytes": 6271,
+      "sha256": "cc77c6d85f8323f5f52047d45671140309d19ec0eb0e5e610b68971dc9c64e02",
+      "records": 569
+    },
+    {
+      "path": "csv/pokemon_color_names.csv",
+      "bytes": 1300,
+      "sha256": "40bc6ac995418e2fa08405d6c7bd469eff0312152a5f14b40ac358ac6c20fecc",
+      "records": 110
+    },
+    {
+      "path": "csv/pokemon_colors.csv",
+      "bytes": 92,
+      "sha256": "02f0753b509eacc92eb7896e932f3e873d86697de6449491ecebb278b1e60c1a",
+      "records": 10
+    },
+    {
+      "path": "csv/pokemon_dex_numbers.csv",
+      "bytes": 80383,
+      "sha256": "b8fe3353eec2b0ba4fc37e07e94ffa9f33ce96a7f9856c643a18b3ad518cd393",
+      "records": 8010
+    },
+    {
+      "path": "csv/pokemon_egg_groups.csv",
+      "bytes": 8141,
+      "sha256": "a49e707ed5eb26fd27233ce2699ae336ca1c445b66b02fd653e9a06fee9e3c5a",
+      "records": 1304
+    },
+    {
+      "path": "csv/pokemon_evolution.csv",
+      "bytes": 37836,
+      "sha256": "e78be51c8805551fffccd5551a556e752e4a76ff1b52482b53b409dd3882e1dd",
+      "records": 676
+    },
+    {
+      "path": "csv/pokemon_form_conditions.csv",
+      "bytes": 3715,
+      "sha256": "31b426cebab4bf4ee618d1c49b91cc0189f8a8ef4b29847d3c19218210b39736",
+      "records": 234
+    },
+    {
+      "path": "csv/pokemon_form_flavor_text.csv",
+      "bytes": 33777,
+      "sha256": "6e0373ea4c188bb286f9700f1250be59fd1636e61157eaaed60dcf01f6245137",
+      "records": 249
+    },
+    {
+      "path": "csv/pokemon_form_generations.csv",
+      "bytes": 40892,
+      "sha256": "486b44803896ba1f2c5f132901ff1f75e166658cb38c62de27f0bb95efab007b",
+      "records": 4986
+    },
+    {
+      "path": "csv/pokemon_form_names.csv",
+      "bytes": 140994,
+      "sha256": "f496066d02fab12c18d10cce0af2f748d09cb7e296ecc784cc8682f8c4da8625",
+      "records": 4593
+    },
+    {
+      "path": "csv/pokemon_form_pokeathlon_stats.csv",
+      "bytes": 33381,
+      "sha256": "349f129406eb93fa67c167b4d22da14f53092e88ebda73790805731ddb7c9a3a",
+      "records": 2770
+    },
+    {
+      "path": "csv/pokemon_form_trigger_prose.csv",
+      "bytes": 135,
+      "sha256": "0bbe6d034fdf90dc38071c21a081a45cd9799e3ac7eb89de5bbd06db271e8c25",
+      "records": 6
+    },
+    {
+      "path": "csv/pokemon_form_triggers.csv",
+      "bytes": 90,
+      "sha256": "1df391df76587689fd9874b56af7ccd2a77f06c9da69c87532f66461dcccc292",
+      "records": 6
+    },
+    {
+      "path": "csv/pokemon_form_types.csv",
+      "bytes": 401,
+      "sha256": "da360b00a6dc50dff6cc2a71f6d4b6706bdf7b5e941de84ed6866d6b9531a6b2",
+      "records": 35
+    },
+    {
+      "path": "csv/pokemon_forms.csv",
+      "bytes": 63721,
+      "sha256": "99bf8f7ad4dc1f2e291357a090cef6a575623ec3cbf9030d0e33656e6e608ae2",
+      "records": 1579
+    },
+    {
+      "path": "csv/pokemon_game_indices.csv",
+      "bytes": 268333,
+      "sha256": "9aebab6e88e9c0a1175e7f3ec4d2bef4b5e7c5cfef798c904da01ef5f9a9e1ad",
+      "records": 25392
+    },
+    {
+      "path": "csv/pokemon_habitat_names.csv",
+      "bytes": 480,
+      "sha256": "93c0adf8d16a6f9a6bb8f755dd907e200660ce6bbab79f1cf12c0a3bc8b4b3a1",
+      "records": 36
+    },
+    {
+      "path": "csv/pokemon_habitats.csv",
+      "bytes": 104,
+      "sha256": "30f6c3a82a1aa32be1280fcf4a8c138b1cdaf421399cbf9c0dd1a6aa2673b5df",
+      "records": 9
+    },
+    {
+      "path": "csv/pokemon_items.csv",
+      "bytes": 70916,
+      "sha256": "c58e513aeaa6c6938c701ad8038936663bd4b7b28dc9dda5e2aa8a05ebc8b379",
+      "records": 5448
+    },
+    {
+      "path": "csv/pokemon_move_method_prose.csv",
+      "bytes": 3920,
+      "sha256": "e739241b87694e3160fa5490a64d7ae3438049251138b38826fb6008a719c9ba",
+      "records": 38
+    },
+    {
+      "path": "csv/pokemon_move_methods.csv",
+      "bytes": 187,
+      "sha256": "78b75acfcf6dca4c82da9d4851357cbbd65e61b08154eddfc2ace0efd00e408e",
+      "records": 12
+    },
+    {
+      "path": "csv/pokemon_moves.csv",
+      "bytes": 10733699,
+      "sha256": "22a807cef26891eeac0d0c900bd363e66baf421f7ee795bc7bc3e718f23b939e",
+      "records": 638321
+    },
+    {
+      "path": "csv/pokemon_shape_prose.csv",
+      "bytes": 1730,
+      "sha256": "3c94532b01d4a98c334c23976265e387b157082d38d9a7b7b0202a93276d8060",
+      "records": 28
+    },
+    {
+      "path": "csv/pokemon_shapes.csv",
+      "bytes": 146,
+      "sha256": "acf1c6079fb3601ad1badae83c966ce6a5cf500e75e128415248772825d9b8cd",
+      "records": 14
+    },
+    {
+      "path": "csv/pokemon_species.csv",
+      "bytes": 56884,
+      "sha256": "e66e2eeb25fd3836b0ebab6bf87bbf01960aa3c0555e2bac495fa8393c5e0c45",
+      "records": 1025
+    },
+    {
+      "path": "csv/pokemon_species_flavor_summaries.csv",
+      "bytes": 52,
+      "sha256": "02c7be59e0d5047b87aa07888341061b4a2672f8990e9b2d18c6e8a2a7479639",
+      "records": 0
+    },
+    {
+      "path": "csv/pokemon_species_flavor_text.csv",
+      "bytes": 9206001,
+      "sha256": "c341e602ab623084fef4c44ca4a174938e617802cfcf2deec830d824f688dc69",
+      "records": 68220
+    },
+    {
+      "path": "csv/pokemon_species_names.csv",
+      "bytes": 404502,
+      "sha256": "820cde17074cdb1c2b0595c997fb8f998e773bd5da3bb525dec85703c86c5fd9",
+      "records": 12300
+    },
+    {
+      "path": "csv/pokemon_species_prose.csv",
+      "bytes": 20448,
+      "sha256": "594ce3e40d344394cad122f52b2e48796855bf699b005091f447567c782eae56",
+      "records": 68
+    },
+    {
+      "path": "csv/pokemon_stats.csv",
+      "bytes": 94392,
+      "sha256": "fa2c44263a3706468682fefc3e0b3c4f5487fe9febed7d4ebcd6939c34b16aa8",
+      "records": 8106
+    },
+    {
+      "path": "csv/pokemon_stats_past.csv",
+      "bytes": 3046,
+      "sha256": "0a074d9581369c1df13d8d4f4015fd7215b896c5dfb58107f3b529f7156950d2",
+      "records": 235
+    },
+    {
+      "path": "csv/pokemon_types.csv",
+      "bytes": 19058,
+      "sha256": "f1fc4bfd657a034ea3bf6972423b10276424aa068577b304a78a08996425ba05",
+      "records": 2116
+    },
+    {
+      "path": "csv/pokemon_types_past.csv",
+      "bytes": 428,
+      "sha256": "02553c38e3871f99c7ed809b944066fea3f42ef6bccd4daba19274aca01fbff0",
+      "records": 36
+    },
+    {
+      "path": "csv/region_names.csv",
+      "bytes": 999,
+      "sha256": "9380d909d2179a7f3bbad09969a0c89f623be135a100686596b6284c10231b48",
+      "records": 81
+    },
+    {
+      "path": "csv/regions.csv",
+      "bytes": 105,
+      "sha256": "dbd1ecc3f014b67c1a9452611fca5d13542ebc3524f3a4188b5a6cb1ca911d79",
+      "records": 11
+    },
+    {
+      "path": "csv/stat_names.csv",
+      "bytes": 1130,
+      "sha256": "c58f9cc3c0b3bd004f9e5b84ba7590e42f15ffc6f2d58acc7ee39c9298ae83c3",
+      "records": 80
+    },
+    {
+      "path": "csv/stats.csv",
+      "bytes": 202,
+      "sha256": "ee8c541b45b64f40f0eb2545c767294b5801ce8a1410e19d8c33a54e6f1c3b9c",
+      "records": 9
+    },
+    {
+      "path": "csv/super_contest_combos.csv",
+      "bytes": 74,
+      "sha256": "c07ad3715a5be394b61028843a4204252dcf950898388f66f7512316121ed137",
+      "records": 6
+    },
+    {
+      "path": "csv/super_contest_effect_prose.csv",
+      "bytes": 2495,
+      "sha256": "40ba14b996db9d7e70efd8a483189cd5105ed213edc45726074b073a8e59937d",
+      "records": 44
+    },
+    {
+      "path": "csv/super_contest_effects.csv",
+      "bytes": 112,
+      "sha256": "15d34aef35bd6645a405272c1a9401ff91d7c08bd91858012728ff53d37958f7",
+      "records": 22
+    },
+    {
+      "path": "csv/type_efficacy.csv",
+      "bytes": 2883,
+      "sha256": "cdd7de4066680414d0a2433af805f139f425d6350cbf998ecab559a0fe8ff587",
+      "records": 324
+    },
+    {
+      "path": "csv/type_efficacy_past.csv",
+      "bytes": 118,
+      "sha256": "0d8cb1251c7f987c7978d77d6c1b9ecfc54e04474b7584b8ecf96fef498fb9d4",
+      "records": 6
+    },
+    {
+      "path": "csv/type_game_indices.csv",
+      "bytes": 1147,
+      "sha256": "69718f6a3df782ad6ca2ff56981d29bd1404531c1e8a23749ac1cf6694f5b2bc",
+      "records": 159
+    },
+    {
+      "path": "csv/type_names.csv",
+      "bytes": 2843,
+      "sha256": "685230c51074cf2f723debcf827a4df4c36ab0ec7e929c806ad65a3e40958705",
+      "records": 230
+    },
+    {
+      "path": "csv/types.csv",
+      "bytes": 321,
+      "sha256": "37f039c8d722f47d51ba1c5c5ecf9b7007235b1a9a1af2827645c777b70307c8",
+      "records": 21
+    },
+    {
+      "path": "csv/version_group_pokemon_move_methods.csv",
+      "bytes": 510,
+      "sha256": "847a2ee19229d7649f7368f4d03694456d8ae859d9eaf644e6ecbf90e9d849f5",
+      "records": 99
+    },
+    {
+      "path": "csv/version_group_regions.csv",
+      "bytes": 169,
+      "sha256": "293007869441d5b74066beb45dbba833f67dfdc19dccaa28d5d3a2efdc67d937",
+      "records": 30
+    },
+    {
+      "path": "csv/version_groups.csv",
+      "bytes": 726,
+      "sha256": "28da8d89d8eb4966941f81a9e62b3990510ed4d76dd774158246551a8e7707a7",
+      "records": 32
+    },
+    {
+      "path": "csv/version_names.csv",
+      "bytes": 8943,
+      "sha256": "23e3e9062f98e1f83d475b9eeac57ddff4375b46c175948a65c4fe8d3e1d87b4",
+      "records": 504
+    },
+    {
+      "path": "csv/versions.csv",
+      "bytes": 907,
+      "sha256": "70083465865a6a69a9aad2be3fc3915078c6ff740f14a090b1367d8ec9cfc3cd",
+      "records": 53
+    }
+  ]
+}

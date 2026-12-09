@@ -1,0 +1,7 @@
+# quant venv (R12, plan 55): llm-compressor for the AWQ W4A16 arm, kept apart from serve (vLLM 0.34, torch 2.14) and
+# train (Unsloth, torch 2.11). 0.12.0.3 pins compressed-tensors 0.17.1 = the format vLLM 0.34's 0.17.0 reads; it needs
+# torch <= 2.12 and transformers 5.9-5.10 (Qwen3.5 supported: a community Qwen3.5-4B AWQ was built with 0.12).
+llmcompressor==0.12.0.3
+datasets
+flash-linear-attention
+pytest

@@ -1,0 +1,53 @@
+# LoRA fine-tune of Qwen3.5-9B. Phase 2 (Dataset A) values were replaced for M7 v2 / Dataset C by plan 35 (R2,
+# docs/FT_roadmap_v2.md §5): 32k rows, one optimizer step = 32 rows cut into token-budget micro-batches; Dataset C as
+# assembled in R5 gives 390 steps (plan 46 re-set warmup and save steps to it; tests/test_finetune_config.py).
+# Values fixed by the spec (plan 19, Global constraints); lr and rendering are re-decided on the box (Phase 2c).
+
+base_model: Qwen/Qwen3.5-9B
+revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a   # HF commit pinned 2026-11-22 (lastModified 2026-03-02)
+vllm_version: "0.34.0"   # the vLLM that serves the adapter; target_modules below must be ones it can load
+
+# From vLLM v0.34.0 Qwen3.5 packed_modules_mapping (vllm/model_executor/models/qwen3_5.py:305-315):
+#   https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/model_executor/models/qwen3_5.py
+#   qkv_proj=[q,k,v]_proj, gate_up_proj=[gate,up]_proj, in_proj_qkvz=[in_proj_qkv,in_proj_z], in_proj_ba=[in_proj_b,in_proj_a]
+# The whole in_proj_ba group is left out (no partial packed group, vLLM #47639; plan 17 A1-2b).
+# Language model only: load_model refuses any LoRA layer under visual.* or mtp.*.
+target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj, in_proj_qkv, in_proj_z, out_proj]
+
+rendering: all_on        # all_on | split (split = thinking only on rows with reasoning); render probe decides
+window_sort: false       # Phase 2 adopted it (2026-11-22); Dataset C sorts inside each 32-row step instead (plan 32:
+                         # 128-row windows split each window into all-short and all-long steps)
+val_data: data/synth/c/final/val.jsonl   # Dataset C val (R5): Dataset A val pages in the C1 shape, probe rows excluded
+
+lora_r: 32
+lora_alpha: 32
+lora_dropout: 0.0
+gradient_checkpointing: unsloth   # Unsloth's offloaded checkpointing; Phase 2b may change it
+
+batch_size: 32           # rows per optimizer step; the trainer cuts them into micro-batches by max_batch_tokens
+grad_accum: 1            # one Trainer batch = one optimizer step (plan 35 Decision 2)
+max_batch_tokens: 32768  # padded tokens per micro-batch; placeholder until the box smoke (R7, E13) sets it
+w_think_floor: 0.10      # think-token loss weight floor; prepare() computes w_think from measured lengths (plan 33)
+# Think weight per part, by teacher (user, R5 checkpoint B, 2026-12-01; overrides the formula and, for 0.09, the floor):
+# DeepSeek-taught C1/C4 thinks score 2.8x higher Qwen NLL (1.44 vs 0.51), so they get less. </think> stays at 1.0.
+# Real tokens: C1 41.0% of the weighted gradient, think 14.1% (docs/dataset_C.md §19).
+w_think: {C1: 0.09, C4: 0.09, C2: 0.25, C3: 0.25, C5: 0.25}
+# Dataset C assembly decisions (pokesage/finetune/assemble.py; user, R5 checkpoint A, 2026-12-01). Always dropped:
+# held-out-only rows, eval overlap (except the 134 C1 eval-v2-id rows, kept), rows over max_len.
+assemble:
+  drop_mixed_held_out: [C1]   # parts whose rows list held-out games among others are dropped (C2-C4's 89 kept)
+  # kept by decision: 62 rows with a held-out name outside game_assumed; 55 C5 Q1 S2 rows with pre-edit prompts
+lr: 1.0e-4               # the LR check's tie-break value; the check's winner goes here (or --lr)
+epochs: 1                # train.jsonl already holds both epochs in curriculum order
+max_steps: -1
+warmup_steps: 20         # 5% of 390 steps (plan 46; was 25 = 5% of the planned 492)
+min_lr_rate: 0.1         # cosine down to 10% of lr
+optim: adamw_8bit
+weight_decay: 0.0
+max_len: 32768           # prepare() refuses a longer row; pre-approved fallback 24576 (F16)
+eval_save_steps: 65      # val loss (all + per part) then a checkpoint: 65 ... 390; 195 = 50% (E-fork), then 325, 390
+                         # scanned (260 only if 195 > 325; plan 46 §6). Was 82 (246 / 410 / 492, plan 32)
+logging_steps: 10
+seed: 3407
+keep_last: 3             # plus best_val/ and epoch_1/
+rclone_remote: "gdrive:Pokesage/Files/phase/runs/finetune"   # where setup.sh restores runs/ from: a lost host keeps its checkpoints (set in the bundle, Pause 1)

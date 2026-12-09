@@ -1,0 +1,151 @@
+{
+  "source": "bulbapedia",
+  "snapshot": "2026-10-20",
+  "created_at": "2026-10-21T07:22:39+00:00",
+  "licence": "CC BY-NC-SA 2.5 - research use only, don't redistribute raw text",
+  "upstream": {
+    "api_url": "https://bulbapedia.bulbagarden.net/w/api.php",
+    "generator": "MediaWiki 1.43.10",
+    "max_revid": 4650922,
+    "site_articles": 65973
+  },
+  "config": {
+    "enabled": true,
+    "api_url": "https://bulbapedia.bulbagarden.net/w/api.php",
+    "page_url": "https://bulbapedia.bulbagarden.net/wiki/",
+    "licence": "CC BY-NC-SA 2.5 - research use only, don't redistribute raw text",
+    "exclude_patterns": [
+      "(?i)\\(anime\\)|\\(manga\\)|\\(TCG\\)|\\(Adventures\\)",
+      "(?i)episode|anime|manga|trading card game|\\bTCG\\b|merchandise",
+      "(?i)sprites|images|artwork|navigation templates"
+    ],
+    "seeds": [
+      {
+        "kind": "prefix",
+        "value": "Appendix:Red and Blue walkthrough",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "red-blue",
+        "gen": 1,
+        "priority": "P0"
+      },
+      {
+        "kind": "prefix",
+        "value": "Appendix:Emerald walkthrough",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "emerald",
+        "gen": 3,
+        "priority": "P0"
+      },
+      {
+        "kind": "prefix",
+        "value": "Appendix:Scarlet and Violet walkthrough",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "scarlet-violet",
+        "gen": 9,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Game mechanics",
+        "depth": 1,
+        "group": "mechanics",
+        "game": null,
+        "gen": null,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Kanto locations",
+        "depth": 0,
+        "group": "location",
+        "game": null,
+        "gen": 1,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Hoenn locations",
+        "depth": 0,
+        "group": "location",
+        "game": null,
+        "gen": 3,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Paldea locations",
+        "depth": 0,
+        "group": "location",
+        "game": "scarlet-violet",
+        "gen": 9,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Abilities",
+        "depth": 0,
+        "group": "ability",
+        "game": null,
+        "gen": null,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Items",
+        "depth": 0,
+        "group": "item",
+        "game": null,
+        "gen": null,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Locations",
+        "depth": 1,
+        "group": "location",
+        "game": null,
+        "gen": null,
+        "priority": "P1"
+      }
+    ],
+    "max_priority": "P1"
+  },
+  "stats": {
+    "group:mechanics": 889,
+    "pages": 5615,
+    "group:location": 2220,
+    "group:ability": 326,
+    "group:item": 2173,
+    "group:walkthrough": 51,
+    "missing": 0,
+    "excluded_by_category": 0,
+    "missing_titles": [],
+    "http_requests": 0,
+    "http_cache_hits": 187
+  },
+  "totals": {
+    "files": 2,
+    "bytes": 74701403
+  },
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-15.8.1-arm64-arm-64bit"
+  },
+  "files": [
+    {
+      "path": "excluded.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "path": "pages.jsonl",
+      "bytes": 74701401,
+      "sha256": "bfd81fb0288e41b1dd3c65be4db8f284bb524d2851e318fc15cad9a15993f477",
+      "records": 5615
+    }
+  ]
+}

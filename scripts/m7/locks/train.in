@@ -1,0 +1,10 @@
+# train venv: Unsloth + TRL + PEFT + transformers v5 on torch for CUDA 12.8 (--torch-backend cu128).
+# causal-conv1d is left out: it has no wheel (sdist only) and transformers falls back to a torch conv (plan 17 A1-4).
+torch
+transformers>=5
+peft
+trl
+unsloth
+bitsandbytes
+datasets
+flash-linear-attention

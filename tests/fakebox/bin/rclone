@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Fake rclone (fake box): remote `fakedrive:` is the folder $FAKEBOX_DRIVE. copy/copyto/check --one-way/lsf/cat/about,
+--exclude and --include globs. Like rclone, empty directories are not copied. FAKEBOX_RCLONE = ok | copyfail | checkdiff."""
+import fnmatch, os, shutil, sys
+from pathlib import Path
+args, ex, inc, flags = [], [], [], set()
+it = iter(sys.argv[1:])
+for a in it:
+    if a == "--exclude":
+        ex.append(next(it))
+    elif a == "--include":   # rclone: with any --include, only matching files are copied
+        inc.append(next(it))
+    elif a.startswith("-"):
+        flags.add(a)
+    else:
+        args.append(a)
+mode = os.environ.get("FAKEBOX_RCLONE", "ok")
+with open(os.environ["FAKEBOX_CALLS"], "a") as f:
+    f.write("rclone " + " ".join(sys.argv[1:]) + "\n")
+p = lambda x: Path(os.environ["FAKEBOX_DRIVE"]) / x.split(":", 1)[1] if x.startswith("fakedrive:") else Path(x)
+m = lambda rel, gs: any(fnmatch.fnmatch(rel, g) or fnmatch.fnmatch(rel, "*/" + g) for g in gs)
+skip = lambda rel: m(rel, ex) or (inc and not m(rel, inc))
+files = lambda d: {str(f.relative_to(d)): f for f in d.rglob("*") if f.is_file() and not skip(str(f.relative_to(d)))}
+cmd = args[0]
+# FAKEBOX_RCLONE_GATE=FILE: uploads to the fake Drive wait (up to 60 s) until FILE exists, like a slow real Drive sync
+gate = os.environ.get("FAKEBOX_RCLONE_GATE")
+if gate and cmd in ("copy", "copyto") and len(args) > 2 and args[2].startswith("fakedrive:"):
+    import time
+    for _ in range(600):
+        if os.path.exists(gate):
+            break
+        time.sleep(0.1)
+if cmd in ("copy", "copyto", "check") and mode == "copyfail" and cmd != "check":
+    sys.exit("fake rclone: copy failed (FAKEBOX_RCLONE=copyfail)")
+if cmd == "copy":
+    src, dst = p(args[1]), p(args[2])
+    if not src.exists():
+        sys.exit(3)
+    for rel, f in files(src).items():
+        (dst / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, dst / rel)
+elif cmd == "copyto":
+    src, dst = p(args[1]), p(args[2])
+    if not src.exists():
+        sys.exit(3)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+elif cmd == "check":
+    src, dst = p(args[1]), p(args[2])
+    bad = [r for r, f in files(src).items() if not (dst / r).is_file() or (dst / r).read_bytes() != f.read_bytes()]
+    if bad or mode == "checkdiff":
+        sys.exit(f"fake rclone: {len(bad) or 1} differences")
+elif cmd == "lsf":
+    d = p(args[1])
+    if not d.exists():
+        sys.exit(3)
+    print(d.name if d.is_file() else "\n".join(x.name + ("/" if x.is_dir() else "") for x in sorted(d.iterdir())))
+elif cmd == "cat":
+    if not p(args[1]).is_file():
+        sys.exit(3)
+    sys.stdout.write(p(args[1]).read_text())
+elif cmd == "about":
+    print("Total: 15 GiB\nUsed: 1 GiB")

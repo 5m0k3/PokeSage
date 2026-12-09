@@ -1,0 +1,166 @@
+{
+ "_recorded": "2026-11-28, OpenRouter batch, z-ai/glm-5.3-flash on Morph, two made-up judge requests (temp_files/scripts/r4/batch_smoke.py)",
+ "submit": {
+  "id": "batch-1795871286-5VbRhXm6jmQP0qC4vPab",
+  "object": "batch",
+  "endpoint": "/v1/chat/completions",
+  "model": "z-ai/glm-5.3-flash-20260826",
+  "completion_window": "24h",
+  "status": "validating",
+  "created_at": 1795871286,
+  "finalized_at": null,
+  "provider": "Morph",
+  "expires_at": null,
+  "request_counts": {
+   "total": 2,
+   "completed": 0,
+   "failed": 0
+  },
+  "usage": null,
+  "results": null,
+  "error": null
+ },
+ "in_progress": {
+  "id": "batch-1795871286-5VbRhXm6jmQP0qC4vPab",
+  "object": "batch",
+  "endpoint": "/v1/chat/completions",
+  "model": "z-ai/glm-5.3-flash-20260826",
+  "completion_window": "24h",
+  "status": "in_progress",
+  "created_at": 1795871286,
+  "finalized_at": null,
+  "provider": "Morph",
+  "expires_at": null,
+  "request_counts": {
+   "total": 2,
+   "completed": 0,
+   "failed": 0
+  },
+  "usage": null,
+  "results": null,
+  "error": null
+ },
+ "completed": {
+  "id": "batch-1795871286-5VbRhXm6jmQP0qC4vPab",
+  "object": "batch",
+  "endpoint": "/v1/chat/completions",
+  "model": "z-ai/glm-5.3-flash-20260826",
+  "completion_window": "24h",
+  "status": "completed",
+  "created_at": 1795871286,
+  "finalized_at": 1795871344,
+  "provider": "Morph",
+  "expires_at": null,
+  "request_counts": {
+   "total": 2,
+   "completed": 2,
+   "failed": 0
+  },
+  "usage": {
+   "prompt_tokens": 592,
+   "completion_tokens": 78,
+   "total_tokens": 670,
+   "cost": 1.959e-05,
+   "is_byok": false
+  },
+  "error": null,
+  "results": [
+   {
+    "id": "batch_req_1addc6c6-920b-43f7-a4c2-148912cf3867",
+    "custom_id": "smoke-0",
+    "response": {
+     "status_code": 200,
+     "request_id": "batch_req_1addc6c6-920b-43f7-a4c2-148912cf3867",
+     "body": {
+      "model": "z-ai/glm-5.3-flash",
+      "id": "gen-batch-1795871286-22ebcb362ee40a78a98c",
+      "created": 1795871294,
+      "system_fingerprint": null,
+      "object": "chat.completion",
+      "choices": [
+       {
+        "index": 0,
+        "message": {
+         "role": "assistant",
+         "content": "{\"abstained\": false, \"false_premise_corrected\": null, \"label\": \"correct\", \"reason\": \"Answer states Pikachu is Electric, matching the reference.\"}",
+         "refusal": null,
+         "reasoning": null
+        },
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "logprobs": null
+       }
+      ],
+      "service_tier": "standby",
+      "usage": {
+       "prompt_tokens": 296,
+       "completion_tokens": 39,
+       "total_tokens": 335,
+       "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+       }
+      },
+      "provider": "Morph"
+     }
+    },
+    "error": null
+   },
+   {
+    "id": "batch_req_edee0088-163c-4d87-ad7c-de9a0a4535a2",
+    "custom_id": "smoke-1",
+    "response": {
+     "status_code": 200,
+     "request_id": "batch_req_edee0088-163c-4d87-ad7c-de9a0a4535a2",
+     "body": {
+      "model": "z-ai/glm-5.3-flash",
+      "id": "gen-batch-1795871286-f1cf8ee3e7b8903dd957",
+      "created": 1795871295,
+      "system_fingerprint": null,
+      "object": "chat.completion",
+      "choices": [
+       {
+        "index": 0,
+        "message": {
+         "role": "assistant",
+         "content": "{ \"abstained\": false, \"false_premise_corrected\": null, \"label\": \"incorrect\", \"reason\": \"Pikachu is Electric, not Water.\" }",
+         "refusal": null,
+         "reasoning": null
+        },
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "logprobs": null
+       }
+      ],
+      "service_tier": "standby",
+      "usage": {
+       "prompt_tokens": 296,
+       "completion_tokens": 39,
+       "total_tokens": 335,
+       "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+       }
+      },
+      "provider": "Morph"
+     }
+    },
+    "error": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+[project]
+name = "pokesage"
+version = "0.1.0"
+description = "Fine-tuned vs agentic SLMs on a Pokémon Q&A and strategy benchmark"
+requires-python = ">=3.11"
+# Phase 1 + dossiers + retrieval + agent foundations (M0) + tools (M1). Later milestones add langgraph (M3)...
+dependencies = [
+    "requests>=2.32,<3",
+    "pyyaml>=6,<7",
+    "pydantic>=2.7,<3",
+    "mwparserfromhell>=0.6,<0.8",  # wikitext parser for the entity dossiers (pokesage/kb)
+    # Retrieval (pokesage/retrieval). Exact versions: an index built by one LanceDB version is read by the
+    # same one, and the build calls were checked against this release.
+    "lancedb==0.41.0",             # the vector + keyword database, used as a library (no server)
+    "pyarrow==26.0.1",             # the table format LanceDB reads and writes
+    "numpy==2.4.6",                # reads the embedding files
+    # Agents (pokesage/llm, pokesage/tracing): exact versions; the Langfuse SDK API changes between releases.
+    "openai==3.50.0",              # OpenAI-compatible client: CommandCode now, vLLM later (configs/llm.yaml)
+    "langfuse==5.2.0",             # trace export to Langfuse Cloud (OpenTelemetry based)
+    "opentelemetry-sdk==1.45.2",   # spans; runs/<run_id>/trace.jsonl is written from them
+    # Tools (pokesage/tools, roadmap M1). @smogon/calc is pinned in pokesage/tools/node/package-lock.json.
+    "duckdb==2.0.0",               # the structured store the tools query (pokesage/kb/duck.py), in-process
+    # Multi-agent graph S2 (pokesage/agents/graph, roadmap M5): StateGraph, Send fan-out, reducers checked on this release
+    "langgraph==1.2.22",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jinja2==3.1.6"]  # jinja2: tests render the real Qwen3.5 chat template (the serve lock's version). Install with: pip install -e ".[dev]"
+
+report = ["matplotlib>=3.9"]  # R10 write-up charts (scripts/r10/plots.py). Install with: pip install -e ".[report]"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["pokesage*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# a passing test's tmp_path is deleted at once: the fake boxes filled the 8 GB Mac's disk mid-suite (2026-12-08)
+tmp_path_retention_policy = "failed"
+markers = ["fakebox: a whole-process rehearsal on the fake box (tests/fakebox); box_checks skips them",
+           "needs_data(*paths): skip when these git-ignored data paths are missing (fresh clone); tests/data_deps.py"]

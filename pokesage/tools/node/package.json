@@ -1,0 +1,9 @@
+{
+  "name": "pokesage-calc-worker",
+  "private": true,
+  "description": "@smogon/calc behind a stdio worker (pokesage/tools/calc.py, roadmap 5.4)",
+  "type": "commonjs",
+  "dependencies": {
+    "@smogon/calc": "0.12.0"
+  }
+}

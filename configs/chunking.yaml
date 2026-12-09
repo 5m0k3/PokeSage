@@ -1,0 +1,31 @@
+# Chunk sizes for the RAG index (pokesage/kb/chunks.py, docs/chunking.md).
+# Sizes are in tokens, estimated from the characters with `token_weights` (no tokenizer runs in the chunker).
+#
+# Starting values for Qwen3-Embedding-0.6B (32k window, so nothing is truncated). Change a number and
+# re-run `python -m pokesage.kb.chunks`; the retrieval sweep (docs/chunking.md) decides the final ones.
+
+defaults:
+  # Tokens per character of each class, fitted on 40,000 chunks against the Qwen3-Embedding tokenizer
+  # (2026-11-12). A digit costs about one token, so tables of numbers are far denser than prose.
+  # The first run used characters / 3.5 for everything and put 3.8% of chunks over the limit in real tokens.
+  token_weights: {letter: 0.19, digit: 1.41, symbol: 0.69, space: 0.33, other: 0.85}
+  target: 400        # size aimed at when a long section has to be cut
+  max: 700           # a section up to this size stays one chunk, header included
+  header: 65         # tokens set aside for the header line inside `max` (the longest header is 64)
+  min: 100           # a smaller piece is merged with its neighbour
+  table_whole: 600   # a table up to this size is never split
+  table_target: 450  # row-group size for larger tables (header row repeated in each)
+  parent_cap: 1500   # largest section handed to the model for one hit
+  root_cap: 400      # largest "At a glance" / lead + Profile block added to a dossier's parents
+
+# Other chunk sizes for the size sweep (docs/chunking.md): each entry replaces the `defaults` it names.
+# Build one with `python -m pokesage.kb.chunks --variant t250`; it is written to data/index/t250/.
+variants:
+  t250: {target: 250, max: 450, min: 60, table_whole: 380, table_target: 300}
+  t600: {target: 600, max: 1000, table_whole: 900, table_target: 650}
+
+# Overrides per doc_type (the front-matter field).
+doc_types:
+  formula:
+    max: 900          # one formula version (LaTeX + its variable definitions) stays together
+    parent_cap: 2500

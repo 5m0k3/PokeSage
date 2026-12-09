@@ -1,0 +1,6 @@
+# Tracing (roadmap 3.5). runs/<run_id>/trace.jsonl always gets every span and is the source of truth.
+runs_dir: runs
+# OFF (user, 2026-11-14): the Langfuse free-tier trace quota is nearly used up. Turn back on only when the user says so.
+langfuse: false       # true: also export to Langfuse Cloud when LANGFUSE_* keys are in .env
+sample_rate: 1.0      # share of runs sent to Langfuse (free-tier observation quota)
+mask_content: false   # true: Langfuse gets metadata only, no questions, evidence or answers

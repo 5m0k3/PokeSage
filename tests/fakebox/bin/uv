@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Fake uv (fake box). `uv venv DIR` writes a python wrapper running the Mac's python on this box's code
+# (.venv-train: training and merge are stubs; torch is tested on Colab). FAKEBOX_NET=slow: `pip sync` fails unless
+# UV_HTTP_TIMEOUT >= 300 (Phase 1's first setup died on uv's 30 s default).
+echo "uv $*" >> "$FAKEBOX_CALLS"
+case "$1 ${2:-}" in
+  "venv "*)
+    d=${@: -1}; mkdir -p "$d/bin"
+    kind=serve; [[ $d == *train* ]] && kind=train; [[ $d == *quant* ]] && kind=quant
+    cat > "$d/bin/python" <<W
+#!/usr/bin/env bash
+root=\$(cd "\$(dirname "\$0")/../.." && pwd)
+export PYTHONPATH="\$root:\$root/tests/fakebox/pymods\${PYTHONPATH:+:\$PYTHONPATH}"
+exec "$FAKEBOX_PY" "\$root/tests/fakebox/venv_python.py" $kind "\$@"
+W
+    chmod +x "$d/bin/python"
+    [ $kind = serve ] && printf '#!/bin/sh\nexec "%s" "$(dirname "$0")/../../tests/fakebox/fake_vllm.py" "$@"\n' "$FAKEBOX_PY" > "$d/bin/vllm" && chmod +x "$d/bin/vllm"
+    ;;
+  "pip sync")
+    sleep "${FAKEBOX_SYNC_S:-0}"   # a real sync takes minutes: long enough for a second caller to race it
+    if [ "${FAKEBOX_NET:-ok}" = slow ] && [ "${UV_HTTP_TIMEOUT:-30}" -lt 300 ]; then
+      echo "error: Failed to download z3-solver==4.15.4.0: operation timed out (UV_HTTP_TIMEOUT=${UV_HTTP_TIMEOUT:-30})" >&2; exit 2
+    fi ;;
+  "pip freeze") echo "fake==1.0" ;;
+esac
+exit 0

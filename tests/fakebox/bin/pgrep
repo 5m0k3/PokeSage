@@ -1,0 +1,19 @@
+#!/bin/sh
+# Only this fake box's processes: those whose working directory is inside the box ($M7_ROOT). The Mac's own phase
+# monitors (reslog.sh matches the guard's m7/op[s]/ pattern) made test_guard_ends_phase_when_operator_gone fail
+# (2026-11-24). `pgrep -P PID` (children of one process, kill_lanes' tree walk) is already scoped: passed through.
+# This wrapper and its ancestors are left out, as macOS pgrep does by default: Linux pgrep would match this script's
+# own command line (it holds the pattern), so `pgrep -f -- "--resume ID "` always found a run (Colab gate, 2026-12-01).
+case " $* " in *" -P "*) exec /usr/bin/pgrep "$@" ;; esac
+anc=" $$ " a=$$
+while a=$(ps -o ppid= -p "$a" 2>/dev/null | tr -d ' ') && [ -n "$a" ] && [ "$a" -gt 1 ]; do anc="$anc$a "; done
+pids=$(/usr/bin/pgrep "$@")
+out=
+for p in $pids; do
+  case "$anc" in *" $p "*) continue ;; esac
+  [ "$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ')" = "$$" ] && continue   # this script's own $(...) subshells
+  cwd=$(readlink "/proc/$p/cwd" 2>/dev/null || lsof -a -p "$p" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')
+  case "$cwd" in "$M7_ROOT"*) out="$out$p
+" ;; esac
+done
+[ -n "$out" ] && printf %s "$out"

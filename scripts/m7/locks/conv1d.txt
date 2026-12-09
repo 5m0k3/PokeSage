@@ -1,0 +1,13 @@
+# causal-conv1d for the train venv (plan 46, I1): kernels-community/causal-conv1d on the Hugging Face Hub, revision
+# f2651e776f66069cdcf842840db637583def1223, build torch211-cxx11-cu128-x86_64-linux (CUDA archs incl. 7.5 = T4 and
+# 8.9 = L40S; metadata.json). No pip wheel exists for torch 2.11 (Dao-AILab releases stop at 2.10, checked 2026-12-01).
+# setup.sh installs it into .venv-train/conv1d/ (the build folder as is: its causal_conv1d/ shim loads the package);
+# m7.sh train() puts it on PYTHONPATH only with CONV1D=on. sha256 per file, measured 2026-12-01.
+55900d1dc8942231efc90f10d6f7e8fc50f20df65f5a8bd3841e7e3b391806df  __init__.py
+08e7e14121e2cee900a162bf548dc9c9be9546e9d9cabe6557524310690c04d4  _causal_conv1d_cuda_63d1a23.abi3.so
+9b73c96f73d7e161a6efff9c3789a64f9423af8f01a88ec8c69f63ee12c3ccae  _ops.py
+326d1f05b6a64f8762869f99e7747320533f767e58f272eed6f2785b85b9de34  causal_conv1d_interface.py
+d72cb3150814f534dfb55ea39bba742e1a39e322565409b7c10212a94b3f113e  causal_conv1d_varlen.py
+8141b4fcd88c6809801cb650e139e70f92f2289a7d1bf06520d3855d7727954f  cpp_functions.py
+01d12cbb5c7c853a77166e0cecf9ffbe3dda88a6599acc78778e54955ae33e7f  metadata.json
+0c560f96b857c188c4a8297ff27d1299619957c3459a5e433e132329fbfdf066  causal_conv1d/__init__.py

@@ -1,0 +1,4 @@
+#!/bin/sh
+# fake sha256sum: `-c` passes (FAKEBOX_SHA=bad: fails); hashing goes to the real one
+case " $* " in *" -c "*) cat >/dev/null 2>&1; [ "${FAKEBOX_SHA:-ok}" = bad ] && { echo "x: FAILED"; exit 1; }; exit 0 ;; esac
+exec shasum -a 256 "$@"

@@ -1,0 +1,3794 @@
+{
+  "source": "smogon",
+  "snapshot": "2026-10-21",
+  "created_at": "2026-10-21T09:37:09+00:00",
+  "licence": "Analyses/sets (c) Smogon & contributors - research use only; usage stats public domain",
+  "upstream": {
+    "repo": "https://github.com/pkmn/smogon.git",
+    "ref": "main",
+    "commit": "7ed8aea42f2c9867aa2e94f506ba2fdaaa4f9488",
+    "commit_date": "2026-10-21T04:50:34+00:00"
+  },
+  "config": {
+    "enabled": true,
+    "repo": "https://github.com/pkmn/smogon.git",
+    "ref": "main",
+    "paths": [],
+    "licence": "Analyses/sets (c) Smogon & contributors - research use only; usage stats public domain",
+    "kinds": [
+      "analyses",
+      "sets",
+      "stats",
+      "teams",
+      "formats"
+    ],
+    "gens": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "stats": {
+    "files_per_kind": {
+      "analyses": 184,
+      "sets": 184,
+      "stats": 157,
+      "teams": 97,
+      "formats": 1
+    }
+  },
+  "totals": {
+    "files": 623,
+    "bytes": 300669880
+  },
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-15.8.1-arm64-arm-64bit"
+  },
+  "files": [
+    {
+      "path": "analyses/champions.json",
+      "bytes": 865621,
+      "sha256": "80ea32ac0ae0802d759e9793f4a8cba04812903b32095bfc3b7672d8cbeffa92",
+      "records": 93
+    },
+    {
+      "path": "analyses/championsbattlestadiumsingles.json",
+      "bytes": 211947,
+      "sha256": "bf789936b9be984ed12ade70d1fccee10f425374044ef97dc729511efbd2a896",
+      "records": 46
+    },
+    {
+      "path": "analyses/championsou.json",
+      "bytes": 147909,
+      "sha256": "132311bf81a93da587f40bf4f424ddccdab38b24ffa952d49ab1f3221a5dbb87",
+      "records": 54
+    },
+    {
+      "path": "analyses/championsvgc2026.json",
+      "bytes": 501267,
+      "sha256": "09569a90bdc1cef94eb76038b9b8ee873b5d433f81fa3380576a670b0af473b6",
+      "records": 60
+    },
+    {
+      "path": "analyses/gen1.json",
+      "bytes": 741760,
+      "sha256": "8899ac52b4b36ebce5b96cbeee3c233c4cd6f07a5ad3a3c87c4ebb0af1b16ebc",
+      "records": 149
+    },
+    {
+      "path": "analyses/gen11v1.json",
+      "bytes": 18015,
+      "sha256": "21d9217df4a2dc05ea0294e493e86d724406fd1c315222c8c288cf9873356677",
+      "records": 26
+    },
+    {
+      "path": "analyses/gen1lc.json",
+      "bytes": 2670,
+      "sha256": "f6bce01aff051b1a4e48db344246a75b417d8d0edd8bf3d3f25245cfbf25ffef",
+      "records": 54
+    },
+    {
+      "path": "analyses/gen1lclevel100.json",
+      "bytes": 2341,
+      "sha256": "eacd8e386f45d042a4439cbf049cf95e8d5847ca1c4950d00dae202b62ea5ac2",
+      "records": 51
+    },
+    {
+      "path": "analyses/gen1middlecup.json",
+      "bytes": 592,
+      "sha256": "3bbad3e9267aeab9d8c30073f023cf7a32514583ce31a1bd2439bd2cd2eadc42",
+      "records": 14
+    },
+    {
+      "path": "analyses/gen1monotype.json",
+      "bytes": 993,
+      "sha256": "4f9cedb2f032e992090c24376d2e77db09d04d17a67117ccc07584d881744502",
+      "records": 16
+    },
+    {
+      "path": "analyses/gen1nc1997.json",
+      "bytes": 4857,
+      "sha256": "122baaffc92d67c8752a44fbcac7047d7e92f8c3367aff777ba911fbea90cca8",
+      "records": 50
+    },
+    {
+      "path": "analyses/gen1nc1999.json",
+      "bytes": 1188,
+      "sha256": "8a1cb5c13c7befabfef6ce8090060993e1661ddc81be53e826c1d53179127673",
+      "records": 25
+    },
+    {
+      "path": "analyses/gen1nu.json",
+      "bytes": 5263,
+      "sha256": "7a6671faef7a6d195f517b458b54c633e37b1cf6bba5b9799d6d5295b3d88e73",
+      "records": 29
+    },
+    {
+      "path": "analyses/gen1ou.json",
+      "bytes": 317996,
+      "sha256": "4d23e3762f04f090edd7d2b87ffcecc5bc72b354b0d2f0a80875bd9a21a0a2f6",
+      "records": 41
+    },
+    {
+      "path": "analyses/gen1petitcup.json",
+      "bytes": 1514,
+      "sha256": "327c7b3063a5c9c5d04a8578a3b37efc51ca8138b6fe86965c5480a396535084",
+      "records": 32
+    },
+    {
+      "path": "analyses/gen1pikacup.json",
+      "bytes": 1260,
+      "sha256": "6811a49d742045188e500853aaf0e5d75841f8ae2e23183b21e6169d788dcb1a",
+      "records": 26
+    },
+    {
+      "path": "analyses/gen1pu.json",
+      "bytes": 1538,
+      "sha256": "a18fd9fd4b37124673b078e7d4eca28740f38c0852fdff1dfcbc1e82469476a5",
+      "records": 19
+    },
+    {
+      "path": "analyses/gen1stabmons.json",
+      "bytes": 10477,
+      "sha256": "5f991ed905c6a4f74e8778c5a7a0c9f8011b621c0a6cfa7ae17959fe4b5e8ecd",
+      "records": 26
+    },
+    {
+      "path": "analyses/gen1stadiumou.json",
+      "bytes": 89276,
+      "sha256": "248edb89df7179ddb7165bedce2f3984d1e634a3ecdf0642f0bf27c50209d529",
+      "records": 29
+    },
+    {
+      "path": "analyses/gen1tradebacksou.json",
+      "bytes": 54462,
+      "sha256": "3d7fdf23907479a4fd2fbe9039fc4a3ea038495d5dd69363030b5dce0993f006",
+      "records": 36
+    },
+    {
+      "path": "analyses/gen1ubers.json",
+      "bytes": 220552,
+      "sha256": "65b60d98f2970b57f2c72a744cf56a917c5f1c189f92e5c1868da8ca9df4f450",
+      "records": 25
+    },
+    {
+      "path": "analyses/gen1uu.json",
+      "bytes": 2853,
+      "sha256": "32962c883404b80021c51c5977f889974367dd3a7beaa11eb9d859cb73add813",
+      "records": 26
+    },
+    {
+      "path": "analyses/gen1zu.json",
+      "bytes": 2479,
+      "sha256": "5e2a7c10cfa2c4003118c9eca3b8bc11efd26743819f1d278734624c64e4712c",
+      "records": 29
+    },
+    {
+      "path": "analyses/gen2.json",
+      "bytes": 1169389,
+      "sha256": "c3f5603b02593796c3dc014af57f7104d0eb8ab242cfcf5d90df97cd34a66920",
+      "records": 197
+    },
+    {
+      "path": "analyses/gen21v1.json",
+      "bytes": 18654,
+      "sha256": "d6d18e35b90b44441c083eee98be04a4a8154ee1d47a5e203061d92be6ca19f6",
+      "records": 82
+    },
+    {
+      "path": "analyses/gen2nu.json",
+      "bytes": 198524,
+      "sha256": "2c05365f231a13174711250bfbc32b09a4e9da6b21f514a1beb6f980498c8656",
+      "records": 42
+    },
+    {
+      "path": "analyses/gen2ou.json",
+      "bytes": 626100,
+      "sha256": "a7ad9286a21bad6ee7dfa744dfe92f2763458427f053b6dada06278151e78939",
+      "records": 95
+    },
+    {
+      "path": "analyses/gen2pu.json",
+      "bytes": 2102,
+      "sha256": "1e1dbebf9566ae3bc52a94e3b21f88bbaa20ef750c6da04353f30bb5606a7521",
+      "records": 43
+    },
+    {
+      "path": "analyses/gen2ubers.json",
+      "bytes": 100108,
+      "sha256": "968468cc70894587e22be96a7b052d15b7b409c09c496272ad40b7512fdd2809",
+      "records": 9
+    },
+    {
+      "path": "analyses/gen2uu.json",
+      "bytes": 216919,
+      "sha256": "ab79f7d59ec870b1b6438b9dc204346a9e357367bc57a7268f1bd53d84b2b2e8",
+      "records": 49
+    },
+    {
+      "path": "analyses/gen2zu.json",
+      "bytes": 2136,
+      "sha256": "f2ddc8cc796ee54f49e2948c7f17b4adf98d65548d44c945d36572b0eef4e99f",
+      "records": 40
+    },
+    {
+      "path": "analyses/gen3.json",
+      "bytes": 2324689,
+      "sha256": "1f16fc614ce359f0b1853a3288919d5e8383ff727cf00c258914f22e58632da3",
+      "records": 304
+    },
+    {
+      "path": "analyses/gen3doublesou.json",
+      "bytes": 47219,
+      "sha256": "94a30fc4b26573bd050267ba4888021fde9505d8b1f39131eb5eb080d4e58b4e",
+      "records": 21
+    },
+    {
+      "path": "analyses/gen3lc.json",
+      "bytes": 14109,
+      "sha256": "7cc50905bb4407b35db5b338bbabcf48e3a67030fb856f457b3cdc252f49c8d6",
+      "records": 41
+    },
+    {
+      "path": "analyses/gen3nu.json",
+      "bytes": 537385,
+      "sha256": "c984bf5333850d8aa56b66ad1b4bf15fc2d42b0d738772d0d9414cbe0fd5939d",
+      "records": 83
+    },
+    {
+      "path": "analyses/gen3ou.json",
+      "bytes": 920405,
+      "sha256": "aac017f3e9bf79d209793bb4d23652ad0332602c9bc889635939a4e0f042f3d4",
+      "records": 105
+    },
+    {
+      "path": "analyses/gen3pu.json",
+      "bytes": 3291,
+      "sha256": "3b40050a818c34939371c20aa265746c2c431a92cd21da5bf264ecbb9efc2e54",
+      "records": 57
+    },
+    {
+      "path": "analyses/gen3ru.json",
+      "bytes": 2599,
+      "sha256": "8bb22714a120bd9fe3e4d8b1b2da858ec18825153a83ab29a06b8cc16a2394e2",
+      "records": 45
+    },
+    {
+      "path": "analyses/gen3ubers.json",
+      "bytes": 196045,
+      "sha256": "e6e7a9e707e60262125d80f799b529b2c073967b513ef89de68ebe921853521e",
+      "records": 29
+    },
+    {
+      "path": "analyses/gen3uu.json",
+      "bytes": 306223,
+      "sha256": "49ec55c6a1d5c13a04b26cb7c52e91c238caa240a55f47f171b58152a991fb7b",
+      "records": 71
+    },
+    {
+      "path": "analyses/gen3zu.json",
+      "bytes": 286616,
+      "sha256": "49e66c9ed33584353080b2f627771c19e180d2d1facedf489cc6390fb3115b56",
+      "records": 59
+    },
+    {
+      "path": "analyses/gen4.json",
+      "bytes": 6492686,
+      "sha256": "3b0e90034ecb9fbcb4b8712cea0202473bce2e40d601c7e9bec3ee76e94cc566",
+      "records": 493
+    },
+    {
+      "path": "analyses/gen4anythinggoes.json",
+      "bytes": 155760,
+      "sha256": "e969ff25440850893a4141ba9d6ea86a644a5a43a348e355ee3c8cb73862237c",
+      "records": 18
+    },
+    {
+      "path": "analyses/gen4cap.json",
+      "bytes": 751,
+      "sha256": "65fc47824638b4a3d89c2f5e720064f23e68a7467465b06b552cd4606d15d6ca",
+      "records": 11
+    },
+    {
+      "path": "analyses/gen4doublesou.json",
+      "bytes": 102651,
+      "sha256": "2fd53663434764d1a960dc83cd1bdd8fb4e9b92ab94dd9f6ae68712beca62975",
+      "records": 21
+    },
+    {
+      "path": "analyses/gen4lc.json",
+      "bytes": 873133,
+      "sha256": "3c93c361b5a0ae4ba070d7f7bc944885cd131a094b9b0b2703a61e63a9e22e68",
+      "records": 154
+    },
+    {
+      "path": "analyses/gen4nu.json",
+      "bytes": 237290,
+      "sha256": "f05c898abcad73b202a0a5fb39f3cdc209a45ba801055465cc4fc2c6f1fc4e09",
+      "records": 46
+    },
+    {
+      "path": "analyses/gen4ou.json",
+      "bytes": 1588486,
+      "sha256": "153b787f99da0ea0b582b02a5badef0c61680f3a1f7e4b8cc8be8c4b3b72abdb",
+      "records": 89
+    },
+    {
+      "path": "analyses/gen4pu.json",
+      "bytes": 8753,
+      "sha256": "642724b38bae727e160a88d4e7ed7b7c8d358b86f1b964535ea48bfe828f0114",
+      "records": 35
+    },
+    {
+      "path": "analyses/gen4ubers.json",
+      "bytes": 792216,
+      "sha256": "0e933f04c27c455b7f64485570ef3d15c59080aef8d4b7d68f492705dc0b3ca0",
+      "records": 58
+    },
+    {
+      "path": "analyses/gen4uu.json",
+      "bytes": 2597495,
+      "sha256": "79ed3ffaa3884bb3663074dbc276add84916da179cb8203e39fdf51a717f772d",
+      "records": 221
+    },
+    {
+      "path": "analyses/gen4vgc2009.json",
+      "bytes": 77504,
+      "sha256": "30e3847d32627a23c7937c86ced804c25f64cd379807355d9a93d0c5a0a7d486",
+      "records": 16
+    },
+    {
+      "path": "analyses/gen4vgc2010.json",
+      "bytes": 33076,
+      "sha256": "d95216f9459c87779e505705bc1caaf82c8180630f78b81039277ef090ba0b24",
+      "records": 5
+    },
+    {
+      "path": "analyses/gen4zu.json",
+      "bytes": 2975,
+      "sha256": "b7bf733bf0aaf5ae719759098b6a50ee74820ab691a0b15a5fa2493f0eccffad",
+      "records": 48
+    },
+    {
+      "path": "analyses/gen5.json",
+      "bytes": 9641419,
+      "sha256": "a417799f030daf6d4e5f1f34cbeba2dd736bd3a2244c14046473eda4d8725a2f",
+      "records": 638
+    },
+    {
+      "path": "analyses/gen51v1.json",
+      "bytes": 54247,
+      "sha256": "e0683d68f6b35b631de6c120fec39ba72eef7adfae7adb001e12b5ce3b158215",
+      "records": 21
+    },
+    {
+      "path": "analyses/gen5cap.json",
+      "bytes": 1308,
+      "sha256": "3d29dbd37c45aa5322b58be6d76dbefdf7cc4bb031f8b9c2a77ea91bf5ff9187",
+      "records": 16
+    },
+    {
+      "path": "analyses/gen5doublesou.json",
+      "bytes": 147382,
+      "sha256": "8d24eeeaf261cb79f28d212445199ccef24ba39873d147dbcd33ffaaeaf6badb",
+      "records": 37
+    },
+    {
+      "path": "analyses/gen5dreamworldou.json",
+      "bytes": 420948,
+      "sha256": "12d4dc7cb45389a101b267ecde2aa66fc0e888726e843df252b4b95cb7405ea1",
+      "records": 42
+    },
+    {
+      "path": "analyses/gen5lc.json",
+      "bytes": 869765,
+      "sha256": "0108536cb470d3d45846f744bc1a5f56a60a79dac81116f312aeaba40de6d5b5",
+      "records": 195
+    },
+    {
+      "path": "analyses/gen5monotype.json",
+      "bytes": 48961,
+      "sha256": "a7bc3895d1c5e024d1797baf3200f6bf814235e11f9e04a546c254279df060c0",
+      "records": 85
+    },
+    {
+      "path": "analyses/gen5nu.json",
+      "bytes": 1484705,
+      "sha256": "58793f7e42c4dadda5d1207de9fc6d3ca69449d58a6e2bd686a02edb20122a68",
+      "records": 205
+    },
+    {
+      "path": "analyses/gen5ou.json",
+      "bytes": 714031,
+      "sha256": "40252093c82a2503fa92445c79c59ea2303c705c50fa7c0a014b7b7aba285d52",
+      "records": 79
+    },
+    {
+      "path": "analyses/gen5pu.json",
+      "bytes": 166988,
+      "sha256": "a071f23de08a7fd670d1c2f3bd5cdba7ac8249b7c8b3c21e5f684f96de632131",
+      "records": 46
+    },
+    {
+      "path": "analyses/gen5ru.json",
+      "bytes": 1503293,
+      "sha256": "485851be4758349356e769e4d43876e3d23b6c06f28d34b2265bd057567928a6",
+      "records": 128
+    },
+    {
+      "path": "analyses/gen5ubers.json",
+      "bytes": 1158816,
+      "sha256": "36a894c3fc5bba2fd3e614adbe12824e90a19d76d43db115e352c085a27784c1",
+      "records": 81
+    },
+    {
+      "path": "analyses/gen5uu.json",
+      "bytes": 1159361,
+      "sha256": "e5da66ae49b1b3a292089024aab85bd9bc3b1eecea512299837baa3d23229e1b",
+      "records": 122
+    },
+    {
+      "path": "analyses/gen5vgc2011.json",
+      "bytes": 336847,
+      "sha256": "099cd63363c1111e661a2c0df36e4dbf9edff4583dd98b02a3413617f64cbff8",
+      "records": 61
+    },
+    {
+      "path": "analyses/gen5vgc2012.json",
+      "bytes": 1041093,
+      "sha256": "3b07099fcfc78c59530253b40b13e33efa6a080669756d6475d4baf89b114585",
+      "records": 160
+    },
+    {
+      "path": "analyses/gen5vgc2013.json",
+      "bytes": 142491,
+      "sha256": "8a7e34b2874905a2335d584383fe77e9c1648105efb7514090f83b1cb299aec0",
+      "records": 30
+    },
+    {
+      "path": "analyses/gen5zu.json",
+      "bytes": 355398,
+      "sha256": "ed0c846cbe5eeb1d6a72ae9c737230d4b26eb76c86ee63380cb889678f5791b2",
+      "records": 82
+    },
+    {
+      "path": "analyses/gen6.json",
+      "bytes": 14064746,
+      "sha256": "88b0e0b1d0b040b44d75d8ccec77c3fc8d510d12a775080b9ce7f4fff3447573",
+      "records": 728
+    },
+    {
+      "path": "analyses/gen61v1.json",
+      "bytes": 19894,
+      "sha256": "9a4ab12d21dd1442a5925b6923440ad7749ebca278e0fd72f0664422eda2c589",
+      "records": 82
+    },
+    {
+      "path": "analyses/gen6almostanyability.json",
+      "bytes": 305903,
+      "sha256": "0926a569ee9aa798b241c5e2de65b1a443093a141427c4e300b1f55f79b5e396",
+      "records": 29
+    },
+    {
+      "path": "analyses/gen6anythinggoes.json",
+      "bytes": 225703,
+      "sha256": "8a228b2a932d5acd423dedd9dfa2a82d3406a46786876484bbc0349d112bfd88",
+      "records": 21
+    },
+    {
+      "path": "analyses/gen6balancedhackmons.json",
+      "bytes": 291537,
+      "sha256": "de400fcddd273523eaaa43d63ec0711c0da252d4cfc35803af3a665bbe528870",
+      "records": 24
+    },
+    {
+      "path": "analyses/gen6battlespotdoubles.json",
+      "bytes": 628592,
+      "sha256": "75cd8928dd8098c946212770e3854028a8e30fe063cacace98906676196657e5",
+      "records": 81
+    },
+    {
+      "path": "analyses/gen6battlespotsingles.json",
+      "bytes": 1094796,
+      "sha256": "464b4e24ddb39aac0339c84dea96872895a39821636d6e88af55f15e1528b280",
+      "records": 67
+    },
+    {
+      "path": "analyses/gen6battlespottriples.json",
+      "bytes": 45833,
+      "sha256": "f7ef57430351f8df00ac6095f51e077090166e073803abc361dc5ed60a3bc580",
+      "records": 4
+    },
+    {
+      "path": "analyses/gen6cap.json",
+      "bytes": 568692,
+      "sha256": "ce492e224bc7061d75e401f4763edc031685b1afa38c5c1eae1efafd3c1fda40",
+      "records": 49
+    },
+    {
+      "path": "analyses/gen6doublesou.json",
+      "bytes": 531315,
+      "sha256": "143e5b58b773757e8d487799b124fd2d0a80dc5742d2116f8a3d31b14ae06167",
+      "records": 63
+    },
+    {
+      "path": "analyses/gen6lc.json",
+      "bytes": 1122223,
+      "sha256": "f5a009d3865dcd5017fa4a4ec61bdc8a4438251650699ab4256fcb9fe3f58a10",
+      "records": 199
+    },
+    {
+      "path": "analyses/gen6middlecup.json",
+      "bytes": 86592,
+      "sha256": "d3dbd51104a1df62b94854c0428e000740cfa6d3343513e745e93fbedee52b59",
+      "records": 20
+    },
+    {
+      "path": "analyses/gen6monotype.json",
+      "bytes": 770975,
+      "sha256": "da9cbd47f0969edfe8f4c43552b1c0276d69f5080d9ebbd50368e6c0a27850b5",
+      "records": 110
+    },
+    {
+      "path": "analyses/gen6nu.json",
+      "bytes": 1386342,
+      "sha256": "875e88cac7a80aa47cae2d7c83a4c86c94fa9c9afa51fa93c315cd623728dc07",
+      "records": 131
+    },
+    {
+      "path": "analyses/gen6ou.json",
+      "bytes": 1295340,
+      "sha256": "60debd6aed8b2276480957be57fa76e33f88e92696fedea3149e9a64925ed421",
+      "records": 108
+    },
+    {
+      "path": "analyses/gen6pu.json",
+      "bytes": 1345171,
+      "sha256": "9e4cda43dd066536acf96cff5d48003d9ae9f89d2a80171aa17229ab30a537a0",
+      "records": 186
+    },
+    {
+      "path": "analyses/gen6purehackmons.json",
+      "bytes": 375623,
+      "sha256": "71537b912c55e2867985f9b4c933f234e1a3dbdbc06c550c476342a4fcb0201d",
+      "records": 45
+    },
+    {
+      "path": "analyses/gen6ru.json",
+      "bytes": 850959,
+      "sha256": "6d482801bff2b0cc5b5feb4de10f778282baa833a84d04dcefe0f36a1703475c",
+      "records": 97
+    },
+    {
+      "path": "analyses/gen6stabmons.json",
+      "bytes": 342246,
+      "sha256": "bc95eb11dbf2e0e6ea67d47cdae9212f389e0a63ae0a29afea538336abf086d3",
+      "records": 31
+    },
+    {
+      "path": "analyses/gen6ubers.json",
+      "bytes": 872590,
+      "sha256": "dc7953c2f9af79f3eb1af511c6f8acc94d00264f380540c9a86c4a6ae03233e7",
+      "records": 80
+    },
+    {
+      "path": "analyses/gen6uu.json",
+      "bytes": 1134832,
+      "sha256": "5524cca0bb88830b7e5cdbb7083eb32d99d8e9db621724dd8ead737258794df6",
+      "records": 125
+    },
+    {
+      "path": "analyses/gen6vgc2014.json",
+      "bytes": 326459,
+      "sha256": "8fd00284f343766ac497b309be4646311344c43ccd90d709120def29d23d2220",
+      "records": 35
+    },
+    {
+      "path": "analyses/gen6vgc2016.json",
+      "bytes": 202351,
+      "sha256": "54dd1a4fedc3dfe544dcc1744c0be770ca2ec28f285452593e13da27c7a87e3d",
+      "records": 21
+    },
+    {
+      "path": "analyses/gen6zu.json",
+      "bytes": 195883,
+      "sha256": "f94c4b92286d6dbfc239b9a369e318d57d3ea11a306d8a36cd72c23247424381",
+      "records": 108
+    },
+    {
+      "path": "analyses/gen7.json",
+      "bytes": 14973934,
+      "sha256": "8b18b0226634489b4316de44c735f14e2752ecdb17acfc50838566690934346d",
+      "records": 830
+    },
+    {
+      "path": "analyses/gen71v1.json",
+      "bytes": 869815,
+      "sha256": "f5b929093c20b9d807eca788579fc732896941f6f59865cfe6788798c0badb47",
+      "records": 159
+    },
+    {
+      "path": "analyses/gen7anythinggoes.json",
+      "bytes": 304704,
+      "sha256": "ec1ef045252f79c5a170deab2129424b82aa51985e4c0645e196b7c63796f0db",
+      "records": 28
+    },
+    {
+      "path": "analyses/gen7balancedhackmons.json",
+      "bytes": 449955,
+      "sha256": "75a55ed95d6d200fad424be6736d79fea0a960c6b7649110e5cd2d5b8e349137",
+      "records": 25
+    },
+    {
+      "path": "analyses/gen7battlespotdoubles.json",
+      "bytes": 25654,
+      "sha256": "e6c899aa8066d91f4bc6607d42fc057f127790a1337ef46736edc164299355d6",
+      "records": 5
+    },
+    {
+      "path": "analyses/gen7battlespotsingles.json",
+      "bytes": 520297,
+      "sha256": "77a512d872faa4ece271b77af2bb04ea4b9d54c17447655c91c8056fb5e44de0",
+      "records": 91
+    },
+    {
+      "path": "analyses/gen7cap.json",
+      "bytes": 242488,
+      "sha256": "80862ad3228676c40d24bc1703c6ebf8126d668a40cbdefd255fe4db0f347333",
+      "records": 37
+    },
+    {
+      "path": "analyses/gen7doublesou.json",
+      "bytes": 592842,
+      "sha256": "6b59249b8a8f6d0855287817064e26fd80117bad487f2834380f01446de2a7f2",
+      "records": 65
+    },
+    {
+      "path": "analyses/gen7lc.json",
+      "bytes": 1385720,
+      "sha256": "0147be254a10916513b2a61c1cb4b5722bcf87059a6a0bbb062d23d40415a867",
+      "records": 236
+    },
+    {
+      "path": "analyses/gen7letsgoou.json",
+      "bytes": 181198,
+      "sha256": "c771699917aa9b48051f14f84169a2373c6d4e4848971757f77362a56b212eb9",
+      "records": 44
+    },
+    {
+      "path": "analyses/gen7mixandmega.json",
+      "bytes": 162833,
+      "sha256": "10f3b777871aa1c88bc59adbcafb732614fa24a1f2f9b4c8b716ad4f6f9e9718",
+      "records": 14
+    },
+    {
+      "path": "analyses/gen7monotype.json",
+      "bytes": 2164974,
+      "sha256": "c18ec659c9f421c92c9903d76046a370b524d9332fa15a5c9f577677f4a813bc",
+      "records": 145
+    },
+    {
+      "path": "analyses/gen7nfe.json",
+      "bytes": 2074,
+      "sha256": "98224d2c1b828de62472c9aa3c3d8b07ddc7bc4544e214377a37510dd9c1972b",
+      "records": 20
+    },
+    {
+      "path": "analyses/gen7nu.json",
+      "bytes": 583114,
+      "sha256": "43caf5ec0bf9ec1cf64ae66c3cbc97aec7dd44942b1d791834ef231aecccaffa",
+      "records": 73
+    },
+    {
+      "path": "analyses/gen7ou.json",
+      "bytes": 1197737,
+      "sha256": "d1a90029d695ed3e3ba5d09f58b6e419f4d89e092cc40b1cfa69e1385895f56c",
+      "records": 105
+    },
+    {
+      "path": "analyses/gen7pu.json",
+      "bytes": 1533659,
+      "sha256": "c79151182ee2eeec89090a124021ee3bef1baf9512338c30b088b03cc1569d38",
+      "records": 245
+    },
+    {
+      "path": "analyses/gen7ru.json",
+      "bytes": 772231,
+      "sha256": "b94e3bb719efecd05408adbcaaa464d015f9210ce8745da7d5c942a68a892d99",
+      "records": 100
+    },
+    {
+      "path": "analyses/gen7ubers.json",
+      "bytes": 1356892,
+      "sha256": "60a6c346501a0b4f07d11a4070d0011486b3d3fd101d8ba4f6632fed0698ed04",
+      "records": 87
+    },
+    {
+      "path": "analyses/gen7uu.json",
+      "bytes": 1262067,
+      "sha256": "f6fe185c26ad22b9df7d4d26729c64025d868ec985faf6e1bed07f37954249fd",
+      "records": 113
+    },
+    {
+      "path": "analyses/gen7vgc2017.json",
+      "bytes": 398745,
+      "sha256": "82c9c0af7ca7f87e8bca2910b492304f40dfd9c124267e23a358b1416e8ca4a7",
+      "records": 44
+    },
+    {
+      "path": "analyses/gen7vgc2018.json",
+      "bytes": 183533,
+      "sha256": "8617f03f968e70073c914fc1f5b656f46e59b2f40f64a1a93296e4b4ddaad2ff",
+      "records": 51
+    },
+    {
+      "path": "analyses/gen7vgc2019.json",
+      "bytes": 26703,
+      "sha256": "ca479077b6979d5d79823dfeb96fe5ca6c0ba9d3ae5d46a5d073a76090445b83",
+      "records": 44
+    },
+    {
+      "path": "analyses/gen7zu.json",
+      "bytes": 711941,
+      "sha256": "f077aece14f9ac938fce9870cb1a722cb75181419c98baf6ef161c3cfd48d745",
+      "records": 100
+    },
+    {
+      "path": "analyses/gen8.json",
+      "bytes": 7983555,
+      "sha256": "c39be4b6db047e2230916e3e1746c240642c30197bdf23203b01b2c32d11ee58",
+      "records": 624
+    },
+    {
+      "path": "analyses/gen81v1.json",
+      "bytes": 241415,
+      "sha256": "30552c438b66d746e2763bce0d11301a52d972ea8b2972a14649d0ffa62c7c0e",
+      "records": 132
+    },
+    {
+      "path": "analyses/gen82v2doubles.json",
+      "bytes": 56693,
+      "sha256": "a206bc6d367588b051ece519a61f18b8acfdeb72df1bec36c3eae5f4671f702c",
+      "records": 37
+    },
+    {
+      "path": "analyses/gen8almostanyability.json",
+      "bytes": 413675,
+      "sha256": "72681f3a7e8791c247d53d5ff0c530ba32bc696325d5c19ef3eaf095c4b41149",
+      "records": 82
+    },
+    {
+      "path": "analyses/gen8anythinggoes.json",
+      "bytes": 247553,
+      "sha256": "d270b598645e505414fcf76e70ca15fe80919a8826dfcd06ae8cf6d3e19013d7",
+      "records": 51
+    },
+    {
+      "path": "analyses/gen8balancedhackmons.json",
+      "bytes": 49822,
+      "sha256": "c1e669426d02861ca4926451ea3b259279b3a6417e76c3a37658866190b39799",
+      "records": 51
+    },
+    {
+      "path": "analyses/gen8battlestadiumdoubles.json",
+      "bytes": 1270,
+      "sha256": "56ec9c3daa999a762043ff5f6cfc1701499fe352e67f4f7a1b91599cc9abdf53",
+      "records": 17
+    },
+    {
+      "path": "analyses/gen8battlestadiumsingles.json",
+      "bytes": 262046,
+      "sha256": "64e2571d0e6a4b78d6dd7700def207ea401a9f49c0d4eb644353f87d76fb3b2e",
+      "records": 89
+    },
+    {
+      "path": "analyses/gen8bdspou.json",
+      "bytes": 170522,
+      "sha256": "e3740ed54738f50e36fc9f039125c15c33aebbcb3e2cf6d689cb45d6b98a76c1",
+      "records": 57
+    },
+    {
+      "path": "analyses/gen8camomons.json",
+      "bytes": 89959,
+      "sha256": "b694a722681539bdbf9e5f21d113c3ef6450d33428484a73d801a84958b5dbf7",
+      "records": 25
+    },
+    {
+      "path": "analyses/gen8cap.json",
+      "bytes": 265399,
+      "sha256": "2752a8804c38d30d354b03424d27b8474894282ec2c6c876e175409feeff7003",
+      "records": 58
+    },
+    {
+      "path": "analyses/gen8dlc1nationaldexag.json",
+      "bytes": 191486,
+      "sha256": "a0dd85c9b9f798d650d23bfe4b6c3d157fd584c4f1d7643caad73942bc73b15d",
+      "records": 41
+    },
+    {
+      "path": "analyses/gen8doublesou.json",
+      "bytes": 201260,
+      "sha256": "565f46626b7ccda539c4a195b533a9bb9aa04649d3124440cc034d0a28e6bab0",
+      "records": 54
+    },
+    {
+      "path": "analyses/gen8godlygift.json",
+      "bytes": 359486,
+      "sha256": "fee70e6014663a906cb70e43631fcdfbedca9697976693518fbbe45e70243f89",
+      "records": 110
+    },
+    {
+      "path": "analyses/gen8lc.json",
+      "bytes": 159857,
+      "sha256": "1aa45ff0af8600d0a5a33eba5a40d5b5d69da04cc0bf989f488722cbaa0ce63b",
+      "records": 59
+    },
+    {
+      "path": "analyses/gen8mixandmega.json",
+      "bytes": 9867,
+      "sha256": "ac949d3f90b9925ecdb7c84e5602a5fa8deeee6bd7f11cfd63bc08cdd7f82c8b",
+      "records": 26
+    },
+    {
+      "path": "analyses/gen8monotype.json",
+      "bytes": 866418,
+      "sha256": "9a529c0de3bb50d65ac4d153e6f9c57e0da7f1f33b7f51c52612085d549228b4",
+      "records": 152
+    },
+    {
+      "path": "analyses/gen8nationaldex.json",
+      "bytes": 594548,
+      "sha256": "b1f2bfd5376c33fa5c6214ef8923e2821b8db04ee47e5f0a15a692e07fbbaa71",
+      "records": 97
+    },
+    {
+      "path": "analyses/gen8nationaldexmonotype.json",
+      "bytes": 326402,
+      "sha256": "3c949bc0b2369388dd60f83055a2f68eb2bdfc2b0da32c0a3c9af63b72c95874",
+      "records": 84
+    },
+    {
+      "path": "analyses/gen8nationaldexru.json",
+      "bytes": 10205,
+      "sha256": "540a74f85ef0af0554d9f3286f3addf18549b0ab526b4b62169c34a286575a3b",
+      "records": 90
+    },
+    {
+      "path": "analyses/gen8nfe.json",
+      "bytes": 191300,
+      "sha256": "2659c78d85d128b83d4f060a629ed08990fbfdddd48a682e92a0714596ee224f",
+      "records": 52
+    },
+    {
+      "path": "analyses/gen8nu.json",
+      "bytes": 350132,
+      "sha256": "374fa88c31574ec908446d53ebfad9007257ac15d56eec6689e4347a68b02239",
+      "records": 78
+    },
+    {
+      "path": "analyses/gen8ou.json",
+      "bytes": 484243,
+      "sha256": "47d21a4ce1fe432755d122d4e2973c5c211e75ef1e5be3fec29478d0fbd72099",
+      "records": 100
+    },
+    {
+      "path": "analyses/gen8pu.json",
+      "bytes": 257283,
+      "sha256": "e36bdb088053200175e4c5655416a73e592fad3f62be92852f62d9af5ad1fba8",
+      "records": 87
+    },
+    {
+      "path": "analyses/gen8ru.json",
+      "bytes": 405950,
+      "sha256": "a6384e06f66b7ac2548ea961f2ed0f161489b2f76d5b56546283bd737562a826",
+      "records": 113
+    },
+    {
+      "path": "analyses/gen8stabmons.json",
+      "bytes": 80915,
+      "sha256": "2a9c1723fedfe96079537fcb60002cbc97e515daa75ca8681feceeae478c80e1",
+      "records": 32
+    },
+    {
+      "path": "analyses/gen8ubers.json",
+      "bytes": 464632,
+      "sha256": "165e51608023cdfa71805dae41e51e5c3c7a9820ab06d4d15374963eef94023d",
+      "records": 76
+    },
+    {
+      "path": "analyses/gen8uu.json",
+      "bytes": 550545,
+      "sha256": "dbbfd8e838edf4019a7043f3935bf3eb5a86038a24000eca6b7a828a51b10cd2",
+      "records": 87
+    },
+    {
+      "path": "analyses/gen8vgc2020.json",
+      "bytes": 1111,
+      "sha256": "568100d003a149fdc7eb02b4d4f5333509c08adcb0841c102877184eadbca51f",
+      "records": 22
+    },
+    {
+      "path": "analyses/gen8vgc2021.json",
+      "bytes": 97746,
+      "sha256": "a21e6151db51e92f7c58cfd716211bf7a2c4e60b6f784c7168067afe5a88ce84",
+      "records": 31
+    },
+    {
+      "path": "analyses/gen8vgc2022.json",
+      "bytes": 67417,
+      "sha256": "02db8c6f138ff7c7e0125dbdf27398dd7b53920bb1254b75b955d4ba0ee619ee",
+      "records": 19
+    },
+    {
+      "path": "analyses/gen8zu.json",
+      "bytes": 471042,
+      "sha256": "63f94d1b45303bf01a94a50c6b93f0fe81136033c91b5123a8621882e6822d9b",
+      "records": 153
+    },
+    {
+      "path": "analyses/gen9.json",
+      "bytes": 9059352,
+      "sha256": "c8f9e67eeba439c81f5145f42ea69ff8e730acf1296b140076e6063ae017c1a2",
+      "records": 653
+    },
+    {
+      "path": "analyses/gen91v1.json",
+      "bytes": 182578,
+      "sha256": "af6cf3cbfe02bca89ddcb50ff2c129858345b29b66be3c83a731c35ffc8fbe60",
+      "records": 66
+    },
+    {
+      "path": "analyses/gen9almostanyability.json",
+      "bytes": 261589,
+      "sha256": "e42ada8f0520da4190391ffde7abfc8210317e889422b0945818dc1723b5f326",
+      "records": 84
+    },
+    {
+      "path": "analyses/gen9anythinggoes.json",
+      "bytes": 234785,
+      "sha256": "08ff13999c484c4b1228918987fd2d23ff63d52208fd29d7095c02f739d816b5",
+      "records": 37
+    },
+    {
+      "path": "analyses/gen9balancedhackmons.json",
+      "bytes": 103194,
+      "sha256": "cb820632896871748e289c4ce6f04df337039c7bb3b44ab5bab734d758347594",
+      "records": 32
+    },
+    {
+      "path": "analyses/gen9battlestadiumsingles.json",
+      "bytes": 838466,
+      "sha256": "6250180a655d5bfdd75108e8f20427e45c50bbb81af3c1d65cff78f132f382ad",
+      "records": 139
+    },
+    {
+      "path": "analyses/gen9cap.json",
+      "bytes": 142163,
+      "sha256": "b25cbe46cf9d262ba8d3c6ec4f60a71f8f249a7df8b34ca9d57fbc691c42c053",
+      "records": 44
+    },
+    {
+      "path": "analyses/gen9doublesou.json",
+      "bytes": 143682,
+      "sha256": "8e2500c926d87f6fa1a45c054800806e87686b9f5f8d24aa404930b41049e292",
+      "records": 54
+    },
+    {
+      "path": "analyses/gen9godlygift.json",
+      "bytes": 127409,
+      "sha256": "f1d0dd3ed290bf72a3d91d01bc1faf1eb4f8ed6bb312f591ad98634c04a4d097",
+      "records": 195
+    },
+    {
+      "path": "analyses/gen9inheritance.json",
+      "bytes": 3730,
+      "sha256": "7e31f50483cd319d8c971ad960d958b8555b5f1678f66d55884277b3caba9204",
+      "records": 32
+    },
+    {
+      "path": "analyses/gen9lc.json",
+      "bytes": 93664,
+      "sha256": "079fd6074c4423d8e783e67ba274c2d353f312fb1f1e37e35f345305bb5738fc",
+      "records": 70
+    },
+    {
+      "path": "analyses/gen9mixandmega.json",
+      "bytes": 56226,
+      "sha256": "a07ff89388ef6deebd095b0e0f55b24d038bc5bd90f517e651da822736051476",
+      "records": 33
+    },
+    {
+      "path": "analyses/gen9monotype.json",
+      "bytes": 1112993,
+      "sha256": "db21d2607764b17c8ca630ce3a9af008a1e1e7831c2882579f463050e8e09d58",
+      "records": 206
+    },
+    {
+      "path": "analyses/gen9nationaldex.json",
+      "bytes": 481664,
+      "sha256": "72604a302ca1ba6585bcd7e3c6c7c28076df342ff97da5f37969bb0793912a15",
+      "records": 100
+    },
+    {
+      "path": "analyses/gen9nationaldexdoubles.json",
+      "bytes": 9708,
+      "sha256": "95c90f90fd0a56c5327c929b3f0acfe149a210ee205c628645540b9a58713e94",
+      "records": 37
+    },
+    {
+      "path": "analyses/gen9nationaldexmonotype.json",
+      "bytes": 499663,
+      "sha256": "06a86ee8a5841fb41ea056eea68d6ffa4c66569fa093170efc1b5a8fd350f43a",
+      "records": 157
+    },
+    {
+      "path": "analyses/gen9nationaldexru.json",
+      "bytes": 6801,
+      "sha256": "fe15156729b52e246fc145fb56379ab939470c800714e22af3647c0b0c9f7656",
+      "records": 63
+    },
+    {
+      "path": "analyses/gen9nationaldexubers.json",
+      "bytes": 452829,
+      "sha256": "b6168cb7cdd3a43671f797f11eb5b71dd719b462c28cc9a69270495861c6310d",
+      "records": 57
+    },
+    {
+      "path": "analyses/gen9nationaldexuu.json",
+      "bytes": 251355,
+      "sha256": "a9866f025585cd9101ce02eed60440c14c750825d5b07389182003c3a35eb65c",
+      "records": 57
+    },
+    {
+      "path": "analyses/gen9nfe.json",
+      "bytes": 200441,
+      "sha256": "fb962f4e5b8da6aab2cd1e156f2018b9020003fe57106c2233cd60adcc54b4da",
+      "records": 62
+    },
+    {
+      "path": "analyses/gen9nu.json",
+      "bytes": 482300,
+      "sha256": "09684b7d10e2552e214dd5766f9f177f7d2993c4e10d7771b68b14c4e7938485",
+      "records": 83
+    },
+    {
+      "path": "analyses/gen9ou.json",
+      "bytes": 866115,
+      "sha256": "383a202a020a659edf503cb878fd9d5289b75dcf34131025abdd5bbf5a15b024",
+      "records": 108
+    },
+    {
+      "path": "analyses/gen9partnersincrime.json",
+      "bytes": 36241,
+      "sha256": "647df98883f8a1b05295aaf20407c6cf02c12f9919aad268601520c63d38398f",
+      "records": 55
+    },
+    {
+      "path": "analyses/gen9pu.json",
+      "bytes": 172048,
+      "sha256": "ec1ec408569a0e63d222af5e00c5e3d80079bf3e49d3fedf4b8d86395113eaf2",
+      "records": 95
+    },
+    {
+      "path": "analyses/gen9ru.json",
+      "bytes": 516353,
+      "sha256": "a1a7284e94861f5bce30eebd1754301210627ee8f680188c20f8d48077d89546",
+      "records": 93
+    },
+    {
+      "path": "analyses/gen9stabmons.json",
+      "bytes": 14456,
+      "sha256": "c8f4af7a294453af299f369f1515e6d745db9890ea9f72241a1310f646cd10d1",
+      "records": 105
+    },
+    {
+      "path": "analyses/gen9ubers.json",
+      "bytes": 270837,
+      "sha256": "bf7b40b62c47feba1c9ebe32e5374b2fd901207171d92356238095a6e7650f50",
+      "records": 85
+    },
+    {
+      "path": "analyses/gen9ubersuu.json",
+      "bytes": 53477,
+      "sha256": "9474b42664c434717202e5cceb5504ff379699c90f24596e92fbe7b5d6e5621e",
+      "records": 74
+    },
+    {
+      "path": "analyses/gen9uu.json",
+      "bytes": 254763,
+      "sha256": "1a07c2fcbd3f8a000b2100f85e83c2eb05f6eee6e21a8a8b1a53d071ee86cc36",
+      "records": 88
+    },
+    {
+      "path": "analyses/gen9vgc2023.json",
+      "bytes": 1555,
+      "sha256": "d7be1f44df5d3593819c114d2c7ce8049ec98f2ed6e98b492318b4639fbdb2a3",
+      "records": 27
+    },
+    {
+      "path": "analyses/gen9vgc2024.json",
+      "bytes": 372944,
+      "sha256": "295c5e97ebe31c95d30c2deea42aafa135dae2a97cf64e66bd0d48debf34ca34",
+      "records": 86
+    },
+    {
+      "path": "analyses/gen9vgc2025.json",
+      "bytes": 469672,
+      "sha256": "ffcb6f3bb10ae67d2b8ae30b13250c2fc57023adb0634587b51fd1c802a67f67",
+      "records": 76
+    },
+    {
+      "path": "analyses/gen9zu.json",
+      "bytes": 299010,
+      "sha256": "c963af1a1dc4ea65118dc50482433ade7cf18a9ee49dd783ac2057d2c0782303",
+      "records": 88
+    },
+    {
+      "path": "analyses/index.json",
+      "bytes": 7012,
+      "sha256": "06bc9bf4bacb0d0e421d74797d889665e8919d27d0e25f9b887e08757d6b9abd",
+      "records": 183
+    },
+    {
+      "path": "formats/index.json",
+      "bytes": 17425,
+      "sha256": "313f0be431c4cd86308552dc149a8fc4900ff2b4880780c64aab01c320ed93ef",
+      "records": 449
+    },
+    {
+      "path": "sets/champions.json",
+      "bytes": 59272,
+      "sha256": "92b66d6362da2629ce1c3168e3d8995a16d3966f0cefe4926db05774cff7b30b",
+      "records": 93
+    },
+    {
+      "path": "sets/championsbattlestadiumsingles.json",
+      "bytes": 18343,
+      "sha256": "70593f2a54f9a3a36bf495d66939ee5a228d380671e30b052b8301fe59a5e0e0",
+      "records": 46
+    },
+    {
+      "path": "sets/championsou.json",
+      "bytes": 20082,
+      "sha256": "a0836e539d40fe1ec00b846817afcc2f55b2c2c8d5367affb556d43c86b18c79",
+      "records": 54
+    },
+    {
+      "path": "sets/championsvgc2026.json",
+      "bytes": 19337,
+      "sha256": "a2a9cb2eeeb50e50669830376a1c7374f86a1839370c67b201500edbdb10848b",
+      "records": 60
+    },
+    {
+      "path": "sets/gen1.json",
+      "bytes": 68968,
+      "sha256": "cf23b8c7bc70f6db5620a7c60c8cec25a7f6120553ab8297cc096dcb71aafcb1",
+      "records": 149
+    },
+    {
+      "path": "sets/gen11v1.json",
+      "bytes": 2724,
+      "sha256": "2f3e96145d4c9b379010cc1710448262f2a103fc905125b5b8eb9a517ca36b21",
+      "records": 26
+    },
+    {
+      "path": "sets/gen1lc.json",
+      "bytes": 6121,
+      "sha256": "a7c293aa2644b88112b5b412f5a7b9b6e754f4e9d4fe0e056c6ec1146a259a72",
+      "records": 54
+    },
+    {
+      "path": "sets/gen1lclevel100.json",
+      "bytes": 5590,
+      "sha256": "8534a57b5bacc52aac58877ad08d01f9855fbe23adcc028e8834858bcb848e21",
+      "records": 51
+    },
+    {
+      "path": "sets/gen1middlecup.json",
+      "bytes": 1473,
+      "sha256": "0842481adf1274247150982f234046bf9166f8da64155a81df20854418f0d724",
+      "records": 14
+    },
+    {
+      "path": "sets/gen1monotype.json",
+      "bytes": 2466,
+      "sha256": "4e84ff55284e456daa20f1b6b70d69f6bf64e23c908ef1067a216c4ebaf5de42",
+      "records": 16
+    },
+    {
+      "path": "sets/gen1nc1997.json",
+      "bytes": 6835,
+      "sha256": "06eff77afee0749ef72a0e7e6b61a9d247807d9df812aaebaabecf6fd4c188f3",
+      "records": 50
+    },
+    {
+      "path": "sets/gen1nc1999.json",
+      "bytes": 3049,
+      "sha256": "065c9e11c2a4266fcac64c5c00cef66abf8e3a613d532e57a78b9b2953c8b1c4",
+      "records": 25
+    },
+    {
+      "path": "sets/gen1nu.json",
+      "bytes": 3604,
+      "sha256": "aefce6ed08e53bff9a47e1666f5eb2c1ccdc93bc5df4446937595dffe5fac193",
+      "records": 29
+    },
+    {
+      "path": "sets/gen1ou.json",
+      "bytes": 5384,
+      "sha256": "18cdf78bad6d05d5044e2f8930870e94d7a209dfe9e3f46166495aa96ff7c31e",
+      "records": 41
+    },
+    {
+      "path": "sets/gen1petitcup.json",
+      "bytes": 3689,
+      "sha256": "ccf3e84d43a0760c4175faf50450233aa3f48d152357ba612842305d8e5705e5",
+      "records": 32
+    },
+    {
+      "path": "sets/gen1pikacup.json",
+      "bytes": 3454,
+      "sha256": "fe4c3af71de75dc63d3098dc8fd9e507188e7793f750bf7629a4e124e901d30d",
+      "records": 26
+    },
+    {
+      "path": "sets/gen1pu.json",
+      "bytes": 2244,
+      "sha256": "01c9418fb263c7349f3c5f2f457520ec52243c07df816893bb23db55a0a88a4a",
+      "records": 19
+    },
+    {
+      "path": "sets/gen1stabmons.json",
+      "bytes": 2973,
+      "sha256": "82451d1032d3ed63fd150ad763e9d50f490922d2c26d6f0f4f2ad9197055c4fa",
+      "records": 26
+    },
+    {
+      "path": "sets/gen1stadiumou.json",
+      "bytes": 3668,
+      "sha256": "b7f8002a0632998166890bf40b3976187e2f33d1ec4a42aaa5ffc330187621b3",
+      "records": 29
+    },
+    {
+      "path": "sets/gen1tradebacksou.json",
+      "bytes": 4777,
+      "sha256": "ddd5418de171fc595033e24c4cfef2929447729369e3a8f9ad51f6f69770f082",
+      "records": 36
+    },
+    {
+      "path": "sets/gen1ubers.json",
+      "bytes": 3518,
+      "sha256": "dc6ec6c7e3686d8a95b3941a6c10923c5a5afd5f6921cb38c53c7bf4d558bbdd",
+      "records": 25
+    },
+    {
+      "path": "sets/gen1uu.json",
+      "bytes": 3358,
+      "sha256": "1c5b03877b95522a40384e70743b8425af35f1ac708d1b11d9f2ad19b23ed505",
+      "records": 26
+    },
+    {
+      "path": "sets/gen1zu.json",
+      "bytes": 3269,
+      "sha256": "4fb05b9c4c78a822dd9e3e8a94fd16eb978c85a8d54cf54d8cafcca7ee5cb9d9",
+      "records": 29
+    },
+    {
+      "path": "sets/gen2.json",
+      "bytes": 71336,
+      "sha256": "6a864a99bd2886f093afefb7e489b04575ed352b9d1751cb98ebbc8f3282f92e",
+      "records": 197
+    },
+    {
+      "path": "sets/gen21v1.json",
+      "bytes": 17620,
+      "sha256": "a98ae5c9c0931b65c581ba1ea7b479689356b0ab75dac28484722df2a0c9828b",
+      "records": 82
+    },
+    {
+      "path": "sets/gen2nu.json",
+      "bytes": 7569,
+      "sha256": "9b4c6f16be95f1eb50940789e63444fb5d1c00bc0e0b6f822d505b08675f4385",
+      "records": 42
+    },
+    {
+      "path": "sets/gen2ou.json",
+      "bytes": 18450,
+      "sha256": "9d9c9b3c812fb709235087da8c24c0bb1e77c0e0f5a6699475fbe5da2afa65d0",
+      "records": 95
+    },
+    {
+      "path": "sets/gen2pu.json",
+      "bytes": 7688,
+      "sha256": "eea32382f1b6f3e7194dc2b9efcdd0fc84f7212ab11f7227b62a8005447d36b8",
+      "records": 43
+    },
+    {
+      "path": "sets/gen2ubers.json",
+      "bytes": 2212,
+      "sha256": "0222970e4a8da3acfd28e431d58b13967b294f775adc1185db8707832fab72c6",
+      "records": 9
+    },
+    {
+      "path": "sets/gen2uu.json",
+      "bytes": 9224,
+      "sha256": "66beb3ba508873800612a2842d8f8d96fa7356eb9d64cf75e113fa53af8b5c0e",
+      "records": 49
+    },
+    {
+      "path": "sets/gen2zu.json",
+      "bytes": 8117,
+      "sha256": "575f6b7bcaf672a847d7f1e0c61d20e2014609501248fb741ffa4655b971e635",
+      "records": 40
+    },
+    {
+      "path": "sets/gen3.json",
+      "bytes": 213506,
+      "sha256": "de64b6a72fe7cb0b30013db13d1da75e4ec0af77b55e36c9bf55aaa9a5eefe57",
+      "records": 304
+    },
+    {
+      "path": "sets/gen3doublesou.json",
+      "bytes": 5389,
+      "sha256": "e2595b317a1e9cf70b743d9138823aad00cfc9d12dffa58a4c6de6deb5bf1c17",
+      "records": 21
+    },
+    {
+      "path": "sets/gen3lc.json",
+      "bytes": 15548,
+      "sha256": "92519e8e6d98c71c4576c00e0c06106579b60861b599fd51787f6ecd40fbefd0",
+      "records": 41
+    },
+    {
+      "path": "sets/gen3nu.json",
+      "bytes": 35355,
+      "sha256": "4e51ea96d4b401ea01c805239e795931bb0d72510c5154ff85108f609f2c5e22",
+      "records": 83
+    },
+    {
+      "path": "sets/gen3ou.json",
+      "bytes": 52747,
+      "sha256": "3424437c20703f4ea6dd8796cc34c080bcb89fa46fcd0ea20439882328d6ebba",
+      "records": 105
+    },
+    {
+      "path": "sets/gen3pu.json",
+      "bytes": 19515,
+      "sha256": "e4047e8135b971ed6f0685b4e5fe4e70752bcb6e7b367c2cfc5b747afe4f992a",
+      "records": 57
+    },
+    {
+      "path": "sets/gen3ru.json",
+      "bytes": 17768,
+      "sha256": "761f037a048b299b8febbf9e53bd5e435fc9b1f83edc12f8e75045b9e49cff40",
+      "records": 45
+    },
+    {
+      "path": "sets/gen3ubers.json",
+      "bytes": 12959,
+      "sha256": "327e625bddcc060c901bbf19b04981b398ed08e933bec762eaaf3abc05f7283e",
+      "records": 29
+    },
+    {
+      "path": "sets/gen3uu.json",
+      "bytes": 32642,
+      "sha256": "57903dc0be5e307343d075b5edc9f8e4c947b79cff022e43f9e705a508445d93",
+      "records": 71
+    },
+    {
+      "path": "sets/gen3zu.json",
+      "bytes": 19464,
+      "sha256": "96e9d8f1cd23eb87e497303f18f5a5be04f5b2906d96ef80cd2649ba93501369",
+      "records": 59
+    },
+    {
+      "path": "sets/gen4.json",
+      "bytes": 353367,
+      "sha256": "7dc480de85240c0e6c47d0e5760bce638294664421d551d469418e457dfddd6d",
+      "records": 493
+    },
+    {
+      "path": "sets/gen4anythinggoes.json",
+      "bytes": 7491,
+      "sha256": "dd92625dceb88c526e9f3abe68f6713ccbd4dae2a85bfd9cb9d767606cb6a41d",
+      "records": 18
+    },
+    {
+      "path": "sets/gen4cap.json",
+      "bytes": 5144,
+      "sha256": "f443aee0b9f5bf42137473441e071137bd965e3c91a340b99bffa49c2ef6e94b",
+      "records": 11
+    },
+    {
+      "path": "sets/gen4doublesou.json",
+      "bytes": 8287,
+      "sha256": "bbde43e8554248f3234c616be30e66fe5454bec09b82b0f289f9ffcb096b4690",
+      "records": 21
+    },
+    {
+      "path": "sets/gen4lc.json",
+      "bytes": 60139,
+      "sha256": "2cb4895298e25ecc160ee8dee4990c1bce73cece486ba5e25ed83941b0276af4",
+      "records": 154
+    },
+    {
+      "path": "sets/gen4nu.json",
+      "bytes": 18430,
+      "sha256": "ddf8cc13c5b31b1726f56c10f6d1c550894854bcb79b3d88005339121d66a3e6",
+      "records": 46
+    },
+    {
+      "path": "sets/gen4ou.json",
+      "bytes": 47082,
+      "sha256": "72cad1a51a57e953e961636cbb6dc15061e850b1a9693e59a591dd98e4e948ee",
+      "records": 89
+    },
+    {
+      "path": "sets/gen4pu.json",
+      "bytes": 12717,
+      "sha256": "7e90dcb2ae1ad403e7acaae7320b2e6cc6643a884d8089fcea23b19c6eb84d59",
+      "records": 35
+    },
+    {
+      "path": "sets/gen4ubers.json",
+      "bytes": 31409,
+      "sha256": "3505030d78ad6f4911cb5f87492e19230c281d083df1b62b822e2586edc86638",
+      "records": 58
+    },
+    {
+      "path": "sets/gen4uu.json",
+      "bytes": 130918,
+      "sha256": "aaff7fc3d2b01af616c6dfc559659ffed4705d1b2e5155a38614c3a64c3a3b1d",
+      "records": 221
+    },
+    {
+      "path": "sets/gen4vgc2009.json",
+      "bytes": 4943,
+      "sha256": "a2904a11088c702f9e2b0810f6578e8562e533d0bbf9c612963cfb90a6c67ce9",
+      "records": 16
+    },
+    {
+      "path": "sets/gen4vgc2010.json",
+      "bytes": 1999,
+      "sha256": "4167462d1a8df45cdf15c3a0773296a6a42075660bee1642852b9ebaef37a2d6",
+      "records": 5
+    },
+    {
+      "path": "sets/gen4zu.json",
+      "bytes": 19888,
+      "sha256": "5f6a4ed198f5c0b339de8418f4306d2d2259b2485d7286db75bceb3e800c11af",
+      "records": 48
+    },
+    {
+      "path": "sets/gen5.json",
+      "bytes": 534639,
+      "sha256": "888a808e7d7b0e16884e85b9d458da47b170293e214e8d5ac5a53cf80a2beacc",
+      "records": 638
+    },
+    {
+      "path": "sets/gen51v1.json",
+      "bytes": 6360,
+      "sha256": "1aa2ef0625f05336abfc0186f82e43403f502a2703ccce66d16ec6764145b422",
+      "records": 21
+    },
+    {
+      "path": "sets/gen5cap.json",
+      "bytes": 9292,
+      "sha256": "caebb7565023e6e191ccad40e524d3b1a0d5ca1bb8d4e8b399404adab3e2961a",
+      "records": 16
+    },
+    {
+      "path": "sets/gen5doublesou.json",
+      "bytes": 10641,
+      "sha256": "80584cea1da8f7be9ced4ea90926925d919afd5dff2b164d8b9e7059526527a8",
+      "records": 37
+    },
+    {
+      "path": "sets/gen5dreamworldou.json",
+      "bytes": 20389,
+      "sha256": "a882b8a38ab68cfd14a39a96f804a2a8cd7177e6409c9b10c16e36f6fab3ac3a",
+      "records": 42
+    },
+    {
+      "path": "sets/gen5lc.json",
+      "bytes": 71644,
+      "sha256": "e9ba44721b41489efed65c6070c2f02c31fd94444afc14016b5e6de596a3bb90",
+      "records": 195
+    },
+    {
+      "path": "sets/gen5monotype.json",
+      "bytes": 35740,
+      "sha256": "695dbca8af15cc71dd942684a0b94d0b893d4cd1d8e013d08c99aa2f629b11d6",
+      "records": 85
+    },
+    {
+      "path": "sets/gen5nu.json",
+      "bytes": 63103,
+      "sha256": "299e477d650445d28967183be9c9b0449b2906a2ecd1e35eef9121f6509cbb44",
+      "records": 205
+    },
+    {
+      "path": "sets/gen5ou.json",
+      "bytes": 30451,
+      "sha256": "538a5a4ec6e9257dfbd18f6058d296ca0649eeb73eb7a9cd4f9d295fe05ed0b3",
+      "records": 79
+    },
+    {
+      "path": "sets/gen5pu.json",
+      "bytes": 14498,
+      "sha256": "6ccfadd4e21adfb256ff510902def03768483874d8600926ed62993dbb5107b2",
+      "records": 46
+    },
+    {
+      "path": "sets/gen5ru.json",
+      "bytes": 58542,
+      "sha256": "ea88787d4967576c5bfa273ce7791d4804c3537cb423e463c2dc2e0ee5863917",
+      "records": 128
+    },
+    {
+      "path": "sets/gen5ubers.json",
+      "bytes": 42583,
+      "sha256": "1786f17223cf2ea2a5f6d2665d1e936c661924105de20f8f2820a01e207caa79",
+      "records": 81
+    },
+    {
+      "path": "sets/gen5uu.json",
+      "bytes": 56179,
+      "sha256": "a84917a4b7d712e312566b09bba8c9c65e767a59220bfbc543be750f1a87645f",
+      "records": 122
+    },
+    {
+      "path": "sets/gen5vgc2011.json",
+      "bytes": 20157,
+      "sha256": "3facc7fba5138ad1cd4c811da3a6ec72373b29d6014e11823fa8e05f66a195ea",
+      "records": 61
+    },
+    {
+      "path": "sets/gen5vgc2012.json",
+      "bytes": 50060,
+      "sha256": "5ebfc9551179a2e6f7ac0ed55357fef66c2f52bb58f22e0a76208b31ea7da3f5",
+      "records": 160
+    },
+    {
+      "path": "sets/gen5vgc2013.json",
+      "bytes": 8649,
+      "sha256": "b46cb167bf202ae4ededf895d02c726dcc2ca5ad13b444892011f8816ced9122",
+      "records": 30
+    },
+    {
+      "path": "sets/gen5zu.json",
+      "bytes": 30612,
+      "sha256": "07e3a9d4b6e5422b700bfd3dfc4e9b98bf618f4ae9cb6820378211d1799080a3",
+      "records": 82
+    },
+    {
+      "path": "sets/gen6.json",
+      "bytes": 650375,
+      "sha256": "579b2729e9d05566a004ca72378837283074afb7e2486a6ad3bf512fc4399fac",
+      "records": 728
+    },
+    {
+      "path": "sets/gen61v1.json",
+      "bytes": 40627,
+      "sha256": "9808b67dc22662a74dc05a7bc861bd61fb4afcda9613ae1784606dcdbd6ad877",
+      "records": 82
+    },
+    {
+      "path": "sets/gen6almostanyability.json",
+      "bytes": 13304,
+      "sha256": "5ce75cc69c0d8c2a250af103bdb8afe185e5aa034a7df644d6442f4d6139eb50",
+      "records": 29
+    },
+    {
+      "path": "sets/gen6anythinggoes.json",
+      "bytes": 8204,
+      "sha256": "ab814316e3689bb778ec3e830a566a9f3af81c843cf90adedb8229ac20a576db",
+      "records": 21
+    },
+    {
+      "path": "sets/gen6balancedhackmons.json",
+      "bytes": 10693,
+      "sha256": "5fe732a9f3b38ff7c9d4dd9e9fc088e7f2b30c091fb7e9b7fdeafc086b16122c",
+      "records": 24
+    },
+    {
+      "path": "sets/gen6battlespotdoubles.json",
+      "bytes": 27967,
+      "sha256": "dea87bbfd7cab0355f3ef87c5ae269fac4889a70549ddbabbd5cd14c390a5768",
+      "records": 81
+    },
+    {
+      "path": "sets/gen6battlespotsingles.json",
+      "bytes": 33858,
+      "sha256": "fb0f6276261e8478d380740ad0e11d729610555ce36c5033dbcc72415c29958a",
+      "records": 67
+    },
+    {
+      "path": "sets/gen6battlespottriples.json",
+      "bytes": 1290,
+      "sha256": "622ff8f73776ef7871bb98c409cc9f87b1d79807fd8be2c220083fc08c70bc84",
+      "records": 4
+    },
+    {
+      "path": "sets/gen6cap.json",
+      "bytes": 24159,
+      "sha256": "71fe0daa10bbf23787f140fec211b86b92900183046749be2329f734e02302a8",
+      "records": 49
+    },
+    {
+      "path": "sets/gen6doublesou.json",
+      "bytes": 18206,
+      "sha256": "09d41148d3e64f860953885821de491e3c5b33dc60de14f1fd43c18571e3ef11",
+      "records": 63
+    },
+    {
+      "path": "sets/gen6lc.json",
+      "bytes": 65011,
+      "sha256": "466a0d8b87fb75d9d9e41e7d0987c49d3a3d18ddab86249f3fd4f0573ac91935",
+      "records": 199
+    },
+    {
+      "path": "sets/gen6middlecup.json",
+      "bytes": 6234,
+      "sha256": "23c5a955e98130f053c3f778dbf8fc9c82c15f035bb0e72167bfdb8d7813a809",
+      "records": 20
+    },
+    {
+      "path": "sets/gen6monotype.json",
+      "bytes": 44877,
+      "sha256": "45541d3a55d5e923603b092adb56b8c5b8095aadd5c4c34ef86d21bb32fa27da",
+      "records": 110
+    },
+    {
+      "path": "sets/gen6nu.json",
+      "bytes": 43738,
+      "sha256": "f15ff82b6843b37c603094372d5ac09e9a71b4ae2ae0d042bb182956927713c2",
+      "records": 131
+    },
+    {
+      "path": "sets/gen6ou.json",
+      "bytes": 49500,
+      "sha256": "de71fe03ff82a72cb0017ef9171ea387b6b9a5e422fb65bf5fc69f703fe23a48",
+      "records": 108
+    },
+    {
+      "path": "sets/gen6pu.json",
+      "bytes": 52363,
+      "sha256": "8356e816dc732d6fd4451af20e7895ba16dde8c17b3ced5023d61797c7500c1d",
+      "records": 186
+    },
+    {
+      "path": "sets/gen6purehackmons.json",
+      "bytes": 22156,
+      "sha256": "f5b1c5e7036ed116b815149b17da418b2f32eff64965141773f964e7133a7bca",
+      "records": 45
+    },
+    {
+      "path": "sets/gen6ru.json",
+      "bytes": 29162,
+      "sha256": "90be8b81bfa26974e8e5665580e65f62f916c4be9f720ad50673cc733dd4e0bc",
+      "records": 97
+    },
+    {
+      "path": "sets/gen6stabmons.json",
+      "bytes": 12426,
+      "sha256": "e4791fdbf9940fb7e7d428cd717ceb107b9fca1a3e0f9337f91cd81a89c46c12",
+      "records": 31
+    },
+    {
+      "path": "sets/gen6ubers.json",
+      "bytes": 27896,
+      "sha256": "fff71a826ea8a86a18c4fec3748261302bb9542eb848557450239712fea0228c",
+      "records": 80
+    },
+    {
+      "path": "sets/gen6uu.json",
+      "bytes": 54147,
+      "sha256": "bd4598c7a57e85e88934f009b039a6bc3bdeb35aa9d87358d9b70abe94ed8ea1",
+      "records": 125
+    },
+    {
+      "path": "sets/gen6vgc2014.json",
+      "bytes": 12742,
+      "sha256": "6fe05f8da8ba7bcc734004efff480ff1f1e253bae646e0ea76184e9b3d4a3c6c",
+      "records": 35
+    },
+    {
+      "path": "sets/gen6vgc2016.json",
+      "bytes": 5563,
+      "sha256": "dc0d0588928fe6f63d3860d316dc754ec6273a29fa1831a42c44936bcf6bfc7c",
+      "records": 21
+    },
+    {
+      "path": "sets/gen6zu.json",
+      "bytes": 38003,
+      "sha256": "f8cc026e03aac246f6da9017b7480fd6034b00eda6b2275a1c54c241a206c578",
+      "records": 108
+    },
+    {
+      "path": "sets/gen7.json",
+      "bytes": 613240,
+      "sha256": "1fe05b6a1a43840ef5a389f4d98b663d548b0ca07bd7eb45e4871e6713622fcf",
+      "records": 830
+    },
+    {
+      "path": "sets/gen71v1.json",
+      "bytes": 49294,
+      "sha256": "d68d58e6f9c2c430ce4b858860036012917a0d52bd4d6cedff7629d109078c9c",
+      "records": 159
+    },
+    {
+      "path": "sets/gen7anythinggoes.json",
+      "bytes": 12470,
+      "sha256": "870dc119d04183f0e815a4fb22448d9b27af9741573d302778c0f1d7522855ae",
+      "records": 28
+    },
+    {
+      "path": "sets/gen7balancedhackmons.json",
+      "bytes": 14562,
+      "sha256": "81f19ca5c8bc3eafe2d224102ed10dc61c81eaaef15b3eac4c76043541b446d0",
+      "records": 25
+    },
+    {
+      "path": "sets/gen7battlespotdoubles.json",
+      "bytes": 1506,
+      "sha256": "7e1df73ceb09e5efff8d6f9ade3b47e7bb45b06a3dfe099e493f5eb951fb7996",
+      "records": 5
+    },
+    {
+      "path": "sets/gen7battlespotsingles.json",
+      "bytes": 44669,
+      "sha256": "3f39a7f81f2c4996885411a4e2daf5fd402adf429d9c1e911f90b3ac505326af",
+      "records": 91
+    },
+    {
+      "path": "sets/gen7cap.json",
+      "bytes": 10056,
+      "sha256": "f5205420ee02ae3ec07b3e7c2b14b503159e664c1b90b9352a6a5b96226f477c",
+      "records": 37
+    },
+    {
+      "path": "sets/gen7doublesou.json",
+      "bytes": 18739,
+      "sha256": "46c866e711566d41b759b73e28c078a43e3a4376871eec3fb9a744ce6a7e58a0",
+      "records": 65
+    },
+    {
+      "path": "sets/gen7lc.json",
+      "bytes": 69326,
+      "sha256": "12c8c5912b035e3ae3ee20430ef55db367c6291dc46057a5aa15c1e992b7535b",
+      "records": 236
+    },
+    {
+      "path": "sets/gen7letsgoou.json",
+      "bytes": 8956,
+      "sha256": "4621908b12a533c865c8024cc64b4c2676ba4dd13f0b1db8bcab30d118dc5a6e",
+      "records": 44
+    },
+    {
+      "path": "sets/gen7mixandmega.json",
+      "bytes": 4844,
+      "sha256": "d7b9706772f05112396d4bd72243a6f97038ea4e05856478771e35859bf3e467",
+      "records": 14
+    },
+    {
+      "path": "sets/gen7monotype.json",
+      "bytes": 60842,
+      "sha256": "757f75f03fda7723ccebacf24fcb531fef94f634341bfa784cad96b5caf95764",
+      "records": 145
+    },
+    {
+      "path": "sets/gen7nfe.json",
+      "bytes": 8121,
+      "sha256": "4e51d01020970e359f38332a86d2974429882c5536de7542ac4ca8e682b8b87e",
+      "records": 20
+    },
+    {
+      "path": "sets/gen7nu.json",
+      "bytes": 21629,
+      "sha256": "abe5a333eaf6c7ee1fe8bb7bc0286f380db9e282019c13edea7bfa064ebcea69",
+      "records": 73
+    },
+    {
+      "path": "sets/gen7ou.json",
+      "bytes": 40125,
+      "sha256": "3cb8049d10b41a0d2ed4d081cecc1e8c0edd36c388c08c8db2fcda37459f7df7",
+      "records": 105
+    },
+    {
+      "path": "sets/gen7pu.json",
+      "bytes": 68604,
+      "sha256": "0e4ceab06cb003213e637ad692559ce8ac2e68951dba2fb9add23ab47d4961b0",
+      "records": 245
+    },
+    {
+      "path": "sets/gen7ru.json",
+      "bytes": 28006,
+      "sha256": "73b1a25e60af0e151f1008517a0462b53c91b566fd84de88458b2de268dc14b2",
+      "records": 100
+    },
+    {
+      "path": "sets/gen7ubers.json",
+      "bytes": 28481,
+      "sha256": "dc9a9ef23fcd04b3dbdfcb9250e2fba14aaeec94ebb50193ec5ef9c8f1a7e495",
+      "records": 87
+    },
+    {
+      "path": "sets/gen7uu.json",
+      "bytes": 38674,
+      "sha256": "90ca9e98baec76ee45c4f5cd0c12dcd23825ca12290982cf5be3a3cb241d5223",
+      "records": 113
+    },
+    {
+      "path": "sets/gen7vgc2017.json",
+      "bytes": 14146,
+      "sha256": "39483ea7343fb2ffa4819023f9b4afacf292b82fc684352426d59dcf5a56e46e",
+      "records": 44
+    },
+    {
+      "path": "sets/gen7vgc2018.json",
+      "bytes": 18081,
+      "sha256": "44d4082a0198da4db8879ba625713aef31d0fd5d0ff74c538d557964509bbb6f",
+      "records": 51
+    },
+    {
+      "path": "sets/gen7vgc2019.json",
+      "bytes": 11343,
+      "sha256": "7692e8f5a4415a3304fd998011a931c5adfcc1f325ef1f25d379e016541d901d",
+      "records": 44
+    },
+    {
+      "path": "sets/gen7zu.json",
+      "bytes": 33068,
+      "sha256": "54f84b8fd111411032eb5fc2876b8bcd6f3bc9b384c7c9d05d723b91bb393fb8",
+      "records": 100
+    },
+    {
+      "path": "sets/gen8.json",
+      "bytes": 778846,
+      "sha256": "92ac5c9da6869fb6491c8a4d5d2d11ca24a1f5f3669381885e99cf6f60c4107f",
+      "records": 624
+    },
+    {
+      "path": "sets/gen81v1.json",
+      "bytes": 71892,
+      "sha256": "e5ef60480975fb029c156a4f75417c672f425625d1e79b6147eba92b0dae181f",
+      "records": 132
+    },
+    {
+      "path": "sets/gen82v2doubles.json",
+      "bytes": 9632,
+      "sha256": "a98c52375199443bcda26ed11a4971f0eb9217bb34777a333b10c1669bd5d67c",
+      "records": 37
+    },
+    {
+      "path": "sets/gen8almostanyability.json",
+      "bytes": 28656,
+      "sha256": "8ce60aaaefc5140a9e2562fc68f7562684e5f0523523bc3d595a5a4e6698f73a",
+      "records": 82
+    },
+    {
+      "path": "sets/gen8anythinggoes.json",
+      "bytes": 15555,
+      "sha256": "68954d4943f2e259b8f48afca263765b356275a09d9036fe5b7b6b837852212c",
+      "records": 51
+    },
+    {
+      "path": "sets/gen8balancedhackmons.json",
+      "bytes": 34653,
+      "sha256": "b00d86472fb8b68be6365e743f6964f008d43c125eca104654009806bb565101",
+      "records": 51
+    },
+    {
+      "path": "sets/gen8battlestadiumdoubles.json",
+      "bytes": 5862,
+      "sha256": "87b48ad95b1347117e29d0306d7d44997f35a4ee71a240fc2a59dda5a7b22268",
+      "records": 17
+    },
+    {
+      "path": "sets/gen8battlestadiumsingles.json",
+      "bytes": 53863,
+      "sha256": "c68657f84a26fcd20701b08da92a270781f643b542e131f413d69889d8e2fe48",
+      "records": 89
+    },
+    {
+      "path": "sets/gen8bdspou.json",
+      "bytes": 20284,
+      "sha256": "56a1cbc05bf6d65faaf379635d6f21b56f4a6930e63fc152d4596eca28db2a90",
+      "records": 57
+    },
+    {
+      "path": "sets/gen8camomons.json",
+      "bytes": 7584,
+      "sha256": "07252d2f961b3d8bc9bc0112b0730ceaa88452c01c11415a145729fc16d94c14",
+      "records": 25
+    },
+    {
+      "path": "sets/gen8cap.json",
+      "bytes": 17370,
+      "sha256": "3b8b20db00b0087805ca20d2910c0f7fea936260a75a80d457d605c67fe2142c",
+      "records": 58
+    },
+    {
+      "path": "sets/gen8dlc1nationaldexag.json",
+      "bytes": 13910,
+      "sha256": "361a4a9b4c3977a24ac391a9d288de177a3c82bc182ba57c38a8f42efd5fd533",
+      "records": 41
+    },
+    {
+      "path": "sets/gen8doublesou.json",
+      "bytes": 12972,
+      "sha256": "034c3c40793702bfe14b9f765faf90beebdd817c3947ba18fe3db8602ceebf11",
+      "records": 54
+    },
+    {
+      "path": "sets/gen8godlygift.json",
+      "bytes": 35498,
+      "sha256": "ef491cfe32ff88595ed71cd5ceb2ab3aa5f1e1bd050bcd238445d6cfab2e1a21",
+      "records": 110
+    },
+    {
+      "path": "sets/gen8lc.json",
+      "bytes": 21027,
+      "sha256": "8345558fff6344ef91d039eb3cff652cfc0c09087aa552bd675d5e55d6f7c8f7",
+      "records": 59
+    },
+    {
+      "path": "sets/gen8mixandmega.json",
+      "bytes": 8003,
+      "sha256": "89c92f52302024184b848cfe7e5b45992e2efd6040c024d919c36e6fe2217ba1",
+      "records": 26
+    },
+    {
+      "path": "sets/gen8monotype.json",
+      "bytes": 56378,
+      "sha256": "4ecadbb9957bfa984a8af961734f68ccc635ff370fd062aa5ab8b83231ca5a1a",
+      "records": 152
+    },
+    {
+      "path": "sets/gen8nationaldex.json",
+      "bytes": 30817,
+      "sha256": "c729e53113df7de8d8fe3f9b7c21db673c97dd24b467ffcd2c28426d6b98648f",
+      "records": 97
+    },
+    {
+      "path": "sets/gen8nationaldexmonotype.json",
+      "bytes": 34662,
+      "sha256": "8c41bac793735179887c28c0c239bbd83fb9cc9b1e70f32efdaab9e1a611ae91",
+      "records": 84
+    },
+    {
+      "path": "sets/gen8nationaldexru.json",
+      "bytes": 27012,
+      "sha256": "baa4da5f8124db75530990bf4132b71c4bfbb7f369a6c1da8ea7e805635d5de7",
+      "records": 90
+    },
+    {
+      "path": "sets/gen8nfe.json",
+      "bytes": 19692,
+      "sha256": "0b5350f0eedc9e0dba7d7d96e09e46bb520f562d4481187790b25845716cd4b9",
+      "records": 52
+    },
+    {
+      "path": "sets/gen8nu.json",
+      "bytes": 21039,
+      "sha256": "9c897ce5680dfce85bd21d0f6ba04a8ff60257e45bcb88bff597c76de39821f2",
+      "records": 78
+    },
+    {
+      "path": "sets/gen8ou.json",
+      "bytes": 34081,
+      "sha256": "70d71c689d362fb5640099f64efd4eeb84941ca87435625a83fcd30254f15670",
+      "records": 100
+    },
+    {
+      "path": "sets/gen8pu.json",
+      "bytes": 27184,
+      "sha256": "835107fe067f0ea7660af79a35f6779df4cda4ac87a67739890dcf62f3faa890",
+      "records": 87
+    },
+    {
+      "path": "sets/gen8ru.json",
+      "bytes": 33549,
+      "sha256": "5e1d1d093879127667c62bdc82f9984881fa8d1ca1c29bf00a1a6e70ec56a65b",
+      "records": 113
+    },
+    {
+      "path": "sets/gen8stabmons.json",
+      "bytes": 10261,
+      "sha256": "f3db0a02d5ea99e5568d3691c386e7acf61cc6c0fafc6eb3471bd6dce2b36aeb",
+      "records": 32
+    },
+    {
+      "path": "sets/gen8ubers.json",
+      "bytes": 26132,
+      "sha256": "c78e50bb60005cefb3951e224cb19d1fe399bf646920173f197a7fd9a468e057",
+      "records": 76
+    },
+    {
+      "path": "sets/gen8uu.json",
+      "bytes": 25375,
+      "sha256": "b72846a21c62af47a8392d83dba39b9d85859fa38c4843ad2b519d4cce7c9721",
+      "records": 87
+    },
+    {
+      "path": "sets/gen8vgc2020.json",
+      "bytes": 6251,
+      "sha256": "0240ef64d4973006c2195647127b6db20aa8c61e4910a700d01accd6716310fd",
+      "records": 22
+    },
+    {
+      "path": "sets/gen8vgc2021.json",
+      "bytes": 9160,
+      "sha256": "a11a5d468bcaab07113afa561561072522b28088d276fcca254bc909eaf08aef",
+      "records": 31
+    },
+    {
+      "path": "sets/gen8vgc2022.json",
+      "bytes": 5945,
+      "sha256": "cd840aebeca7c65d2048172b7f4520a31bcec911f6c3c3da875f0e04a8b89404",
+      "records": 19
+    },
+    {
+      "path": "sets/gen8zu.json",
+      "bytes": 43051,
+      "sha256": "3fb2fecd1674e86e2d95623b33a9c1a91745c4ec893293d7bd682173451c4f44",
+      "records": 153
+    },
+    {
+      "path": "sets/gen9.json",
+      "bytes": 1110775,
+      "sha256": "0aafe17bdb169e195277153fa8d2d1b762ea3083576ac8099d9b1c78700c76c7",
+      "records": 653
+    },
+    {
+      "path": "sets/gen91v1.json",
+      "bytes": 38964,
+      "sha256": "cfc9a5779c358f3b43eb6548cfd66e7ed62beff2f03d6c4021e5cc796ee27144",
+      "records": 66
+    },
+    {
+      "path": "sets/gen9almostanyability.json",
+      "bytes": 39112,
+      "sha256": "6e3b6e5fd508c1fb1c8b666e03a01f6f9bf51f3d4aaa6bbe0b18fb926534ac64",
+      "records": 84
+    },
+    {
+      "path": "sets/gen9anythinggoes.json",
+      "bytes": 14037,
+      "sha256": "b402d058acda93068678e927574f2bcaa11c57019b8e89fd0fb321b745ad6f1e",
+      "records": 37
+    },
+    {
+      "path": "sets/gen9balancedhackmons.json",
+      "bytes": 13946,
+      "sha256": "aee7eb542414943fb05ea8323f10ef61072ce7cb9a4d0ed7cea82a24aa958b2d",
+      "records": 32
+    },
+    {
+      "path": "sets/gen9battlestadiumsingles.json",
+      "bytes": 87631,
+      "sha256": "1134c7cc7dbab8d3a7891b9e2bebfdc091c7e7916d92ae6e129a2a42453bd6d2",
+      "records": 139
+    },
+    {
+      "path": "sets/gen9cap.json",
+      "bytes": 13702,
+      "sha256": "3c4dcdb87d8ea046da94839b9e29d7cc9d08e2ce779a165b52fa010003548823",
+      "records": 44
+    },
+    {
+      "path": "sets/gen9doublesou.json",
+      "bytes": 19258,
+      "sha256": "edb92ee31a8369ac7e287b98e50f0c98bdb36f7dbe39ba6ea3d4d776e11caf9f",
+      "records": 54
+    },
+    {
+      "path": "sets/gen9godlygift.json",
+      "bytes": 56757,
+      "sha256": "fd26723714eb9faf3e33585ee6aaf9a17be385883481a5b27188dc082c6bac61",
+      "records": 195
+    },
+    {
+      "path": "sets/gen9inheritance.json",
+      "bytes": 15022,
+      "sha256": "aec9bf3c4cc376d3869bacfea741b616bc1e7c7ab59516c52e36320e67da0afe",
+      "records": 32
+    },
+    {
+      "path": "sets/gen9lc.json",
+      "bytes": 19411,
+      "sha256": "f5ff6ceeba90cb708d9860572504de023ce83d6f4f6a15b5efc3eda5f54ce07a",
+      "records": 70
+    },
+    {
+      "path": "sets/gen9mixandmega.json",
+      "bytes": 13043,
+      "sha256": "3379d40e6153dd16c3e118a2e615068fb58a662f1cfd15c5e0a87a80af7e0eb3",
+      "records": 33
+    },
+    {
+      "path": "sets/gen9monotype.json",
+      "bytes": 95990,
+      "sha256": "26dc13c021f187e08a6f69d771d268b82f84310d60ca4a08950402b9d92450d4",
+      "records": 206
+    },
+    {
+      "path": "sets/gen9nationaldex.json",
+      "bytes": 38967,
+      "sha256": "dd9aadbe094602c88a448b6a97cc2f8c5b1b5f3a476ced01a574b10ce5285968",
+      "records": 100
+    },
+    {
+      "path": "sets/gen9nationaldexdoubles.json",
+      "bytes": 15361,
+      "sha256": "f43cf67491e139c84f34dfd9e485d580198198f08083862aa4169cbb8305e7f0",
+      "records": 37
+    },
+    {
+      "path": "sets/gen9nationaldexmonotype.json",
+      "bytes": 60961,
+      "sha256": "418dfdaa679e53cd22b9142b22828b3f0006ca5af134f8b308fc4222f08bb2fd",
+      "records": 157
+    },
+    {
+      "path": "sets/gen9nationaldexru.json",
+      "bytes": 27542,
+      "sha256": "a5601fae78e8a214198ef5a6822e76c7907c4a9f95d90a1b754f6568aa5d22b0",
+      "records": 63
+    },
+    {
+      "path": "sets/gen9nationaldexubers.json",
+      "bytes": 23982,
+      "sha256": "8bb3f47b3cd518350b0d1bc9c94ef80883aceac2eba421cbe87e95f709b2ff07",
+      "records": 57
+    },
+    {
+      "path": "sets/gen9nationaldexuu.json",
+      "bytes": 21893,
+      "sha256": "febd95f6836d9ff5c58d2a1d4c8ae22b20a7760fbdb3f67ed53491be396a6e57",
+      "records": 57
+    },
+    {
+      "path": "sets/gen9nfe.json",
+      "bytes": 20364,
+      "sha256": "f35a55eca7f965af04dbe358a09890d7a9f00345dd64b657c677365e232e3adc",
+      "records": 62
+    },
+    {
+      "path": "sets/gen9nu.json",
+      "bytes": 38288,
+      "sha256": "a275e47642280366235ca61762c27382a8f357568779098ac19360af19f71b9d",
+      "records": 83
+    },
+    {
+      "path": "sets/gen9ou.json",
+      "bytes": 55928,
+      "sha256": "c932fc24592b8e08c053cccb1e0cdc3caa12cc1602697ce5a91b55fe7caa2600",
+      "records": 108
+    },
+    {
+      "path": "sets/gen9partnersincrime.json",
+      "bytes": 15974,
+      "sha256": "a6bbe68aeee48646bfd8459d605f240c37b716f8e9133d4b444ec1b4b10ff05b",
+      "records": 55
+    },
+    {
+      "path": "sets/gen9pu.json",
+      "bytes": 39326,
+      "sha256": "806387a877b4f425a5dce57d8b6d94dc1895b1ad82734b6d4a5110b93522544d",
+      "records": 95
+    },
+    {
+      "path": "sets/gen9ru.json",
+      "bytes": 34959,
+      "sha256": "62a796ea20521c8ee1fabac3e1b5990f252d81024844e32e3a66f96ae2bbe8ad",
+      "records": 93
+    },
+    {
+      "path": "sets/gen9stabmons.json",
+      "bytes": 55598,
+      "sha256": "a57abdd04ac5aa5e9cb72948cfd5bd9ce6d4df02085645fb03550c1a79d44b6c",
+      "records": 105
+    },
+    {
+      "path": "sets/gen9ubers.json",
+      "bytes": 35697,
+      "sha256": "8787c7b33b2220e4a7cc62d4d9875871f88a9a3be625e78d73c1010ede23b8f2",
+      "records": 85
+    },
+    {
+      "path": "sets/gen9ubersuu.json",
+      "bytes": 35469,
+      "sha256": "45188e2e0a2d1ba57aaca349360dd75ddfe89156260f9f11e3a80b6ba2e67e4f",
+      "records": 74
+    },
+    {
+      "path": "sets/gen9uu.json",
+      "bytes": 33518,
+      "sha256": "b765d16a2a6e87b67f758c2b3fa421ac2a224a0319574b5e611973ac98bbb703",
+      "records": 88
+    },
+    {
+      "path": "sets/gen9vgc2023.json",
+      "bytes": 10555,
+      "sha256": "3109045bc3a6ab4bdd82e72ee53a64245fbc869681e1b2b42c6b69463b6d4466",
+      "records": 27
+    },
+    {
+      "path": "sets/gen9vgc2024.json",
+      "bytes": 41057,
+      "sha256": "58f251355a87bb3a28d87b03dd6ce45ff17151fbf752d6fb97c468218957e821",
+      "records": 86
+    },
+    {
+      "path": "sets/gen9vgc2025.json",
+      "bytes": 30655,
+      "sha256": "5ea752b6ec534368edfe2efdac18ac05a254535bc42797e01a4e89995043914a",
+      "records": 76
+    },
+    {
+      "path": "sets/gen9zu.json",
+      "bytes": 32805,
+      "sha256": "f7b6c1626eb7c4215596de249a77f6c6459a33986adfb471deee488085364821",
+      "records": 88
+    },
+    {
+      "path": "sets/index.json",
+      "bytes": 6657,
+      "sha256": "abe4fd9d71f41ca63354542c782afeab0ada38e33385290f00d2a042d6d655aa",
+      "records": 183
+    },
+    {
+      "path": "stats/gen1lc.json",
+      "bytes": 62010,
+      "sha256": "9ce0a2cdf37cf8727634fa00ed8b5be060623b208752fcb6a9a32ce55b4e21a9",
+      "records": 3
+    },
+    {
+      "path": "stats/gen1nc1997.json",
+      "bytes": 53029,
+      "sha256": "50989e749be303fad1e3922000ba32c9d0b8156b34d4b41af14a5d6261ce88e7",
+      "records": 3
+    },
+    {
+      "path": "stats/gen1nintendocup1997.json",
+      "bytes": 36986,
+      "sha256": "8e8b8582ff844a2d7313a3efaf5a2d794615becab2adbb5483159afc453e50fc",
+      "records": 3
+    },
+    {
+      "path": "stats/gen1nu.json",
+      "bytes": 64857,
+      "sha256": "85e74c0ddddaafa3ed5db46b177924b77b6c3a98b7146567a15abd9a20a036f9",
+      "records": 3
+    },
+    {
+      "path": "stats/gen1ou.json",
+      "bytes": 134348,
+      "sha256": "345d6488c0cf8226d1d45b64e5a45dec9c12731ee454014862344e5cf600de9c",
+      "records": 3
+    },
+    {
+      "path": "stats/gen1pu.json",
+      "bytes": 61965,
+      "sha256": "7cf98d685f9ee9cf2cd4618cf626bba418d70d1aea36e3d4735c93d209a8a9f3",
+      "records": 3
+    },
+    {
+      "path": "stats/gen1stadiumou.json",
+      "bytes": 28777,
+      "sha256": "6b2fd0ecbc50ca6303b1e6f4610fa82fc53ff61759afc2f0f71cf2492e616230",
+      "records": 3
+    },
+    {
+      "path": "stats/gen1tradebacksou.json",
+      "bytes": 38624,
+      "sha256": "b69b8f97d073d42e492cadbf415dd5446d52957ed41a944ec42f7a04f75b0a68",
+      "records": 3
+    },
+    {
+      "path": "stats/gen1ubers.json",
+      "bytes": 53294,
+      "sha256": "ec6d522d1d7aea2ad3a4db8e9ed5c87889d4b30832d5e2bad2ea65a1966014e0",
+      "records": 3
+    },
+    {
+      "path": "stats/gen1uu.json",
+      "bytes": 62015,
+      "sha256": "91345ab14721b327925c1dd16b62dcefd5a86924650aa43c2b875956dfc8c820",
+      "records": 3
+    },
+    {
+      "path": "stats/gen1zu.json",
+      "bytes": 70241,
+      "sha256": "3b7bd4c41f0af4baf063cc3e36e281e53db77e98fe39864413aed99fc6accc30",
+      "records": 3
+    },
+    {
+      "path": "stats/gen2nu.json",
+      "bytes": 130666,
+      "sha256": "c9ee6e2c53d1f1fb3ab601c590776d8733f755c2f3c2f426c9df32a0a151cd93",
+      "records": 3
+    },
+    {
+      "path": "stats/gen2ou.json",
+      "bytes": 182383,
+      "sha256": "0329640c964062f7a77c08f225e3cbaed32bcbec1d0aa6c173d5f737534c35a6",
+      "records": 3
+    },
+    {
+      "path": "stats/gen2pu.json",
+      "bytes": 69770,
+      "sha256": "ce10ca2b0dc7027e9421b51e5e701bb509da17dbb399b71df9f08675e16683e6",
+      "records": 3
+    },
+    {
+      "path": "stats/gen2ubers.json",
+      "bytes": 54839,
+      "sha256": "339dde0bdac7ac449ba961e1182e16c2ea1fa19f382b22c36ed6688541afee7d",
+      "records": 3
+    },
+    {
+      "path": "stats/gen2uu.json",
+      "bytes": 83650,
+      "sha256": "b1d20167aba9dae7cb6c9514f7ee9c54d8f5cb47e6d1507f8e755ff44abc11e2",
+      "records": 3
+    },
+    {
+      "path": "stats/gen2zu.json",
+      "bytes": 75210,
+      "sha256": "427721c818c8eeebcb0a95a50caba7eb8e9495240645fe86f21ebbcefd3140cb",
+      "records": 3
+    },
+    {
+      "path": "stats/gen3lc.json",
+      "bytes": 223500,
+      "sha256": "2cf338a21a243d2f29314fe0a60cfb73a2fed14484c197fd11371cf1b0421781",
+      "records": 3
+    },
+    {
+      "path": "stats/gen3nu.json",
+      "bytes": 262918,
+      "sha256": "1d20459fd852dd5f530d7836b86ccd749e9c84bc4ef7102a75c48aefefe86a3f",
+      "records": 3
+    },
+    {
+      "path": "stats/gen3ou.json",
+      "bytes": 910921,
+      "sha256": "5a796898beeaad3bd67ad11c2adefb333649c4907a2907789f564966192db1a7",
+      "records": 3
+    },
+    {
+      "path": "stats/gen3pu.json",
+      "bytes": 169515,
+      "sha256": "6c75c99c5f48601c1ad8e0673171d7cebb611be037d2f36e821846130c02e00c",
+      "records": 3
+    },
+    {
+      "path": "stats/gen3ru.json",
+      "bytes": 148046,
+      "sha256": "0724c3086898a233f8de6e673c1cbb8530c25f279895772b760538af277a0e58",
+      "records": 3
+    },
+    {
+      "path": "stats/gen3ubers.json",
+      "bytes": 283926,
+      "sha256": "081bb3cc9148c1c4c811ced3d0de50636f26bfa8c8cd60ba42418bed80a1a989",
+      "records": 3
+    },
+    {
+      "path": "stats/gen3uu.json",
+      "bytes": 243854,
+      "sha256": "70fd4d5044e84eaff304d11f939669e9f85f19a4ce8453f74581715140219efc",
+      "records": 3
+    },
+    {
+      "path": "stats/gen3zu.json",
+      "bytes": 378164,
+      "sha256": "a2f0a1d5f19c9f52ef0cb08bd20ea49650393b7b0164810f427eef417f175adb",
+      "records": 3
+    },
+    {
+      "path": "stats/gen4anythinggoes.json",
+      "bytes": 228521,
+      "sha256": "1a1e7c1a4a6ee25f6106924d8d25831a2ff42c17d7f4a3775a81c016968c8c2f",
+      "records": 3
+    },
+    {
+      "path": "stats/gen4doublesou.json",
+      "bytes": 321951,
+      "sha256": "2c54283e59ca29c5d91dccd317a1d531724f6047f539a4edd1e001b54dab0246",
+      "records": 3
+    },
+    {
+      "path": "stats/gen4lc.json",
+      "bytes": 312449,
+      "sha256": "9db8cd4093b366f889a05ee002f89f838a20205e75e45e0ac37f73b667e03a77",
+      "records": 3
+    },
+    {
+      "path": "stats/gen4nu.json",
+      "bytes": 459829,
+      "sha256": "bbc9d915a57ca11b9636c7cbc2eab54ac4df2bfa6492a91bb4622f0fe6875197",
+      "records": 3
+    },
+    {
+      "path": "stats/gen4ou.json",
+      "bytes": 737828,
+      "sha256": "91c8fc0248491c79d78fa305aa91f383515c895c9ac3fb39c77485f4a5187696",
+      "records": 3
+    },
+    {
+      "path": "stats/gen4pu.json",
+      "bytes": 328921,
+      "sha256": "09eddbb26a92668e95429bbc1a78981f69c6927fd3f08a21b7183ff8a499bd40",
+      "records": 3
+    },
+    {
+      "path": "stats/gen4ubers.json",
+      "bytes": 354900,
+      "sha256": "8d2977918e4903c87ebfab22275b65e4b82110ed011ce4d3bf7ba7b92af12729",
+      "records": 3
+    },
+    {
+      "path": "stats/gen4uu.json",
+      "bytes": 383442,
+      "sha256": "06f9d04ea796b402e33c039120f6205259c96636d17de8f28f733029ab5f44fd",
+      "records": 3
+    },
+    {
+      "path": "stats/gen4vgc2009.json",
+      "bytes": 267073,
+      "sha256": "4c793449ead296c8b9656db3dfbe69358ed439fcb3c305f36d8e069c85f8a1f3",
+      "records": 3
+    },
+    {
+      "path": "stats/gen51v1.json",
+      "bytes": 282948,
+      "sha256": "3dc1b8fa3cedd58214a11375af53f0821993bd571cf051a947ab75c72dd5a057",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5doublesou.json",
+      "bytes": 301394,
+      "sha256": "40770ff5d9e1bf856ee38a17597f84620accd224e96d949287f02fcb51341897",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5lc.json",
+      "bytes": 201243,
+      "sha256": "0b638c3ba033468e15353d816b95efe720272173805bfcbc647e2508f1e7a0e5",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5nu.json",
+      "bytes": 104391,
+      "sha256": "f923312a29837aa063d3981897890b1fc976765f01e1196332029b21fe13099a",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5ou.json",
+      "bytes": 814949,
+      "sha256": "8f132bc0eb4a39a2020cf7a7d673c0e5a4a05b2224b4647650b5147cf7a8f627",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5pu.json",
+      "bytes": 349393,
+      "sha256": "137e0c8f08b6e98f6476c647102135e75e8fcdfdced175ffe43c62529b0ec881",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5ru.json",
+      "bytes": 380556,
+      "sha256": "90942b43f8601b9677651ef3c77f61304727f22ce886606809740014aceb5adb",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5ubers.json",
+      "bytes": 355018,
+      "sha256": "a0a25cb46d25e3ec9a8a8b3e72b5d8ca44d1947b383eab35f767083ccc1be5a7",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5uu.json",
+      "bytes": 391289,
+      "sha256": "102ba1195cc86b72c647737ae4edffd1dcf00896c2df46d272bf3b8661d288cf",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5vgc2011.json",
+      "bytes": 114992,
+      "sha256": "da7297f18a77b9aeab6d385d05c8aee2b81b6e27259ad05d4075bc2fbf5f78dc",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5vgc2013.json",
+      "bytes": 266536,
+      "sha256": "7ba17f70cf90ea8f93e20fba8bb9769daf2fcc1fcc5af661b6bda4e3fd965012",
+      "records": 3
+    },
+    {
+      "path": "stats/gen5zu.json",
+      "bytes": 365463,
+      "sha256": "7b448a1eca779842764f1af4f11f3957f7c7af83554eb5cbac2444d49ea9bda0",
+      "records": 3
+    },
+    {
+      "path": "stats/gen61v1.json",
+      "bytes": 1328290,
+      "sha256": "6a352544f6688b9b61f8e2fc196ad00199026f2c9cd263fa14128b563c3e2bfc",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6almostanyability.json",
+      "bytes": 764649,
+      "sha256": "b4b3965b2aeb61792deef56cfd48d0fa962789e0ae440fdc40d29149350a68e5",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6anythinggoes.json",
+      "bytes": 1536125,
+      "sha256": "a401ce0c346b73ad3d60d32c25c01d42d138a5080b0d44fd1e507a83007e47ee",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6balancedhackmons.json",
+      "bytes": 2267651,
+      "sha256": "03fc66ab92c0e7e8e4b5b2e03bb286bd99cb87b88afe005d07a43258c951eb71",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6battlespotdoubles.json",
+      "bytes": 2320085,
+      "sha256": "5037a9b1722db4d5ecfb19827cff16c82528e6b34d140a94fc543b93fbf65cd4",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6battlespotsingles.json",
+      "bytes": 1994440,
+      "sha256": "eeb144aff56848469cdb27595a9e8dfab1c3ec7e84c59a2ab4478a6713b12bb8",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6battlespottriples.json",
+      "bytes": 378380,
+      "sha256": "ca6cc3301880380ef53750f8b083895a3b19a1486a743bf9b3cc7f9c832ec669",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6cap.json",
+      "bytes": 455315,
+      "sha256": "e3d928b7b011eca4b3b37704953aabe05ea63464602f4b407d7d38d7b0c35e01",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6doublesou.json",
+      "bytes": 1324648,
+      "sha256": "3375c8fe621a05473706217d2abffde7b916c2caa81ad23879e44f105651241c",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6lc.json",
+      "bytes": 1399070,
+      "sha256": "9f1650f6f42683d3fe7163a69c236a43b02d90db07fc285ec3bfb4a352383124",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6monotype.json",
+      "bytes": 2342524,
+      "sha256": "1a8b86967bc87ffd8702cd1156f6d241dcdf6bc77dab9c95cddeeb667698090e",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6nu.json",
+      "bytes": 597276,
+      "sha256": "ab99f7b528c9b43f21fcb38084b9d2290e228a175887ad2fef5f794bf46ba2f8",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6ou.json",
+      "bytes": 1094300,
+      "sha256": "8db9d378b292fe0a6b8218fcdd9525d8cba984d03991b25c8f758dc484149b4b",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6pu.json",
+      "bytes": 1553956,
+      "sha256": "d2442490c45a767444df12b1c75329df0d2d38b3a9364f6aa87f43541ea5aa15",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6purehackmons.json",
+      "bytes": 979708,
+      "sha256": "d5a3de7f90690d4fb203c64187f3e3df2191ff8eb0fd8e2b3d863ce350e64941",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6ru.json",
+      "bytes": 1321061,
+      "sha256": "480c29a211cb595c0ec58c15901bb3f0a3c581980d8cbff8cd827384a37af93d",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6ubers.json",
+      "bytes": 646017,
+      "sha256": "6ef092b0809ffadaed6bd9f9f2fd68f5e9199cb5cc215429e192828220504d7b",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6uu.json",
+      "bytes": 1056916,
+      "sha256": "17bb90066657afc8e88cf9b34e3481af1f85eb4199e438f8af0ef48e6b80226d",
+      "records": 3
+    },
+    {
+      "path": "stats/gen6vgc2016.json",
+      "bytes": 1369789,
+      "sha256": "233dfe597f2f6dab6060893663a7bf8a81539d793d13ddbcc9cd78f7a1343639",
+      "records": 3
+    },
+    {
+      "path": "stats/gen71v1.json",
+      "bytes": 403863,
+      "sha256": "0a2547120a5c2471f6b68a9d8bef2e4b867004dd5b7b5b55fdfc6a55ab6d6c41",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7anythinggoes.json",
+      "bytes": 1669521,
+      "sha256": "beb06777639ebd021a0da7357234f86abaa4d25c2cfdffa16bce88a0d56e43a2",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7balancedhackmons.json",
+      "bytes": 929509,
+      "sha256": "4756b85e0a8f4c3058c15a6a73c85c8502a13788891899e43cbeb4c57d1573ad",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7battlespotdoubles.json",
+      "bytes": 1233750,
+      "sha256": "cad0846940f3e004c727b3f36aaf7c59f3154eeef810a97c9c7e6fc542ccb314",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7battlespotsingles.json",
+      "bytes": 963756,
+      "sha256": "57cf0ffb9e4e0632648e45fb91c36a0ab59fd09bf63453d3d3ae7ba8d7e72b45",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7cap.json",
+      "bytes": 494545,
+      "sha256": "c6bd883be27bdc7541357880e9ce4f8844ae78ceef4995b1001b360ab34e5e17",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7doublesou.json",
+      "bytes": 1239538,
+      "sha256": "6c5488e1436dde7f69843da4a0d632f2cb2b157997cc90b79c4edeb960036c53",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7lc.json",
+      "bytes": 888953,
+      "sha256": "3c97abf20725c9284ba1face26e29d243e7ef5aca99eba5cea57759887c4c1d6",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7letsgoou.json",
+      "bytes": 178716,
+      "sha256": "c4199dedfbdf4e9011a950397c089e5c8d0cee3d2add60dbb0b72288dc85209d",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7mixandmega.json",
+      "bytes": 751729,
+      "sha256": "7dd84b5b65251f16db68e5b83452b08fa0c11c475489e9563a0ef5e0e947a21e",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7monotype.json",
+      "bytes": 1214359,
+      "sha256": "48695b59c0dcd7061053eae2485c4a80d3ce6cec03af6f1ddd598914d8ddeb45",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7nu.json",
+      "bytes": 1123432,
+      "sha256": "a4a6e7ead676c1a7006b128ea329795ae511294562caa35693615fdbc98851f9",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7ou.json",
+      "bytes": 1375799,
+      "sha256": "fe9912d41e993fada7d189c62661418e8d6a14cec383b40a23233b35707366db",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7pu.json",
+      "bytes": 1389710,
+      "sha256": "75471e360ff3e2a58c0166f490d923aa355e485314d91c0dab8369473374f66a",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7ru.json",
+      "bytes": 597207,
+      "sha256": "f07d01b73402806e635943e1d080caa399515f9ee9f77013bb083b6d0be3545f",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7ubers.json",
+      "bytes": 1136029,
+      "sha256": "bc9f892573d90cf04026ca2aee1f13494d5f761c20d6627d1b4c80d1f61a9093",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7uu.json",
+      "bytes": 727806,
+      "sha256": "2b532098e6b1691e9ac10d3d9697e84b336713b7f4c6d1227a43dcab4a858f63",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7vgc2017.json",
+      "bytes": 525519,
+      "sha256": "ad5c3871b2c97b32d7c243320aa14b2cf51be2dd49d5c3b70976d07c073b1f3e",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7vgc2018.json",
+      "bytes": 1050111,
+      "sha256": "e9a269a23587c77a175bc5ea05037e8385f3e558c6bedae5204c85e529fd2eff",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7vgc2019.json",
+      "bytes": 394051,
+      "sha256": "e57b1397284b23643b835131f2b7190737c56e03a8414fb387964711920456db",
+      "records": 3
+    },
+    {
+      "path": "stats/gen7zu.json",
+      "bytes": 870680,
+      "sha256": "79b3bbbb410698a6c1da2ef785ad38c2116e2597d3f910a7d469810b02dfa67b",
+      "records": 3
+    },
+    {
+      "path": "stats/gen81v1.json",
+      "bytes": 668538,
+      "sha256": "f2429420d9a35e3bb8ad80cd1629be539405691dec52b82e1845e5f9555f6418",
+      "records": 3
+    },
+    {
+      "path": "stats/gen82v2doubles.json",
+      "bytes": 317187,
+      "sha256": "7a4e7454b872d75903e10dd35337c2427b72cf55586fd42945ef9fbf830f4b18",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8almostanyability.json",
+      "bytes": 638004,
+      "sha256": "620ab6964efa9fedfe52b50c123ca1271c23e3c84ffb9263f5444114d0cc1051",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8anythinggoes.json",
+      "bytes": 1703367,
+      "sha256": "ffc8bc6e9dc72197a9de7e903504ff1365c4395dbdbb608df69e2280254c30c1",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8balancedhackmons.json",
+      "bytes": 447867,
+      "sha256": "9c0c87fb513bb2a795954ae0ab5f2012612b077648039a5ed6346dbe0fde5fdc",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8battlestadiumdoubles.json",
+      "bytes": 668804,
+      "sha256": "bec01f94dc1a81257dfa29cddd70d70565073a99fd9634bdd3bc24d089763ea5",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8battlestadiumsingles.json",
+      "bytes": 502873,
+      "sha256": "ee19f908cae10131bfeded9f2218fb2af04408931d0b1f75ca4aa75cba8afedb",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8bdspou.json",
+      "bytes": 353550,
+      "sha256": "8857e2c6db64b89f30541800bd11d6e7fee9bc2f2df01ae9a1c6109ddb5b103e",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8camomons.json",
+      "bytes": 1070870,
+      "sha256": "b400b6c30ffbd9459baea7bd539c571e466d5ce54bc29e22d4be67a816c39030",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8cap.json",
+      "bytes": 521589,
+      "sha256": "24f5eea6bb6c03ebe7b3a8af2261ec1c116ffc51509adcda54583a51125ae621",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8doublesou.json",
+      "bytes": 1283221,
+      "sha256": "af6a48a5c095dca7f28a899cb98f50961bbd4070f4a615ab72b11c3f8d432608",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8godlygift.json",
+      "bytes": 588181,
+      "sha256": "47ca3163bb7122e5a4f0c64c3edc0b9e85c5a524f5a26773e99e425e9f63414d",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8lc.json",
+      "bytes": 357721,
+      "sha256": "9916068d58bf5ee6ffc1b4acb9ed5c5665886991825bc428504f1ceae05a66ff",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8mixandmega.json",
+      "bytes": 606682,
+      "sha256": "a8d54dc8ee1aa249b00b29474019620cd0487604f75fcd3a3d933e50e70eb14b",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8monotype.json",
+      "bytes": 155481,
+      "sha256": "7d5e63d09f4a2f337257f9fe148afe16c7aeab05df536e92b4b803565afd977d",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8nationaldex.json",
+      "bytes": 1491801,
+      "sha256": "f28e3466b5e7fbe159f1fff4dafcc8ae3b41431c1a59ca34af44aca08357f494",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8nationaldexag.json",
+      "bytes": 3171748,
+      "sha256": "bb7a0649cd6bcafb724bfaa9b1979b9eaf26b4092620094972397b1de9cfcb44",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8nationaldexmonotype.json",
+      "bytes": 961562,
+      "sha256": "0ec0ac0fc9314c712f5401ea233396e50ada521b2ece96a17b49cba2ab8d17af",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8nationaldexuu.json",
+      "bytes": 595641,
+      "sha256": "2af1c55367249552643ce9c48092d17ba32870b153ef68d2f37d159c7e824083",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8nu.json",
+      "bytes": 446585,
+      "sha256": "6b2347879e64ee8ac5e18ddbc719f3836258360b8a757a5f1c92a6fbde402700",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8ou.json",
+      "bytes": 662589,
+      "sha256": "9f9d5bc10f7028312b55554432e9fe9dc02afebd7abb2cf0bd0055afde0b4886",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8pu.json",
+      "bytes": 730871,
+      "sha256": "2ffdf6af69db552186e53b6a5a321dc8dcb0e79b0a4778256a21f7a5d5944a68",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8ru.json",
+      "bytes": 569522,
+      "sha256": "8098985df546a2f01a32555c24a0d5959edddcf1dd756ec551c133e38b340c33",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8stabmons.json",
+      "bytes": 345548,
+      "sha256": "290e2d565cd74af39c72202d777f0a1db31349bb4daa2368cf79625289bdc354",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8ubers.json",
+      "bytes": 666533,
+      "sha256": "36ed1fe0d093028a9fc9fb94c12a8d858544d58617b42d22529c9f0ee334ba3e",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8uu.json",
+      "bytes": 882846,
+      "sha256": "9a414c42b3ccab8ded90e07f6ba4e5be21a63b5f925bff928a08bf9bdafd3c1f",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8vgc2020.json",
+      "bytes": 2165531,
+      "sha256": "52986d77d2c7d50c9fae9c9fb14b5967a446cc6175fb8863d6d86e9c026340a2",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8vgc2021.json",
+      "bytes": 2056049,
+      "sha256": "de49b5e95e9733cbaadb6a77cb40bb890a66e2ad48c14e8dd632c164b91b4ce1",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8vgc2022.json",
+      "bytes": 181139,
+      "sha256": "8da6f74ba866132e233e2fc08c3dadd9f3ee3219d75d1d54cf6079692c4d2433",
+      "records": 3
+    },
+    {
+      "path": "stats/gen8zu.json",
+      "bytes": 603966,
+      "sha256": "9713bf16791d59477f4415f27a30251ad9d25349671482696b933a43a5d66719",
+      "records": 3
+    },
+    {
+      "path": "stats/gen91v1.json",
+      "bytes": 719453,
+      "sha256": "dfc30e79720ad28cd9ce3408059b3b5bda28eb6826f0a8f6d414aaf3bda60f29",
+      "records": 3
+    },
+    {
+      "path": "stats/gen92v2doubles.json",
+      "bytes": 831504,
+      "sha256": "55f102a507e3c55ddfd873727e7eb8948bcb6d6deca74ad718b303e723da9faa",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9almostanyability.json",
+      "bytes": 1253146,
+      "sha256": "9d7a0b7ff7cb4c064080665e12286e1372400792a26139bd69cfabc20b3e93fb",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9anythinggoes.json",
+      "bytes": 4629415,
+      "sha256": "79083a4887ece6253a73d5c9e56d7a68aa33e765297ec2e80fb23b1d73b38cb6",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9balancedhackmons.json",
+      "bytes": 1231318,
+      "sha256": "1d130e5745ce0016bd4af8d7788e7b54fd6f77852e489145d1a0bf8adaa2e63a",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9battlestadiumdoubles.json",
+      "bytes": 303976,
+      "sha256": "86dc60c8032b297bb2c181c6b241c5ee4b72692778fe24558e107d965c7c46cb",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9battlestadiumsingles.json",
+      "bytes": 1346171,
+      "sha256": "b0dca3b67fafa77d6eb16448ae0dee6ace2519369daff42ee53594bb8da2e5a3",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9camomons.json",
+      "bytes": 1624472,
+      "sha256": "cd21de58ff2986a916b0ea6f4b5bddbfa13f22524966a268258e81e7600a4d48",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9cap.json",
+      "bytes": 490803,
+      "sha256": "411001a9465811478f733b84c0a0bf9b72d1c66bb47d144ab08f9fabec166fc9",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9championsbattlestadiumsingles.json",
+      "bytes": 1803487,
+      "sha256": "272c123c67ede87b10cb33153ec8d0998da2843e1d38e602f2d4537b84427391",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9championsou.json",
+      "bytes": 2241233,
+      "sha256": "81ced4aa921453859c296d77098a248d5aa9ccc059612bd491ef5eab68a2c9df",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9championsvgc2026.json",
+      "bytes": 6239992,
+      "sha256": "47d6a6996bc80d78aaf1652d2c8b492c7158916657c79dc4b2f46e7570374676",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9doublesou.json",
+      "bytes": 3488361,
+      "sha256": "6515ea2a0ea1c8d2519bdfd11a90f155cef7344846dea84d5dbb66beec488db6",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9godlygift.json",
+      "bytes": 1794202,
+      "sha256": "c1c121cad0653568cf126e45f43754edb4211e5aed10ba6b8c806cf9a585be70",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9inheritance.json",
+      "bytes": 1343997,
+      "sha256": "1aaf9a13bad72d95acad4676d5a6e96002458e189ce2a940c28a9d76cdb3b4da",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9lc.json",
+      "bytes": 615760,
+      "sha256": "4fc1ea89bc1fcac13c6dc63641c568a42ea4668de955c3ae61c86efcfff36670",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9mixandmega.json",
+      "bytes": 1621809,
+      "sha256": "4efe8553fd3e07b80f93c99ee1731c1e1112b3490fce663ab8d3a5791113b1c4",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9monotype.json",
+      "bytes": 1410460,
+      "sha256": "ac62290be63f7f49fba5a022d9ff901d584e7c649fe50fc7d4d6af539191d26e",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9nationaldex.json",
+      "bytes": 5107613,
+      "sha256": "43fa32b1e4dd1dfa9d346d81cd7de61dd59089429688852c4f0a49e66af32052",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9nationaldexag.json",
+      "bytes": 663629,
+      "sha256": "8fc13b0e6e61538691bef7a2fdecc4e5e0bc60c846c56b4d91cb5e764d3f0615",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9nationaldexdoubles.json",
+      "bytes": 4937170,
+      "sha256": "4c18b38b2334f7c0fb82e98b292ac0da39d215f32f72d69e10c279c9737bcfdb",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9nationaldexmonotype.json",
+      "bytes": 1257479,
+      "sha256": "269f52b12970b752ffc150a7a3a0a8ff21b49f0f28a21441e0642c5dd871bea2",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9nationaldexru.json",
+      "bytes": 930320,
+      "sha256": "9aae739b7dfa67573640ad6767e44be9a5c5b68715f4e3e0f0ebe68a0fe14165",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9nationaldexubers.json",
+      "bytes": 3728873,
+      "sha256": "fb6d0449751d7b9663265c305bf30a86ee9e789280d4923d4265cd0938267b42",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9nationaldexuu.json",
+      "bytes": 1367102,
+      "sha256": "eee12399a2083b212cd7407ab0755c5bbaf2035debb2936c1d74316b61856a6c",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9nu.json",
+      "bytes": 763620,
+      "sha256": "7b5fbd361eed9eb4908e0195a5dab46dacc1f6cf12e0ec98cd0d9ada9a5ebd47",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9ou.json",
+      "bytes": 2966961,
+      "sha256": "c47c49ca67fc3e19874087888dba4d25fcd66c0ca193c83129ffd874ba61a11d",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9partnersincrime.json",
+      "bytes": 983526,
+      "sha256": "78def6961df243bda5ba2e43dd988b09ee1573e1010bd582763c78e9af83a86c",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9pu.json",
+      "bytes": 925186,
+      "sha256": "62f9c6f79be9e0054b725ce941a129ce473dcd6fc3155a89a533ddbe7873b78f",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9ru.json",
+      "bytes": 1039674,
+      "sha256": "7f88434b5105242700ff933adcfcb2c05b465f0725aa8b373124cf21dbe84273",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9stabmons.json",
+      "bytes": 1162733,
+      "sha256": "fb923e924a72ce9162d4bc233513068b0af716787276e4426de09a481ad8dfb3",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9ubers.json",
+      "bytes": 2559115,
+      "sha256": "120cb3e89a8fb872f7572fe1958d9c939bf40877ba85f27c85516e8f15717f75",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9ubersuu.json",
+      "bytes": 570544,
+      "sha256": "32c803671c0f1211c6c2341727ed0876d650c44cd2a30f57d780dbb238ca6949",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9uu.json",
+      "bytes": 1355532,
+      "sha256": "e7c32b6f1b83c4b760a90d4c3982789e91c1e873644a79581bf256b3c897741f",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9vgc2023.json",
+      "bytes": 3552643,
+      "sha256": "7dafef13a53f8f45294fb58a90d6fcff8c042e066aeabb8ddbe667ce82ec337a",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9vgc2024.json",
+      "bytes": 4192648,
+      "sha256": "bc13cee4fc8a9e62e4afdb00029bf98f3a0d872c6fd705ab66647be77b913c1a",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9vgc2025.json",
+      "bytes": 1357882,
+      "sha256": "7dbc05f8c10376bd8b40451db3d83007fd7c533ee422c817a690c37b2eebcce8",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9vgc2026.json",
+      "bytes": 2189771,
+      "sha256": "cf5ff6bb278ad42c0973b95f66dd610699031437d95a6c3efd0db412c2cb5067",
+      "records": 3
+    },
+    {
+      "path": "stats/gen9zu.json",
+      "bytes": 1048944,
+      "sha256": "de396ec493d3beab95885f39a435b0d762ceb0220e10af7b68ff3db8fef4a795",
+      "records": 3
+    },
+    {
+      "path": "stats/index.json",
+      "bytes": 6213,
+      "sha256": "a81d8dff0fc54bbbbabbacf5ce2776b323fa32066b6b3a486d26d06421f446eb",
+      "records": 155
+    },
+    {
+      "path": "stats/state.json",
+      "bytes": 25717,
+      "sha256": "2539fa648f69a14e38c56790cba14b1b315c4569431157d6ab90a8fddbadac8b",
+      "records": 2
+    },
+    {
+      "path": "teams/gen1lc.json",
+      "bytes": 4359,
+      "sha256": "79bf11224261b267a09b1bdf608482fc5891d36f25b114f0f6892479e7369a81",
+      "records": 6
+    },
+    {
+      "path": "teams/gen1lcl100.json",
+      "bytes": 9775,
+      "sha256": "86b07aff8564fc34b93742ae2655d52c66fd46f94fb250abbdc71ccdc10657d4",
+      "records": 15
+    },
+    {
+      "path": "teams/gen1middlecup.json",
+      "bytes": 4233,
+      "sha256": "dd04eba679e43624ed6e97fd4d01164a7b715b143194267d89aa59fdee07dde9",
+      "records": 5
+    },
+    {
+      "path": "teams/gen1monotype.json",
+      "bytes": 6860,
+      "sha256": "4c6991adb75fff1824f15b5cfb4c2dc4c56e9b10e62c5b348469c1769bd12130",
+      "records": 11
+    },
+    {
+      "path": "teams/gen1nintendocup1997.json",
+      "bytes": 5171,
+      "sha256": "4c79155a7866e9d95201a2f132f52fbbd9919bcc935116220bbe4ee78f7506c9",
+      "records": 7
+    },
+    {
+      "path": "teams/gen1nu.json",
+      "bytes": 9638,
+      "sha256": "4924ddbd161e0fd17417299e9a7a78fcf47794025ae0aaa932201dc224e50133",
+      "records": 13
+    },
+    {
+      "path": "teams/gen1ou.json",
+      "bytes": 21447,
+      "sha256": "aaa3fefed96be651da7d934932ce1d3161450282c4da1e1edcc7b9fdad0cd0c4",
+      "records": 32
+    },
+    {
+      "path": "teams/gen1stadiumou.json",
+      "bytes": 8292,
+      "sha256": "4c0e2dda3d910ce1df684cd91db6d3d865459faa694c113842d09a07a0527b87",
+      "records": 12
+    },
+    {
+      "path": "teams/gen1tradebacksou.json",
+      "bytes": 3290,
+      "sha256": "205083c6a2afff4c20765bac4fd9d416bb284a8e1c63d644a09ee05be955efff",
+      "records": 5
+    },
+    {
+      "path": "teams/gen1ubers.json",
+      "bytes": 10781,
+      "sha256": "b744a593f492ecd8f549efbc6c0bfe535a3bb1cdc99e7b3fbacb8a32cea22793",
+      "records": 15
+    },
+    {
+      "path": "teams/gen1uu.json",
+      "bytes": 11096,
+      "sha256": "271f898b5de67e5979ff4c1f00013a2679736a6afc96913dd9a0e133d4fc7064",
+      "records": 17
+    },
+    {
+      "path": "teams/gen2lc.json",
+      "bytes": 4803,
+      "sha256": "547ff2115e4b7218ab6946bae263a769b4eaa793243acb3fab8939ccb648b795",
+      "records": 5
+    },
+    {
+      "path": "teams/gen2nu.json",
+      "bytes": 15071,
+      "sha256": "c94061a17a8d38cdb00f79d4338eb8ee8648dde7472bdb9ad1a8cf04de8f00e0",
+      "records": 16
+    },
+    {
+      "path": "teams/gen2ou.json",
+      "bytes": 16627,
+      "sha256": "366095314ee32f1a04f06eb38d97651709a21d0aa1be8896c75ed7a55988b664",
+      "records": 19
+    },
+    {
+      "path": "teams/gen2pu.json",
+      "bytes": 893,
+      "sha256": "1293d71967221bf0057f558e301a2292d3b363ea3459648da0fae57156d90036",
+      "records": 1
+    },
+    {
+      "path": "teams/gen2ubers.json",
+      "bytes": 6900,
+      "sha256": "1ac253be23248ddabdeef113447f5ba56351cc96fd127aa5a2e02dbabc0a0734",
+      "records": 8
+    },
+    {
+      "path": "teams/gen2uu.json",
+      "bytes": 7227,
+      "sha256": "401bf4941c6e0b0078a4e25233c733e7622c229a7d69eb067246093292f5d204",
+      "records": 8
+    },
+    {
+      "path": "teams/gen2zu.json",
+      "bytes": 3733,
+      "sha256": "fb1689c88c0a145c0f4c9b5e7c78a8f3e1ead279cb95c017ed6c6eefbba47349",
+      "records": 4
+    },
+    {
+      "path": "teams/gen3lc.json",
+      "bytes": 3078,
+      "sha256": "d97212a67724dc317fda554c444edf83bc35851e0f2d95f92406c5ea7a493ad2",
+      "records": 2
+    },
+    {
+      "path": "teams/gen3nu.json",
+      "bytes": 9201,
+      "sha256": "baf15940ff444c50a644e85f86d4f4348bd3392f697d70b05cfe89ea1c799fb6",
+      "records": 6
+    },
+    {
+      "path": "teams/gen3ou.json",
+      "bytes": 36157,
+      "sha256": "551edf5d0a3d7a2b95ea37ed3dbf6d0842474cc422036a1d3939160d548762af",
+      "records": 24
+    },
+    {
+      "path": "teams/gen3pu.json",
+      "bytes": 7559,
+      "sha256": "3f84626ef2581cc818e853fec2ecbc645b80497edb184fbe83d67e1101d6dfce",
+      "records": 5
+    },
+    {
+      "path": "teams/gen3ubers.json",
+      "bytes": 12906,
+      "sha256": "5b701dd377129aeaf69282c4b316f064053623ed7a5e228cf8b58e2bb10230fd",
+      "records": 9
+    },
+    {
+      "path": "teams/gen3uu.json",
+      "bytes": 12260,
+      "sha256": "6dadff443007e77afbb40071ab2b75252ad51aada6073d00c17bbc6a2b330188",
+      "records": 8
+    },
+    {
+      "path": "teams/gen3zu.json",
+      "bytes": 3015,
+      "sha256": "c4600a2ba256185d90c8b7731dcd5bbeca4837241d01b1a00203e9d5e66d9b16",
+      "records": 2
+    },
+    {
+      "path": "teams/gen4cap.json",
+      "bytes": 10044,
+      "sha256": "e150c226d488ac0d72b80eda87838967711ed8f7429bd27120838cd0c1614b76",
+      "records": 7
+    },
+    {
+      "path": "teams/gen4lc.json",
+      "bytes": 7944,
+      "sha256": "d1f0572f2f7bd7b1497a50ca35873a1a6f5227fdb2653812bad5add4e28db354",
+      "records": 5
+    },
+    {
+      "path": "teams/gen4monotype.json",
+      "bytes": 10061,
+      "sha256": "c52b1ce02b0fe38024b928ceb127374164bebaa62c2dbd219ebed3bb3c1a87fd",
+      "records": 7
+    },
+    {
+      "path": "teams/gen4nu.json",
+      "bytes": 14403,
+      "sha256": "9cc0f8409bf745e1bf94df02c4d7229951e0d964b4c8abec07ed11f42d5f0bff",
+      "records": 10
+    },
+    {
+      "path": "teams/gen4ou.json",
+      "bytes": 25519,
+      "sha256": "dd1295a0de7cb4fe409e76597cc9a87baea30d3ac7cdc6efe55a5bf2f9d32b6a",
+      "records": 18
+    },
+    {
+      "path": "teams/gen4pu.json",
+      "bytes": 7583,
+      "sha256": "e84edfea47a0b60662dca06a09607f84d1d44c24093a1ca51e3ad5fe84c68b12",
+      "records": 5
+    },
+    {
+      "path": "teams/gen4ubers.json",
+      "bytes": 8371,
+      "sha256": "7898af8c51b55c6b6bbc90bc7acc9d7b145558f7d885321e2301c11f541defb9",
+      "records": 6
+    },
+    {
+      "path": "teams/gen4uu.json",
+      "bytes": 13147,
+      "sha256": "d9161a6733b602d96d976c2a58c9a5a9657638943e4e8cd55ab477bcae109b9a",
+      "records": 9
+    },
+    {
+      "path": "teams/gen4zu.json",
+      "bytes": 6058,
+      "sha256": "8b2a5d5b41ea82d351017de59d0fa1693c7256d2fabbb53dc3fcdc5747d0631f",
+      "records": 4
+    },
+    {
+      "path": "teams/gen5cap.json",
+      "bytes": 14071,
+      "sha256": "64fe582c93456df1ed52c03c5f2266c8c76f377eb963a3e1e211d3aaf0e262df",
+      "records": 10
+    },
+    {
+      "path": "teams/gen5doublesou.json",
+      "bytes": 10223,
+      "sha256": "bfc65c6d8c4525a8587c2a6349cb4571b95447aecbaa2527b09401ca38f6ab91",
+      "records": 7
+    },
+    {
+      "path": "teams/gen5lc.json",
+      "bytes": 10364,
+      "sha256": "10b4be6cd0e2fa5be96898fb33ee3632442f4c45217795600e33eed93e56dc08",
+      "records": 7
+    },
+    {
+      "path": "teams/gen5monotype.json",
+      "bytes": 23384,
+      "sha256": "d12405b93111aac34910cda7668dec1d9566ba153df496731329117ca47ba571",
+      "records": 16
+    },
+    {
+      "path": "teams/gen5nu.json",
+      "bytes": 13023,
+      "sha256": "5f5c8c805f7d5f2e0cad075f1e3d07aca5c06564952f65b95497f49b8e058f26",
+      "records": 9
+    },
+    {
+      "path": "teams/gen5ou.json",
+      "bytes": 19214,
+      "sha256": "27b571b3d5fe239afbc7928934388d074d6297fcbf36134df1df3e3baecbff66",
+      "records": 13
+    },
+    {
+      "path": "teams/gen5pu.json",
+      "bytes": 8723,
+      "sha256": "9582a483f3bd1fde72ed8141b752c24bd76d2a731f8a4cab97b0e890aedeea17",
+      "records": 6
+    },
+    {
+      "path": "teams/gen5ru.json",
+      "bytes": 5914,
+      "sha256": "43ac83b3395fec5451089712b2115266afdfa1b526679d74fb49366dcb843f7b",
+      "records": 4
+    },
+    {
+      "path": "teams/gen5ubers.json",
+      "bytes": 27610,
+      "sha256": "03689f12b117f74795d3a3d4bf1244713b3da0c81aa944080c75094cb8bc1ac3",
+      "records": 20
+    },
+    {
+      "path": "teams/gen5uu.json",
+      "bytes": 12698,
+      "sha256": "2cc4d4de0bd907a5b82f46ee4562e56b8803b97a5331db206b0e45a04416e249",
+      "records": 9
+    },
+    {
+      "path": "teams/gen5zu.json",
+      "bytes": 10019,
+      "sha256": "792a6927b857d56b2e42daa5af2769e3cd5f7da69b1ed74fe086efdc988b4daa",
+      "records": 7
+    },
+    {
+      "path": "teams/gen6cap.json",
+      "bytes": 4289,
+      "sha256": "09ce59d82869e857a855538e68650f0814ad72ae9e3113f49a1ff0279bb7efe6",
+      "records": 3
+    },
+    {
+      "path": "teams/gen6doublesou.json",
+      "bytes": 11850,
+      "sha256": "32e6353e4b19019c80384a040873f599190fe516701882d5fa3e4bff742ca238",
+      "records": 8
+    },
+    {
+      "path": "teams/gen6lc.json",
+      "bytes": 14814,
+      "sha256": "81c0490e57b2903d82e6c85d4c9af45754db2cbc3491a4c72b49e9b2644d14f9",
+      "records": 10
+    },
+    {
+      "path": "teams/gen6monotype.json",
+      "bytes": 9995,
+      "sha256": "0cd6061f1509d12f8acf60bd59e85d2e9e1be4734e8bbe4ce24b48758769d785",
+      "records": 7
+    },
+    {
+      "path": "teams/gen6nu.json",
+      "bytes": 8521,
+      "sha256": "1e41d86ef0727f62c46540bc7e882da3d051148821b37f4e28974f924a53d645",
+      "records": 6
+    },
+    {
+      "path": "teams/gen6ou.json",
+      "bytes": 20452,
+      "sha256": "a2702e93a817a490d85c4625d1fd6362f1fac1d95e023047dbd66f5be35c6f2c",
+      "records": 14
+    },
+    {
+      "path": "teams/gen6pu.json",
+      "bytes": 10335,
+      "sha256": "275d3147c1fef66e71fbcecc4eb3df3575d2d23c5ace437886cfca59d5495be5",
+      "records": 7
+    },
+    {
+      "path": "teams/gen6ru.json",
+      "bytes": 7295,
+      "sha256": "e8d59261720925f7500e064ac05d48c50c8e4b4dc2ce2f4e61f0366544bc25df",
+      "records": 5
+    },
+    {
+      "path": "teams/gen6ubers.json",
+      "bytes": 8340,
+      "sha256": "eb16218d017d9054dde1099921624a1ffba0a38e5bf3ed6faf30a1c934afcb73",
+      "records": 6
+    },
+    {
+      "path": "teams/gen6uu.json",
+      "bytes": 5605,
+      "sha256": "9eb416ef9faeb9ae2d388fd6ccc9fcb845b595af66348f903e041585234e8182",
+      "records": 4
+    },
+    {
+      "path": "teams/gen6zu.json",
+      "bytes": 20055,
+      "sha256": "45c2d0a84f1ce7d5075a4d32c04b6ada63b2fd273a4cddab7bf696f30702a5de",
+      "records": 14
+    },
+    {
+      "path": "teams/gen7anythinggoes.json",
+      "bytes": 5631,
+      "sha256": "861dd23908e36ba81391d1134e8370336c9605f9f7c6f21f4188343a51ea2cef",
+      "records": 4
+    },
+    {
+      "path": "teams/gen7battlespotdoubles.json",
+      "bytes": 3077,
+      "sha256": "0ad6b42ce338e16409fd905fda8ae45c36376fa59e7415be9303c33f1b0a10c3",
+      "records": 2
+    },
+    {
+      "path": "teams/gen7battlespotsingles.json",
+      "bytes": 6003,
+      "sha256": "8c93b116dd148f0743ecabd4a387d05e1647aace3e129e4dacd38fe4af08a294",
+      "records": 4
+    },
+    {
+      "path": "teams/gen7cap.json",
+      "bytes": 5738,
+      "sha256": "0672c931a71e405bb53c57503e9544512fbfdbedef95d37c0da51251995df5a8",
+      "records": 4
+    },
+    {
+      "path": "teams/gen7doublesou.json",
+      "bytes": 13518,
+      "sha256": "0ee0b940ca08501dbdb23daedf695e931533c3d2f59de42e02758d1e5ee283bd",
+      "records": 9
+    },
+    {
+      "path": "teams/gen7lc.json",
+      "bytes": 14734,
+      "sha256": "61568c833e33662fa9311aa15ee6f8940e1520f974d0e942478131e4a85c1e9a",
+      "records": 10
+    },
+    {
+      "path": "teams/gen7letsgoou.json",
+      "bytes": 6318,
+      "sha256": "a1a7f559dcdbebe32a9ec1ddc13770b8200efe398c121dff76ceede55c540b91",
+      "records": 4
+    },
+    {
+      "path": "teams/gen7monotype.json",
+      "bytes": 41340,
+      "sha256": "e77f4b080c3f7f16866afe6ef655f8afab7cda481c02ee88edd058513f101d43",
+      "records": 29
+    },
+    {
+      "path": "teams/gen7nu.json",
+      "bytes": 10054,
+      "sha256": "aeaa598bb1fc5199612e2563e190cfe769db2f3551a239ededb53faae66583da",
+      "records": 7
+    },
+    {
+      "path": "teams/gen7ou.json",
+      "bytes": 37452,
+      "sha256": "6ca7ce30bfdff4dae91a4dc99dfdb36c631ab7da551ef6c3b739706d83703819",
+      "records": 26
+    },
+    {
+      "path": "teams/gen7pu.json",
+      "bytes": 7207,
+      "sha256": "035d7ffcb2a6f7bfb6d2ec9db632c906b3bbb786c3759660db1a5f262b9b2069",
+      "records": 5
+    },
+    {
+      "path": "teams/gen7ru.json",
+      "bytes": 7329,
+      "sha256": "ac6298e8592355a5924ab92348538ef3703e9d40a08adc04f1b629eecf8b8cfc",
+      "records": 5
+    },
+    {
+      "path": "teams/gen7ubers.json",
+      "bytes": 11133,
+      "sha256": "24de702a9d38ac1682435a7406567e50e3d378aa687b446a1cdf61a2bf2adf26",
+      "records": 8
+    },
+    {
+      "path": "teams/gen7uu.json",
+      "bytes": 11231,
+      "sha256": "0243c5e30c9fa6ee2a0e7e5c3fdf69668550f1062315742c18a049f102666223",
+      "records": 8
+    },
+    {
+      "path": "teams/gen7vgc2017.json",
+      "bytes": 36638,
+      "sha256": "34e818bcf929f3e10161f8b45cab892bc8aba7d25d0a5791574bb596c316c790",
+      "records": 24
+    },
+    {
+      "path": "teams/gen7vgc2018.json",
+      "bytes": 15281,
+      "sha256": "61e5f13cca208d8961cff4b01875c7e65eb3508bc9dce90a0ef888cba715370e",
+      "records": 10
+    },
+    {
+      "path": "teams/gen7zu.json",
+      "bytes": 2714,
+      "sha256": "1185ef04d88f91c2058f222910e7ad41474f7a5a1aef3a88fc501eb65e87076a",
+      "records": 2
+    },
+    {
+      "path": "teams/gen8bdspou.json",
+      "bytes": 21192,
+      "sha256": "a884dab7a15ad4075689668d023cacffaad627aab1404331823add44a48c21dc",
+      "records": 15
+    },
+    {
+      "path": "teams/gen8cap.json",
+      "bytes": 7239,
+      "sha256": "9a5cd0c03c7a59795943f95d95392e477b8512f12104d675191356df744b3dc4",
+      "records": 5
+    },
+    {
+      "path": "teams/gen8doublesou.json",
+      "bytes": 10297,
+      "sha256": "20dda71c4f47a39c2b97f45e6def8ddc435bb79885a5b0913a95409230718ac7",
+      "records": 7
+    },
+    {
+      "path": "teams/gen8nationaldex.json",
+      "bytes": 9906,
+      "sha256": "bd42c7db3e866ee97ecebd1c0a78a9550b3a8d7160bb9809177ac03ff53a4bed",
+      "records": 7
+    },
+    {
+      "path": "teams/gen8nationaldexuu.json",
+      "bytes": 13037,
+      "sha256": "adaa5dbb45138e697ea959026428165eecbaea8e7a8eb3dc53c89218f09ba197",
+      "records": 9
+    },
+    {
+      "path": "teams/gen8nu.json",
+      "bytes": 12725,
+      "sha256": "b95428bcf05f1d85e5ac0a4aa30b51d08657eb78501feabdbe223d196de13764",
+      "records": 9
+    },
+    {
+      "path": "teams/gen8ou.json",
+      "bytes": 16294,
+      "sha256": "57c048969a4e59cd7243c09b0547a29cf0a7dda6f5f12b8f13cdc3d05fdb641b",
+      "records": 11
+    },
+    {
+      "path": "teams/gen8ubers.json",
+      "bytes": 13888,
+      "sha256": "7c5bd406b520ed56cabad8aef75bb90160791d8265a6b835490435b83f105149",
+      "records": 10
+    },
+    {
+      "path": "teams/gen8uu.json",
+      "bytes": 34768,
+      "sha256": "2cc0ca3fa88dd3a3f45e12ccf1be43aaea2213bfdff9bf63e794c448544cb9a3",
+      "records": 24
+    },
+    {
+      "path": "teams/gen8vgc2022.json",
+      "bytes": 11142,
+      "sha256": "d21fdbe5965cef1741aaac554e1033c94a66a0afe1555bcc4d3761e843fe3663",
+      "records": 7
+    },
+    {
+      "path": "teams/gen9anythinggoes.json",
+      "bytes": 11047,
+      "sha256": "33326302c247e773b2b27b7abda7ef5bdfea89dd48dae0497bf329170c8b927c",
+      "records": 7
+    },
+    {
+      "path": "teams/gen9cap.json",
+      "bytes": 16004,
+      "sha256": "2037a1c3bf8977f8df599a25b2e77ef1176021405eff45d74f013cf77fc1598b",
+      "records": 10
+    },
+    {
+      "path": "teams/gen9doublesou.json",
+      "bytes": 11579,
+      "sha256": "d282ccc60d5626da83900002b998fadd5bf6599b34f1a85710bedbebd3e342f3",
+      "records": 7
+    },
+    {
+      "path": "teams/gen9lc.json",
+      "bytes": 11577,
+      "sha256": "5a3d4f60e1b23f23318585e95bbb2f1ded41b68344eec97a4b54f3157ff26668",
+      "records": 7
+    },
+    {
+      "path": "teams/gen9monotype.json",
+      "bytes": 17688,
+      "sha256": "13f9a40c0d1647a6a1ef4002c55248b3d0b61b54ee67ad5edee5b8bec5f94ef4",
+      "records": 11
+    },
+    {
+      "path": "teams/gen9nationaldex.json",
+      "bytes": 28155,
+      "sha256": "c4d0330b09af4773b8b5707d9236205fc12d62f045a91a190caf90af5b5501db",
+      "records": 17
+    },
+    {
+      "path": "teams/gen9nationaldexmonotype.json",
+      "bytes": 49023,
+      "sha256": "75e4cdfa47ec38c39e0f1f957d844a43efa8cfd72371c1eec6de1127f38db59b",
+      "records": 31
+    },
+    {
+      "path": "teams/gen9nationaldexubers.json",
+      "bytes": 7476,
+      "sha256": "059fa1d2d31c474919761b552944be6e6edfd4765ab81d8cae4cbe36bc2fc005",
+      "records": 5
+    },
+    {
+      "path": "teams/gen9nu.json",
+      "bytes": 7782,
+      "sha256": "6352380dda7146446385044ffc5ed2d7c8427247e607a6a187914d65c425935a",
+      "records": 5
+    },
+    {
+      "path": "teams/gen9ou.json",
+      "bytes": 16021,
+      "sha256": "e6cae87e14fea2db5b51f37ff227770f4b4c5d90e8c5ea94f1f680d6e3de5250",
+      "records": 10
+    },
+    {
+      "path": "teams/gen9pu.json",
+      "bytes": 18576,
+      "sha256": "32ac8f96968c0c5d3a2914251ff704f2f88433e2b8637bc2e72b8b4b6b20a331",
+      "records": 12
+    },
+    {
+      "path": "teams/gen9ru.json",
+      "bytes": 6182,
+      "sha256": "0777ad6c503272fe5f630f2cceb1bbbee349c73bf39a1efcca5111f181c07016",
+      "records": 4
+    },
+    {
+      "path": "teams/gen9uu.json",
+      "bytes": 17602,
+      "sha256": "01b59141bd5f5f72e22dc39c0e4f7327ef9e32a015a75a321c857ee7d0d399b9",
+      "records": 11
+    },
+    {
+      "path": "teams/index.json",
+      "bytes": 2813,
+      "sha256": "ac51196dd5c879de1f5e663559168e51dc28b771476ee87f9f241e57d2c085df",
+      "records": 96
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Fake nvidia-smi (fake box): answers any --query-gpu field list. FAKEBOX_GPU = ok | throttled | hot | wrong | driver570."""
+import os, sys
+v = {"name": "NVIDIA L40S", "memory.total": "46068", "memory.used": "40000", "driver_version": "610.57.04",
+     "compute_cap": "8.9", "utilization.gpu": "90", "temperature.gpu": "70", "power.draw": "250", "clocks.sm": "2400",
+     "clocks.max.sm": "2520", "clocks_throttle_reasons.sw_thermal_slowdown": "Not Active",
+     "clocks_throttle_reasons.hw_thermal_slowdown": "Not Active"}
+mode = os.environ.get("FAKEBOX_GPU", "ok")
+if mode == "throttled":
+    v.update({"clocks.sm": "1200", "temperature.gpu": "88", "clocks_throttle_reasons.sw_thermal_slowdown": "Active"})
+elif mode == "hot":
+    v["temperature.gpu"] = "89"
+elif mode == "wrong":
+    v.update({"name": "NVIDIA A10", "compute_cap": "8.6"})
+elif mode == "driver570":
+    v["driver_version"] = "570.86.10"
+q = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--query-gpu=")), "name")
+units = "nounits" not in " ".join(sys.argv)
+print(", ".join(v[f] + (" MiB" if units and f.startswith("memory") else "") for f in q.split(",")))

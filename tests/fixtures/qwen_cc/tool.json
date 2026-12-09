@@ -1,0 +1,42 @@
+{
+ "id": "chatcmpl-da9ce76d-f997-9334-8e3e-4a59fd274502",
+ "object": "chat.completion",
+ "created": 1795679396,
+ "model": "Qwen/Qwen3.8-Flash",
+ "choices": [
+  {
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "reasoning_content": "The user wants Garchomp's base stats specifically in the Scarlet and Violet games. I should use the get_pokemon tool with the name \"Garchomp\" and the game \"Scarlet and Violet\".",
+    "content": "",
+    "tool_calls": [
+     {
+      "id": "call_b52e5ff554c44ce09fec6c96",
+      "type": "function",
+      "function": {
+       "name": "get_pokemon",
+       "arguments": "{\"name\": \"Garchomp\", \"game\": \"Scarlet and Violet\"}"
+      },
+      "index": 0
+     }
+    ]
+   },
+   "finish_reason": "tool_calls",
+   "logprobs": null
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 333,
+  "total_tokens": 420,
+  "completion_tokens": 87,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "text_tokens": 333
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 42,
+   "text_tokens": 87
+  }
+ }
+}

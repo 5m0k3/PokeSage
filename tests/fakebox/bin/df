@@ -1,0 +1,4 @@
+#!/bin/sh
+# fake df: the box's free disk is FAKEBOX_DISK_GB (500), not the Mac's
+echo "Filesystem 1024-blocks Used Available Capacity Mounted on"
+echo "overlay 1 1 $(( ${FAKEBOX_DISK_GB:-500} * 1048576 )) 1% /"

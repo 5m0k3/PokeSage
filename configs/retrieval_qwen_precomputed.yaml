@@ -1,0 +1,91 @@
+# MAC RUNS ON THE QWEN INDEX (R3, plan 36; roadmap v2 rule 8): configs/retrieval_qwen.yaml with the store-only
+# embedder. Fixed questions only, embedded on Colab (scripts/query_vectors.py); a missing vector raises.
+# QWEN VARIANT (kept 2026-11-13, roadmap ME): the Qwen3-Embedding-0.6B index the settings were tuned on. The cloud
+# run (roadmap M7) switches back to this file; locally it is the baseline for comparisons (`--config configs/retrieval_qwen.yaml`).
+# Hybrid retrieval settings (pokesage/retrieval, docs/indexing.md). Every number the retriever uses is here,
+# and the file is validated when it is loaded: a typo in a key is an error, not a silently ignored setting.
+
+set: base                      # which chunk set: base, t250 or t600 (data/index/[<set>/])
+
+store:
+  backend: lancedb
+  path: data/index/lancedb     # the database folder; <set>.manifest.json in it names the live table
+
+dense:                         # the vector side: finds chunks that mean the same as the question
+  enabled: true
+  top_k: 50                    # candidates passed to fusion
+  index: hnsw                  # hnsw = approximate graph index; none = compare with every vector (exact)
+  m: 20                        # HNSW: links per vector. More = better recall, larger index, slower build
+  ef_construction: 300         # HNSW: candidates considered while building. More = better graph, slower build
+  ef: 100                      # HNSW: candidates kept while searching (>= top_k). 400 gains 0.2 points in hybrid: not worth it
+  recall_target: 0.98          # bench.py fails the index when it finds less than this share of the exact results
+  # Qwen3-Embedding wants an instruction in front of a question (never in front of a chunk). The model card's
+  # generic wording stays: it put the right chunk in the top 10 for 87.4% of questions, the Pokémon-specific one
+  # below for 85.1% (settings experiment, 2026-11-12).
+  instruction: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+  instruction_alternatives:
+    - "Instruct: Given a question about the Pokémon video games, retrieve passages that answer it\nQuery:"
+
+embedder:                      # turns the question into a vector, with the model the chunks were embedded with
+  name: precomputed            # store only: a question without a Colab-made vector is an error, never keyword-only
+  path: data/index/queries     # precomputed: folder with embeddings.npy + text_hashes.txt
+  url: http://127.0.0.1:8089   # http: any server with the OpenAI-style /v1/embeddings route
+  model: Qwen/Qwen3-Embedding-0.6B
+
+sparse:                        # the keyword side (BM25): finds chunks that share rare words with the question
+  enabled: true
+  top_k: 50
+  # BM25's k1 (1.2) and b (0.75) are fixed inside LanceDB. The tokenizer is ours: pokesage/retrieval/sparse.py.
+  expansion:                   # search terms added from what the question names (pokesage/retrieval/query.py)
+    # e.g. "Emerald" adds game_emerald, gen3 and hoenn; never another game. OFF since the settings experiment of
+    # 2026-11-12: no measurable gain on 928 questions (within 0.3 points) for about 10 ms more per search.
+    enabled: false
+    weight: 0.3                # an added term counts this much of one of the question's own words
+
+fusion:                        # reciprocal rank fusion: score = sum over both lists of weight / (k + rank)
+  k: 60                        # the usual constant; larger flattens the difference between rank 1 and rank 10
+  dense_weight: 1.0
+  sparse_weight: 1.0
+  keep: 30                     # fused candidates passed to the reranker
+
+rerank:
+  # rules = hand-written boosts; none = off. Round 2 (2026-11-13): only the game rule, with the limits off. It cut
+  # the context's tokens from chunks about other games only from 15.0% to 2.1% (questions naming a game, 2,181
+  # questions kept out of tuning), with "quote in context" unchanged (92.4% -> 92.6%). Off before that: with all
+  # rules and the limits on, the right chunk left the top 10 more often (round 1, 2026-11-12).
+  name: rules
+  keep: 10                     # chunks kept after reranking
+  max_per_doc: 3               # at most this many chunks from one page (only with diversity: true)
+  diversity: false             # one chunk per section + max_per_doc. Off: it cost 7.5 points of "right chunk in the top 10"
+  weights:                     # boost per rule, as a share of the fused score; 0 switches a rule off
+    game: 0.30                 # the chunk (its page tags, or its header) is about the game the question names
+    game_mismatch: 0.30        # ... or about other games only (subtracted)
+    entity: 0.0                # the chunk is from the page of a Pokémon/move/item/place the question names. Was 0.30: it hurt
+    coverage: 0.0              # share of the question's words in the chunk. Was 0.20: it helps only questions copied from
+                               # their page (29 wins, 5 losses) and hurts the rest (4 wins, 11 losses), 2026-11-13
+    format: 0.0                # the chunk's Smogon format is the one the question names. Was 0.20: too few questions
+                               # name a format (8 of 928) to measure it
+    source_rank: 0.0           # the chunk comes from the preferred source for its kind of page. Was 0.05: it hurt
+
+context:                       # what is handed to the model
+  max_parents: 7               # parent sections (docs/chunking.md). Was 5: seven put the quote in the context for 93.3% of
+                               # questions instead of 91.1%, at about 5,200 tokens instead of 3,750 (settings experiment)
+  max_tokens: 7500
+
+# Forms that mean the same thing. When the question contains one form of a line, the others are added as
+# search terms (at sparse.expansion.weight). A form written in capitals here must be in capitals in the
+# question ("OU", not "ou"); anything else matches in any letter case. Add lines freely: no code changes.
+synonyms:
+  - [EV, EVs, effort value, effort values]
+  - [IV, IVs, individual value, individual values]
+  - [STAB, same-type attack bonus]
+  - [TM, technical machine]
+  - [HM, hidden machine]
+  - [PP, power points]
+  - [OU, overused]
+  - [UU, underused]
+  - [RU, rarelyused]
+  - [NU, neverused]
+  - [LC, little cup]
+  - [VGC, video game championships]
+  - [BSS, battle stadium singles]

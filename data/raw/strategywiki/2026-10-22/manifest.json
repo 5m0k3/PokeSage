@@ -1,0 +1,269 @@
+{
+  "source": "strategywiki",
+  "snapshot": "2026-10-22",
+  "created_at": "2026-10-22T10:07:35+00:00",
+  "licence": "CC BY-SA 3.0",
+  "upstream": {
+    "api_url": "https://strategywiki.org/w/api.php",
+    "generator": "MediaWiki 1.43.11",
+    "max_revid": 1203939,
+    "site_articles": 51652
+  },
+  "config": {
+    "enabled": true,
+    "api_url": "https://strategywiki.org/w/api.php",
+    "page_url": "https://strategywiki.org/wiki/",
+    "licence": "CC BY-SA 3.0",
+    "exclude_patterns": [],
+    "seeds": [
+      {
+        "kind": "prefix",
+        "value": "Pokémon Red and Blue/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "red-blue",
+        "gen": 1,
+        "priority": "P0"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Ruby and Sapphire/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "ruby-sapphire",
+        "gen": 3,
+        "priority": "P0"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Emerald/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "emerald",
+        "gen": 3,
+        "priority": "P0"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Scarlet and Violet/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "scarlet-violet",
+        "gen": 9,
+        "priority": "P0"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Yellow/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "yellow",
+        "gen": 1,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Gold and Silver/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "gold-silver",
+        "gen": 2,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Crystal/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "crystal",
+        "gen": 2,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon FireRed and LeafGreen/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "firered-leafgreen",
+        "gen": 3,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Colosseum/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "colosseum",
+        "gen": 3,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon XD: Gale of Darkness/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "xd",
+        "gen": 3,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Diamond and Pearl/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "diamond-pearl",
+        "gen": 4,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Platinum/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "platinum",
+        "gen": 4,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon HeartGold and SoulSilver/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "heartgold-soulsilver",
+        "gen": 4,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Black and White/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "black-white",
+        "gen": 5,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Black 2 and White 2/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "black-2-white-2",
+        "gen": 5,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon X and Y/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "x-y",
+        "gen": 6,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Omega Ruby and Alpha Sapphire/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "omega-ruby-alpha-sapphire",
+        "gen": 6,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Sun and Moon/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "sun-moon",
+        "gen": 7,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Ultra Sun and Ultra Moon/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "ultra-sun-ultra-moon",
+        "gen": 7,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon: Let's Go, Pikachu! and Let's Go, Eevee!/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "lets-go-pikachu-lets-go-eevee",
+        "gen": 7,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Sword and Shield/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "sword-shield",
+        "gen": 8,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Brilliant Diamond and Shining Pearl/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "brilliant-diamond-shining-pearl",
+        "gen": 8,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Legends: Arceus/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "legends-arceus",
+        "gen": 8,
+        "priority": "P1"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Legends: Z-A/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "legends-za",
+        "gen": 9,
+        "priority": "P1"
+      }
+    ],
+    "max_priority": "P1"
+  },
+  "stats": {
+    "group:walkthrough": 856,
+    "pages": 856,
+    "missing": 0,
+    "excluded_by_category": 0,
+    "missing_titles": [],
+    "http_requests": 44,
+    "http_cache_hits": 0
+  },
+  "totals": {
+    "files": 2,
+    "bytes": 7719224
+  },
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-15.8.1-arm64-arm-64bit"
+  },
+  "files": [
+    {
+      "path": "excluded.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "path": "pages.jsonl",
+      "bytes": 7719222,
+      "sha256": "6403a7105b0cbab5c594b1f1ea7a68e8f8b5e187e41640a489f66a1ef8ec4bb2",
+      "records": 856
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+# Dataset A (domain Q&A SFT) generation: python -m pokesage.synth (docs/dataset_a.md).
+# Changing a number here and re-running `manifest` makes new batches; finished batches with the same
+# content keep their output (batch ids are content hashes), so a tweak never re-spends finished work.
+
+seed: 7
+
+models:
+  # Provisional (best yield in the 2026-10-29 pilot); decided by the model-selection test (plan:
+  # ~/.claude/plans/so-i-was-working-silly-lantern.md, report: pokesage/synth/MODEL_SELECTION_REPORT.md).
+  default: deepseek      # switched to OpenRouter (2026-11-27 19:55 IST) after CommandCode credits ran out
+  strong: deepseek
+  judge: null         # no LLM judge: code checks, then blind spot checks by hand in a Claude chat session
+  pilot_compare: [deepseek]
+  # No Claude model runs in any script (CLAUDE.md). Any refusal or moderation block stops the whole run
+  # (worker.PolicyStop -> data/synth/POLICY_STOP.md); nothing is retried on another model.
+
+run:
+  workers: 4           # parallel OpenRouter calls; each reserves max_tokens x price of credit while in flight
+  effort: low
+  batch_tokens: 10000   # source text per call (system prompt excluded); 3-6 documents
+  batch_jobs: 6
+  context_tokens: 3000  # a document longer than this is split into section chunks, slots spread over them
+  max_attempts: 3       # first try + up to 2 regenerations (the 2nd mostly for errors a later-found rule catches)
+  timeout_s: 600
+
+# Personas and tiers: share of the LLM-generated samples (approximate: each doc type allows only some cells).
+personas: {P1_casual_playthrough: 25, P2_competitive_theorycrafter: 20, P3_mechanics_lawyer: 15,
+           P4_cross_gen_historian: 15, P5_skeptic_trickster: 15, P6_lore_completionist: 10}
+tiers: {L1_atomic: 30, L2_multi_attribute: 35, L3_temporal_or_trap: 20, L4_strategic_cot: 15}
+
+# Allowed persona -> tiers per doc_type (front matter `doc_type`). Missing persona = not used for that type.
+matrix:
+  pokemon:      {P1: [L1, L2, L4], P3: [L1, L2, L3], P4: [L3], P5: [L3], P6: [L1, L2]}
+  move:         {P1: [L1], P2: [L2], P3: [L1, L2, L3], P4: [L3], P5: [L3]}
+  ability:      {P2: [L2], P3: [L1, L2, L3], P4: [L3], P5: [L3]}
+  item:         {P1: [L1, L2], P3: [L1, L2], P4: [L3], P5: [L3], P6: [L1]}
+  location:     {P1: [L1, L2], P4: [L3], P5: [L3], P6: [L1, L2]}
+  trainer:      {P1: [L1, L2, L4], P4: [L3], P5: [L3], P6: [L1, L2]}
+  character:    {P1: [L1], P4: [L3], P5: [L3], P6: [L1, L2]}
+  npc:          {P1: [L1, L2], P5: [L3], P6: [L1]}
+  trainer_class: {P1: [L1, L2], P6: [L1, L2]}
+  strategy:     {P2: [L2, L3, L4], P3: [L2, L3], P5: [L3]}
+  walkthrough:  {P1: [L1, L2, L4], P4: [L3], P5: [L3], P6: [L1]}
+  game_feature: {P1: [L1, L2], P3: [L2], P4: [L3], P5: [L3], P6: [L1, L2]}
+  mechanic:     {P1: [L1, L2], P2: [L4], P3: [L1, L2, L3], P4: [L3], P5: [L3]}
+  supplement:   {P1: [L1], P5: [L3], P6: [L1, L2]}
+  trick:        {P3: [L2], P5: [L3], P6: [L1, L2]}
+  glitch:       {P3: [L2], P5: [L3], P6: [L1, L2]}
+
+# Buckets: folders of data/merged/unstructured (use: both only), each with a fixed sample total spread over
+# its documents by sqrt(tokens), at least `floor` and at most `cap` per document. 17,900 in all.
+buckets:
+  pokemon:     {folders: [dossiers/pokemon], total: 4100, floor: 2, cap: 10}
+  trainer:     {folders: [dossiers/trainer], total: 700, floor: 2, cap: 10}
+  character:   {folders: [dossiers/character], total: 700, floor: 1, cap: 8}
+  npc:         {folders: [characters], total: 500, floor: 1, cap: 6}
+  move:        {folders: [dossiers/move], total: 1400, floor: 1, cap: 6}
+  ability:     {folders: [dossiers/ability], total: 450, floor: 1, cap: 5}
+  item:        {folders: [dossiers/item], total: 1450, floor: 1, cap: 5}  # 1,722 docs: floor can't hold, smallest get 0
+  location:    {folders: [dossiers/location], total: 1000, floor: 1, cap: 6}
+  smogon:      {folders: [strategy/smogon], total: 2700, floor: 0, cap: 4}
+  walkthrough: {folders: [walkthroughs], total: 1500, floor: 1, cap: 10}
+  game:        {folders: [games], total: 1100, floor: 1, cap: 8}
+  mechanic:    {folders: [mechanics], total: 1400, floor: 2, cap: 12}
+  supplement:  {folders: [supplements], total: 650, floor: 0, cap: 4}
+  trick:       {folders: [tricks], total: 250, floor: 1, cap: 6}
+
+# Table Q&A written by Python (templates.py), no LLM: samples per fact family. 8,000 in all.
+templates:
+  stats: 1100
+  types: 800
+  abilities: 800
+  evolution: 900
+  species: 1000
+  moves: 1200
+  ability_text: 400
+  items: 400
+  matchups: 600
+  natures: 50
+  machines: 500
+  dex_numbers: 250
+
+# Pilot: documents per bucket, a slice of the full manifest (same slots), strong slots on every pilot model.
+pilot_docs: 20
+
+# --- Model-comparison pilot (data/synth/pilot_models), 2026-10-29: the SAME ~100 slots on every model below,
+# judged by Opus 5.5. FINISHED and kept as reference data only: its judges are no longer in the registry, so
+# re-running it cannot call them. Decides the generator (and judge) for the full run. Run: `python -m pokesage.synth
+# manifest --pilot models`, then `run --pilot models --model X` once per model, then `compare --pilot models`.
+# Providers: where each model in `openrouter.models` is served (its `provider:`, default openrouter). A provider
+# with window_usd/week_usd gets account-wide spending guards (every ledger under data/synth counts): the run stops
+# cleanly before a call would pass them. They sit below the plan's real caps (CommandCode: $20 per 5 h, $50 per
+# week) because our cost is computed from tokens x rates, not billed. peak_utc: hours (UTC, Mon-Fri) at 2x price.
+# Dataset C (R4, plan 37): which model writes it, and how many calls run at once per model (CommandCode cap 32 in
+# general; Qwen3.8-Flash 8, its measured upstream limit). The `teacher-agent` alias in llm.yaml follows `generator`.
+dataset_c:
+  # Teacher per part (plan 38, user 2026-11-26): DeepSeek V4.1 Flash by default (E21: C1 usable 95% vs Qwen 57%, C2 tie,
+  # ~1/4 of the CommandCode pool per usable row, 32 in flight vs 8). E19b (Colab NLL) may move c2/c5 to qwen-cc: set
+  # `teachers.c2: qwen-cc` and point configs/llm.yaml `teacher-agent` at the Qwen entry. A part not in the map uses `generator`.
+  generator: deepseek
+  # E19b verdict (2026-11-26, 23:05 IST; 40 pairs, base-9B NLL): DeepSeek's native C2 think is far more surprising to the
+  # student than Qwen's (first 150 think tokens: +0.79 nats/token, 95% CI 0.66-0.92 > 0.30) -> split: Qwen writes the native
+  # reasoning parts (C2, C3's shortfall via c2, C5 via llm.yaml teacher-agent), DeepSeek the hindsight thinks (C1, C4).
+  # Switched all active parts from CommandCode (-cc) to OpenRouter (2026-11-27 19:55 IST) after CommandCode credits ran out.
+  teachers: {c1: deepseek, c2: qwen, c4: deepseek-1017}
+  workers: {qwen: 16, deepseek: 32, deepseek-1017: 32, qwen-cc: 8, qwen37-cc: 8, deepseek-cc: 32}
+  # Adaptive gate: Qwen on OpenRouter starts at 10 and climbs up to 24 if clean.
+  gate: {qwen: {start: 10, floor: 4, top: 24, step: 4, window: 50},
+         qwen-cc: {start: 8, floor: 4, top: 10, step: 2, window: 50},
+         qwen37-cc: {start: 8, floor: 4, top: 10, step: 2, window: 50}}
+  c2_l1_max: 0.05
+  # C1 (plan 37 Task 2): prose quota (all L3/L4 first, then L2, then L1), kept concept templates per family, made-up-game
+  # abstentions, rows that get a hindsight think (L2-L4 prose). Clarify rows: 0 (every agent prompt says "never clarify").
+  c1: {prose: 6500, concept_per_family: 250, abstain: 150, think_on: 4000, think_keep: 3000, l1_share_of_rest: 0.5}
+
+providers:
+  # no 5 h / weekly window on OpenRouter (user, 2026-11-28); configs/llm.yaml spend_cap limits agent and judge calls
+  openrouter: {url: "https://openrouter.ai/api/v1/chat/completions", key: [OPENROUTER_API_KEY, openrouter_key]}
+  commandcode: {url: "https://api.commandcode.ai/provider/v1/chat/completions", key: [CMD_API_KEY, commandcode_key],
+                window_usd: 16, week_usd: 40, peak_utc: [[1, 4], [6, 10]]}
+
+openrouter:                    # every model goes through one OpenRouter key (.env: OPENROUTER_API_KEY
+  models:                       # or openrouter_key). `structured: false` = no strict json_schema on OpenRouter:
+                                # the schema rides in the prompt instead.
+    # `terms`: may this model's output be used to train another model? `build` keeps only `ok` rows (and
+    # templates). Gemini and OpenAI small models: cleared by the user for this personal project (2026-11-07).
+    # prices are $/M tokens in/out from /api/v1/models on 2026-11-07 (data/synth/screen/models.json)
+    deepseek:     {id: deepseek/deepseek-v4.1-flash, structured: true, terms: ok, max_tokens: 16000,
+                   rates: {in: 0.0507, cached: 0.001014, out: 0.2028}}
+    glm:          {id: z-ai/glm-5.3-prime, structured: false, terms: ok}                  # pilot 1 only
+    glm-flash:    {id: z-ai/glm-5.3-flash, structured: true, terms: ok,
+                   or_provider: {only: [Relace], require_parameters: true},
+                   rates: {in: 0.15, cached: 0.03, out: 0.50}}
+    qwen:         {id: qwen/qwen3.8-flash, structured: true, terms: ok, max_tokens: 32000, reasoning_effort: medium,
+                   reasoning_max_tokens: 3000, or_provider: {only: [Alibaba], require_parameters: true},
+                   rates: {in: 0.15, cached: 0.016, out: 0.47}}
+    mimo:         {id: xiaomi/mimo-v2.6-flash, structured: true, terms: ok, max_tokens: 32000}  # 0.14 / 0.28
+    nemotron:     {id: nvidia/nemotron-3.5-super-vl, structured: true, terms: ok}         # 0.15 / 0.50 (paid: free tier stalls)
+    gemma:        {id: google/gemma-4-31b-it, structured: true, terms: ok}                # 0.20 / 0.40 (paid)
+    minimax:      {id: minimax/minimax-m3.1-flash, structured: true, terms: ok}           # 0.15 / 0.60
+    gemini-flash: {id: google/gemini-3.8-flash, structured: true, terms: ok}              # 0.825 / 4.125
+    gemini-lite:  {id: google/gemini-3.5-flash-lite, structured: true, terms: ok}         # 0.30 / 2.50
+    gpt-luna:     {id: openai/gpt-6-luna, structured: true, terms: ok}                    # 0.10 / 0.50
+    gpt-nano:     {id: openai/gpt-5.4-nano, structured: true, terms: ok}                  # 0.20 / 1.25
+    gemini-fl31:  {id: google/gemini-3.1-flash-lite, structured: true, terms: ok}         # 0.25 / 1.50
+    deepseek-1017: {id: deepseek/deepseek-v4.1-flash-1017, structured: true, terms: ok, max_tokens: 16000,
+                    or_provider: {only: [Wafer], require_parameters: true},
+                    rates: {in: 0.036, cached: 0.01, out: 0.50}}   # Wafer on OpenRouter ($0.036/$0.01/$0.50)
+    # CommandCode (2026-11-07): the round-2 pick. No 1017 snapshot there; "latest" has the same price. Rates $/M off-peak,
+    # 2x in peak hours (commandcode.ai/models/deepseek-v4.1-flash); used because CommandCode reports no cost per call.
+    deepseek-cc: {id: deepseek/deepseek-v4.1-flash, provider: commandcode, structured: true, terms: ok,
+                  rates: {in: 0.15, cached: 0.003, out: 0.60, peak_x: 2}}
+    # Qwen3.8-Flash on CommandCode (R4, plan 37): the Dataset C teacher for EVERY part (user, 2026-11-26). Rates from
+    # commandcode.ai/models/qwen3-8-flash ($0.16 in, $0.016 cached, $0.47 out; no peak multiplier stated; 1M context).
+    # Terms: CommandCode's forbid training models that compete with the Service or its providers; the user accepted
+    # that for this personal research fine-tune (F18, 2026-11-26). Measured 2026-11-26/27: the upstream returns 429
+    # ("temporarily unavailable") at 33% (64), 73% (32), 43% (16), 5.8% climbing to 16 -> cap at 8-10.
+    # C2 runs reasoning_effort=medium (2026-11-27): low threw away half the valid rows to off_quota.
+    qwen-cc: {id: qwen/qwen3.8-flash, provider: commandcode, structured: true, terms: ok, reasoning_effort: medium,
+              max_tokens: 16000, rates: {in: 0.16, cached: 0.016, out: 0.47}}
+    # Qwen3.7-Flash on CommandCode ($0.03 in, $0.006 cached, $0.13 out per M under <= 32K context).
+    qwen37-cc: {id: qwen/qwen3.7-flash, provider: commandcode, structured: true, terms: ok, reasoning_effort: medium,
+                max_tokens: 16000, rates: {in: 0.03, cached: 0.006, out: 0.13}}
+    # GPT-6 Luna on CommandCode (plan 15, 2026-11-21): regenerates mechanic L4 (`replace` below). The user accepts
+    # OpenAI's terms for this personal research project, so its output may train the model (terms: ok).
+    luna-cc: {id: gpt-6-luna, provider: commandcode, structured: true, terms: ok, reasoning_effort: medium,
+              rates: {in: 0.10, cached: 0.01, out: 0.50}}
+    # MiMo v2.6 Pro on CommandCode (R3, plan 36): writes eval v3's prose questions ONLY (rule 4: a third family,
+    # neither the Dataset C teacher nor the judge). Rates from commandcode.ai/models (M0, 2026-11-25): $0.435 in,
+    # $0.0036 cached, $0.87 out per M, no peak multiplier (OpenRouter lists the same). `terms: eval-only`: eval rows
+    # never train, so `build` refuses its rows; the user may clear it to `ok`.
+    # Muse Spark 1.3 Contributor (Meta) on CommandCode: eval v3's writer since 2026-11-25 23:25 (user), after MiMo Pro's
+    # upstream returned 524s for 30 min. A family that neither writes training data nor judges. $0.10 / $0.002 cached /
+    # $0.20 per M (commandcode.ai/models, no peak). "Contributor" is undefined there; CommandCode's policy says data from
+    # free/promotional models may be used to improve models: our prompts are public wiki text, so acceptable.
+    # Format probe: strict json_schema returned all 3 slots.
+    muse-cc: {id: meta/muse-spark-1.3-contributor, provider: commandcode, structured: true, terms: eval-only,
+              max_tokens: 32000, rates: {in: 0.10, cached: 0.002, out: 0.20}}
+    # structured: false (pilot, 2026-11-25 22:45): with a strict json_schema MiMo returned ONE sample object (the item
+    # schema) instead of {"samples": [...]} on 4/4 calls; with the schema in the prompt + JSON mode, 3/3 slots came back.
+    mimo-pro-cc: {id: xiaomi/mimo-v2.6-pro, provider: commandcode, structured: false, terms: eval-only,
+                  max_tokens: 32000, rates: {in: 0.435, cached: 0.0036, out: 0.87}}
+    # Removed 2026-11-07: haiku-or and opus (anthropic/*). Their 2026-10-29 pilot verdicts stay on disk as
+    # reference data only; worker.BANNED refuses anthropic/* ids anyway.
+
+# Regenerated slices (pokesage/synth/regen.py, plan 15): `build` drops every old row of the bucket x tier and keeps
+# only the passing rows in `dir` (no fallback). mechanic L4 was 13/104 wrong in the wave-7 blind check (2026-11-21).
+# Run: `regen --pilot regen_mechanic_l4 [--limit-batches N]`, then `run --pilot regen_mechanic_l4`.
+replace:
+  - {bucket: mechanic, tier: L4_strategic_cot, model: luna-cc, dir: regen_mechanic_l4}
+pilot_regen_mechanic_l4: {dir: regen_mechanic_l4, judge: null}   # lets --pilot address the root; no LLM judge
+
+pilot_models:
+  dir: pilot_models
+  samples: 100            # per model; every model gets the SAME slots (a paired comparison)
+  floor: 4                # every bucket at least this many samples
+  cap_per_batch: 40       # judge calls: at most this many samples, so the judge reads each one
+  # Harder than the full run's mix (L1/L2 are near-ceiling everywhere); compare reweights to the full mix too.
+  targets: {L1: 20, L2: 25, L3: 30, L4: 25}
+  # Haiku is the incumbent. It runs as `haiku-or` (OpenRouter), not `claude -p`: the Claude login had expired
+  # (2026-10-29) and a same-backend, same-settings baseline is the fairer comparison anyway. Its shadow-judge
+  # role below uses the same model, so the agreement stat has a self-preference caveat.
+  models: [haiku-or, deepseek, glm, glm-flash, qwen, mimo, nemotron, gemma]
+  baseline: haiku-or      # the arms are compared against it slot by slot
+  judge: opus
+  shadow_judge: haiku-or  # also judged by Haiku on the same samples: agreement with Opus is reported (and
+                          # decides whether the FULL run can keep the cheap judge instead of Opus)
+
+# Held-out content (decision D5): sections with these headings are removed before generation, and so are
+# sentences naming these games; any sample still matching is rejected.
+# Documents whose front-matter `games` are ALL in this list are skipped entirely (253 Z-A-only pages, found
+# by the 2026-11-07 screen: Urbain's dossier passed stripping with every Z-A fact intact).
+holdout_games: [legends-za, champions]
+holdout_heading: "(?i)z-a|mega dimension|champions|hyperspace"
+holdout_text: "(?i)legends:? ?z-?a\\b|\\bz-a\\b|mega dimension|hyperspace lumiose|pok[eé]mon champions"
+
+val_share: 0.02
+
+# --- The eval set v2 (Phase 3, pokesage/synth/evalset.py + skills.py -> data/eval/; docs/dataset_a.md "Eval set").
+# v1 (2026-11-09, data/synth/eval_gen) had no entity-dossier questions and was 45% Smogon; v2 keeps the v1 rows that
+# fit these quotas (`evalset keep`) and generates only the gaps here. Page-level dev/test split; `over_generate`
+# leaves room for what the code checks and the training-overlap filter remove (dossier questions collide with templates).
+pilot_eval:
+  dir: eval_gen2
+  judge: null
+  dev_per_mille: 273     # the page-hash split; the same as v1, so kept rows stay in their split
+  over_generate: 1.5
+  tiers: {L1_atomic: 25, L2_multi_attribute: 30, L3_temporal_or_trap: 25, L4_strategic_cot: 20}  # flatter than training
+  counts:
+    test: {held_out: 200, fresh_seen_doc: 480, fresh_unseen_doc: 120}
+    dev: {held_out: 75, fresh_seen_doc: 170, fresh_unseen_doc: 55}
+  # Each stratum's count is spread over these weights (the buckets its pool has pages in).
+  buckets: {pokemon: 110, move: 50, ability: 25, item: 40, location: 40, trainer: 30, character: 20, npc: 15,
+            smogon: 90, walkthrough: 60, mechanic: 60, game: 35, supplement: 15, trick: 10}
+  held_out_buckets: {walkthrough: 60, game: 70, smogon: 50, mechanic: 20}
+
+# Code-written, code-graded eval rows (pokesage/synth/skills.py): gold from the tables, or `gold_pending` until the
+# calculator tools exist (docs/learning_types.md).
+eval_skills:
+  test: {skill_table_fact: 30, skill_legality: 40, skill_multi_hop: 30, skill_clarify: 30, skill_walkthrough_next: 30,
+         skill_damage: 30, skill_stat: 20, skill_turn_order: 20, skill_catch: 20}
+  dev: {skill_table_fact: 10, skill_legality: 14, skill_multi_hop: 10, skill_clarify: 10, skill_walkthrough_next: 10,
+        skill_damage: 10, skill_stat: 7, skill_turn_order: 7, skill_catch: 7}
+
+# Eval v3, code-graded part (R1, plan 34; docs/FT_roadmap_v2.md §5): `python -m pokesage.synth.skills v3` ->
+# data/synth/eval_v3/skills-{dev,test,train}.jsonl. Counts per stratum sum to the per-type code table (dev 120,
+# test 280). A v2 id keeps its v2 split; a new id goes to train at `train_per_mille` (salted hash), and train keeps
+# only rows sharing no species@game with dev, test or v2's code rows. Train = 3x test, for C4 runs + the probe.
+eval_v3:
+  dir: eval_v3
+  dev_per_mille: 273
+  train_per_mille: 500
+  skills:
+    dev: {skill_table_fact: 14, skill_version_fact: 10, skill_legality: 29, skill_damage: 9, skill_damage_ko: 8,
+          skill_stat: 7, skill_turn_order: 7, skill_catch: 7, skill_walkthrough_next: 10, skill_multi_hop: 5,
+          skill_multi_hop3: 5, skill_team: 4, skill_clarify: 5}
+    test: {skill_table_fact: 33, skill_version_fact: 23, skill_legality: 68, skill_damage: 20, skill_damage_ko: 18,
+           skill_stat: 17, skill_turn_order: 17, skill_catch: 17, skill_walkthrough_next: 23, skill_multi_hop: 11,
+           skill_multi_hop3: 11, skill_team: 10, skill_clarify: 12}
+    train: {skill_table_fact: 99, skill_version_fact: 69, skill_legality: 204, skill_damage: 60, skill_damage_ko: 54,
+            skill_stat: 51, skill_turn_order: 51, skill_catch: 51, skill_walkthrough_next: 69, skill_multi_hop: 33,
+            skill_multi_hop3: 33, skill_team: 30, skill_clarify: 36}
+
+# Eval v3, judge-graded part (R3, plan 36; docs/eval_v3.md): Muse Spark writes (MiMo until its outage), Luna screens (the synth judge path with
+# its own prompt), Claude confirms the selected fails. `prose`: split -> qtype -> [D1, D2, D3] rows to KEEP (generated
+# x over_generate); with R1's code rows the totals are dev 300 / test 700, D1/D2/D3 25/40/35 (roadmap §5).
+# `origin` shares are drawn per slot (approximate): pages training sampled / never sampled / held-out games.
+# Run: `manifest --pilot eval3p` + `run --pilot eval3p --workers 64` (the 60-row pilot, its own root), then the
+# same with `eval3`; `python -m pokesage.synth.evalset select3|verdicts3|freeze3`.
+pilot_eval3: &eval3
+  dir: eval_gen3
+  writer: muse-cc     # was mimo-pro-cc until 2026-11-25 23:25 (MiMo Pro's provider was down; user's choice)
+  judge: luna-cc
+  prompts: {generate: generate_eval_v3.md, judge: screen_eval_v3.md}
+  over_generate: 1.5
+  origin: {seen: 55, unseen: 25, held_out: 20}
+  decontam_cosine: 0.66   # E17 (2026-11-26): 5th pct of 53 Claude-labelled same-fact pairs among the 100 nearest v3<->A
+  qtype_buckets:   # which pages each type is written from (compositional: the anchor page); missing = any bucket
+    declarative: [pokemon, move, ability, item, location, trainer, character, npc, game, supplement]
+    temporal: [pokemon, move, ability, item, mechanic, game, smogon]
+    legality: [pokemon, move, item, game, mechanic]
+    conceptual: [mechanic, ability, move, item, trick]
+    strategic: [smogon, trainer, walkthrough, mechanic]
+    experiential: [walkthrough, game, location, trainer]
+    compositional: [walkthrough, trainer, location, pokemon, game]
+  prose:
+    dev: {declarative: [14, 6, 0], temporal: [8, 8, 8], legality: [2, 3, 2], conceptual: [12, 5, 12],
+          strategic: [6, 4, 28], experiential: [10, 4, 10], compositional: [0, 0, 24], epistemic: [9, 5, 0]}
+    test: {declarative: [32, 14, 0], temporal: [19, 18, 19], legality: [5, 6, 5], conceptual: [28, 12, 28],
+           strategic: [14, 11, 64], experiential: [23, 10, 23], compositional: [0, 0, 57], epistemic: [21, 11, 0]}
+  # Top-up (2026-11-26): the tightened temporal rule made the writer skip 66 temporal slots on pages without
+  # cross-generation values (Smogon sets, mechanics, games), leaving dev 7 / test 24 rows short. Temporal now comes
+  # from dossiers with per-generation data; ~2.5x the shortfall (temporal passed 42% in the pool). `evalset topup3`.
+  topup:
+    # topup1 (00:11): prose {dev: {temporal: [8, 3, 8]}, test: {temporal: [0, 30, 30]}}. topup2 (00:50): select3 left
+    # dev conceptual D3 1 and test temporal D1 3 short after the Dataset A decontamination (96 rows dropped).
+    salt: "-topup2"
+    over_generate: 1.0
+    qtype_buckets: {temporal: [pokemon, move, ability, item]}
+    prose: {dev: {conceptual: [0, 0, 3]}, test: {temporal: [7, 0, 0]}}
+pilot_eval3p: {<<: *eval3, dir: eval_gen3_pilot, pilot: 60}   # P-MiMo (E3): a slice of the same plan, own root
+
+# --- Model-selection test, step 2: the screen (data/synth/screen). A few calls per model on the hardest
+# buckets (long sources, so truncation shows), checked by code only: valid JSON, no truncation, no refusal,
+# speed, cost. Survivors (at most 4) go on to step 3. Run: `manifest --pilot screen`, then
+# `run --pilot screen --no-judge --budget-usd 1`.
+pilot_screen:
+  dir: screen
+  buckets: [trainer, smogon, walkthrough]
+  samples: 24
+  floor: 6
+  targets: {L2: 6, L3: 8, L4: 10}
+  models: [deepseek, glm-flash, qwen, mimo, nemotron, gemma, minimax, gemini-flash, gemini-lite, gpt-luna, gpt-nano]
+  judge: null
+
+# --- Model-selection test, step 3: the generator test (data/synth/gen2). The screen's 4 finalists on the SAME
+# ~60 hard slots (L4 jobs carry the reference-facts block), code checks + one retry, then a blind spot check
+# by hand in a Claude chat (judge "session"). Run: `manifest --pilot gen2`, then `run --pilot gen2 --budget-usd 2`.
+pilot_gen2:
+  dir: gen2
+  buckets: [pokemon, trainer, smogon, walkthrough, mechanic]
+  samples: 60
+  floor: 8
+  targets: {L2: 10, L3: 25, L4: 25}
+  models: [deepseek, minimax, gpt-nano, gemini-flash]
+  judge: null
+
+# --- Model-selection test, round 2 (data/synth/final2): after the process fixes (report section 5), the two
+# chosen families with one sibling each, on 80 slots spread over every bucket and as many games as possible,
+# EVERY kept sample judged blind by hand in a Claude chat. Run: `manifest --pilot final2`, then
+# `run --pilot final2 --budget-usd 3`, then `sample --pilot final2 --blind --all`.
+pilot_final2:
+  dir: final2
+  samples: 80
+  floor: 4
+  targets: {L1: 18, L2: 22, L3: 22, L4: 18}
+  models: [deepseek, deepseek-1017, gemini-flash, gemini-fl31]
+  judge: null
+
+# --- CommandCode smoke test (data/synth/ccsmoke): the round-2 slice method, one model, ~30 samples.
+pilot_ccsmoke:
+  dir: ccsmoke
+  samples: 30
+  floor: 1
+  targets: {L1: 6, L2: 8, L3: 8, L4: 8}
+  models: [deepseek-cc]
+  judge: null

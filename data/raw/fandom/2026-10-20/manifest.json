@@ -1,0 +1,261 @@
+{
+  "source": "fandom",
+  "snapshot": "2026-10-20",
+  "created_at": "2026-10-21T07:22:38+00:00",
+  "licence": "CC BY-SA 3.0",
+  "upstream": {
+    "api_url": "https://pokemon.fandom.com/api.php",
+    "generator": "MediaWiki 1.43.9",
+    "max_revid": 2205107,
+    "site_articles": 37977
+  },
+  "config": {
+    "enabled": true,
+    "api_url": "https://pokemon.fandom.com/api.php",
+    "page_url": "https://pokemon.fandom.com/wiki/",
+    "licence": "CC BY-SA 3.0",
+    "exclude_patterns": [
+      "(?i)episode",
+      "(?i)transcript",
+      "(?i)\\(anime\\)",
+      "(?i)manga",
+      "(?i)trading card|\\bTCG\\b",
+      "(?i)detective pikachu",
+      "(?i)artwork|sprites|images"
+    ],
+    "seeds": [
+      {
+        "kind": "prefix",
+        "value": "Pokémon Red Version and Pokémon Blue Version/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "red-blue",
+        "gen": 1,
+        "priority": "P0"
+      },
+      {
+        "kind": "titles",
+        "value": [
+          "Pokémon Red Version and Pokémon Blue Version",
+          "Pokémon Emerald Version",
+          "Pokémon Scarlet and Pokémon Violet"
+        ],
+        "depth": 0,
+        "group": "game_overview",
+        "game": null,
+        "gen": null,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Game mechanics",
+        "depth": 1,
+        "group": "mechanics",
+        "game": null,
+        "gen": null,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Status conditions",
+        "depth": 0,
+        "group": "mechanics",
+        "game": null,
+        "gen": null,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Kanto Routes",
+        "depth": 0,
+        "group": "location",
+        "game": "red-blue",
+        "gen": 1,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Hoenn locations",
+        "depth": 1,
+        "group": "location",
+        "game": null,
+        "gen": 3,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Paldea locations",
+        "depth": 0,
+        "group": "location",
+        "game": "scarlet-violet",
+        "gen": 9,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Paldea Gyms",
+        "depth": 0,
+        "group": "location",
+        "game": "scarlet-violet",
+        "gen": 9,
+        "priority": "P0"
+      },
+      {
+        "kind": "category",
+        "value": "Game locations",
+        "depth": 1,
+        "group": "location",
+        "game": null,
+        "gen": null,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Items",
+        "depth": 0,
+        "group": "item",
+        "game": null,
+        "gen": null,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Abilities",
+        "depth": 0,
+        "group": "ability",
+        "game": null,
+        "gen": null,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Moves",
+        "depth": 0,
+        "group": "move",
+        "game": null,
+        "gen": null,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Generation I Pokémon",
+        "depth": 0,
+        "group": "species",
+        "game": null,
+        "gen": 1,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Generation II Pokémon",
+        "depth": 0,
+        "group": "species",
+        "game": null,
+        "gen": 2,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Generation III Pokémon",
+        "depth": 0,
+        "group": "species",
+        "game": null,
+        "gen": 3,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Generation IV Pokémon",
+        "depth": 0,
+        "group": "species",
+        "game": null,
+        "gen": 4,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Generation V Pokémon",
+        "depth": 0,
+        "group": "species",
+        "game": null,
+        "gen": 5,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Generation VI Pokémon",
+        "depth": 0,
+        "group": "species",
+        "game": null,
+        "gen": 6,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Generation VII Pokémon",
+        "depth": 0,
+        "group": "species",
+        "game": null,
+        "gen": 7,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Generation VIII Pokémon",
+        "depth": 0,
+        "group": "species",
+        "game": null,
+        "gen": 8,
+        "priority": "P1"
+      },
+      {
+        "kind": "category",
+        "value": "Generation IX Pokémon",
+        "depth": 0,
+        "group": "species",
+        "game": null,
+        "gen": 9,
+        "priority": "P1"
+      }
+    ],
+    "max_priority": "P1"
+  },
+  "stats": {
+    "group:species": 1041,
+    "pages": 3005,
+    "group:ability": 59,
+    "group:mechanics": 251,
+    "group:location": 1272,
+    "group:item": 351,
+    "group:move": 50,
+    "group:game_overview": 3,
+    "group:walkthrough": 5,
+    "missing": 0,
+    "excluded_by_category": 0,
+    "missing_titles": [],
+    "http_requests": 0,
+    "http_cache_hits": 113
+  },
+  "totals": {
+    "files": 2,
+    "bytes": 35916804
+  },
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-15.8.1-arm64-arm-64bit"
+  },
+  "files": [
+    {
+      "path": "excluded.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "path": "pages.jsonl",
+      "bytes": 35916802,
+      "sha256": "6877ce6697ec08dc77bfe9d93f29cef213f04bc51fa89a35592a8b02113885a9",
+      "records": 3005
+    }
+  ]
+}

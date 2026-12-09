@@ -1,0 +1,126 @@
+# Model access for the agents (pokesage/llm). Agent code names only an alias; this file maps it to a backend.
+# Moving to the fine-tuned model (roadmap M7) = point pokesage-agent at the vllm backend. Nothing else changes.
+aliases:
+  # GPT-6 Luna, reasoning_effort low (user, 2026-11-13): picked by the agent-model comparison (roadmap 18, 22:20 entry):
+  # 23/24 closed-book, 20/20 tools and JSON, answer p95 7.5 s, cheapest. Its thinking can't be turned off; low is the floor.
+  # terms: no — OpenAI's terms bar using output to build competing models, so Luna runs are not exported to Dataset B.
+  # pokesage-agent: {backend: commandcode, model: gpt-6-luna, thinking: false, thinking_off: {reasoning_effort: low},
+  #                  max_tokens: 4096, terms: "no"}   # (2026-11-20, 12:41–12:58 IST: switched back for the Luna v3 S2a / S2 runs)
+  # 2026-11-20 (user; plan docs/plans/13.2026-11-20.Qwen9b_benchmark_plan.md): every system re-benchmarked on the BASE
+  # Qwen 3.5 9B, the model M7 fine-tunes, so the fine-tune has a before. Luna's runs stay the reference
+  # (docs/benchmark_results.md); Qwen's go to docs/benchmark_qwen9b.md. Apache-2.0: terms ok.
+  # (2026-11-21, 14:08–14:24 IST, plan 14: switched to Luna for the S0 / NaiveRAG test-split runs, then back;
+  #  15:18–15:31 IST the same for S2a)
+  pokesage-agent: {backend: openrouter, model: qwen/qwen3.5-9b, thinking: false, max_tokens: 4096, terms: ok}
+  # Self-hosted vLLM, thinking-on settings; thinking-off runs pass sampling / max_tokens through `eval run --agent`
+  # ({base: pokesage-agent-vllm, thinking: false, ...}). timeout_s: a thinking-on answer takes minutes.
+  pokesage-agent-vllm: {backend: vllm, model: Qwen/Qwen3.5-9B, thinking: true, max_tokens: 16384, timeout_s: 900,
+                        sampling: {temperature: 1.0, top_p: 0.95, top_k: 20, presence_penalty: 1.5}, terms: ok}
+  # fallback agent models: {backend: commandcode, model: xiaomi/mimo-v2.6-flash, terms: ok} (failed the JSON threshold),
+  #                       {backend: commandcode, model: z-ai/glm-5.3-flash, terms: ok}
+  # Interim judge (user, 2026-11-14): GLM 5.3 Flash with thinking high grades every system's knowledge rows until the
+  # judge is chosen properly (labels, kappa >= 0.7) after all systems are built. Different family from the agent, not
+  # DeepSeek. The switch is set by the probe (temp_files/scripts/judge_thinking_probe.py; roadmap 18, M3 entry).
+  pokesage-judge: {backend: openrouter-teacher, model: z-ai/glm-5.3-flash, thinking: true,
+                   thinking_on: {reasoning: {effort: high}, provider: {only: [pareto-inference], quantizations: [nvfp4], require_parameters: true}},
+                   max_tokens: 16384, terms: ok,
+                   batch: {provider: Morph, rates: {in: 0.024, cached: 0.01, out: 0.069}}}
+  # batch (--batch, plan 42): Morph's fp8 batch endpoint; measured 2026-11-28: $ = tokens x these rates, 1-37 min.
+  # Q2 judge (user, 2026-11-28): Morph batch, single pass. 2026-11-30: Morph's batch endpoint for this model was gone, so
+  # C5 Q3+Q4 were judged LIVE on Pareto nvfp4 (user; hosts measured, no same-day quality recheck; dataset_C.md §14, §15).
+  # max_tokens 16384: reasoning tokens count against it, and a cut-off verdict would come back as a failed parse
+  # Training-data judge (plan 31/36): GLM grades Dataset C (C2 agreement, C5 runs) and the probe. Since 2026-11-26 it
+  # also judges eval v3 (`pokesage-judge` above): Luna failed E4 (55/60, 4 clear errors after its one retry), GLM
+  # passed (55/60, 3) with judge prompt 1.1.0; user's choice; risk F26 in docs/FT_roadmap_v2.md.
+  pokesage-train-judge: {backend: openrouter-teacher, model: z-ai/glm-5.3-flash, thinking: true,
+                         thinking_on: {reasoning: {effort: high}, provider: {only: [pareto-inference], quantizations: [nvfp4], require_parameters: true}},
+                         max_tokens: 16384, terms: ok,
+                         batch: {provider: Morph, rates: {in: 0.024, cached: 0.01, out: 0.069}}}
+  # Dataset C teacher in agent runs (R4 C5). E19b verdict "split" (2026-11-26, 23:05 IST): Qwen3.8-Flash, whose native
+  # thinking is far closer to the student's (first 150 think tokens: DeepSeek +0.79 nats/token, CI 0.66-0.92). Thinking on,
+  # switched to OpenRouter Alibaba (2026-11-27 19:55 IST).
+  # C5-PILOT ADJUSTED (2026-11-28): max_tokens=1500 squeezed Composer (med 308), S2a finals (med 72.5), and
+  # Specialists (med 96-106.5) -> bumped to 3000 (kept constant across every turn so prefix cache holds).
+  teacher-agent: {backend: openrouter-teacher, model: qwen/qwen3.8-flash, thinking: true,
+                  thinking_on: {reasoning: {max_tokens: 3000}, provider: {only: [Alibaba], require_parameters: true}},
+                  max_tokens: 16384, terms: ok}
+  # Smogon audit in the C5 export (user, 2026-11-28): DeepSeek 1017 on Wafer only, as in the C2 scrub that was
+  # calibrated on hand-labelled rows (9/10 bad caught, 0/10 false alarms). Wafer has no batch endpoint, so it runs live.
+  pokesage-smogon-audit: {backend: openrouter-teacher, model: deepseek/deepseek-v4.1-flash-1017, thinking: true,
+                          thinking_on: {reasoning: {effort: low}, provider: {only: [Wafer], require_parameters: true}},
+                          max_tokens: 16000, terms: ok}
+  teacher-agent-deepseek: {backend: openrouter-teacher, model: deepseek/deepseek-v4.1-flash, thinking: true,
+                           thinking_on: {reasoning: {effort: low}}, max_tokens: 16384, terms: ok, echo_reasoning: true}
+
+backends:
+  commandcode:
+    base_url: https://api.commandcode.ai/provider/v1
+    key_env: [CMD_API_KEY, commandcode_key]
+    tool_calls: native        # native | prompted   (settled by the M0 model check)
+    structured: json_schema   # json_schema | prompt (settled by the M0 model check)
+    # Account-wide guards, below the plan's real caps ($20 / 5 h, $50 / week). Same account as configs/synth.yaml
+    # providers.commandcode: keep the two in step. Spend from data/synth and runs/ ledgers both counts.
+    window_usd: 16
+    week_usd: 40
+    # extra_body sent for thinking on / off. GLM 5.3 Flash ignores it: it always thinks (user, 2026-11-13; M0 saw reasoning
+    # tokens with thinking off). Kept for models that honour it (roadmap 3.2: MiMo v2.6 Flash, Qwen 3.8 Omni Flash).
+    thinking_on: {thinking: {type: enabled}}
+    thinking_off: {thinking: {type: disabled}}
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    key_env: [OPENROUTER_API_KEY, openrouter_key]
+    tool_calls: native
+    structured: json_schema
+    # no 5 h / weekly window: OpenRouter has no plan limit (user, 2026-11-28); spend_cap below limits the total
+    # thinking probe 2026-11-20 (python -m pokesage.llm.check --accuracy; rule written first, plan 13): OFF wins.
+    #   off  (runs/20261120T061931Z-check-qwen3.5-9b-830069): tools 20/20, JSON 19/20, contract p50 3.4 s, 0 reasoning
+    #        tokens; closed-book 4/24 as graded (11/24 on the text alone: `value` often holds junk). Luna: 23/24.
+    #   low  (runs/20261120T062426Z-check-qwen3.5-9b-93b0dd, stopped after the contract test): tools 20/20, JSON 8/20
+    #        (12 cut at max_tokens 4096 by 1.5-5.3k reasoning tokens), contract p50 40.8 s. Fails the 95% threshold.
+    thinking_off: {reasoning: {enabled: false}}
+    thinking_on: {reasoning: {effort: low}}
+    # cheapest provider (2026-11-20: DeepInfra flex, bf16, $0.08 / $0.12 per M); bf16 only, so a fallback never lands
+    # on a 4-bit host (the fine-tune runs bf16 on vLLM); require_parameters: only providers with tools + json_schema
+    extra_body: {provider: {sort: price, quantizations: [bf16], require_parameters: true}, usage: {include: true}}
+    # DeepInfra enforces response_format by constrained decoding: with the answer schema attached, Qwen made 0 tool
+    # calls (S2a pilot …080948Z-s2a-999bf7; probe temp_files/scripts/qwen_tools_schema_probe.py: 0/2 with the schema,
+    # 2/2 damage_calc without). So the schema rides in the prompt while tools are on offer (likely needed on vLLM too)
+    schema_with_tools: prompt
+  # OpenRouter for teacher/judge models (Qwen3.8-Flash, GLM 5.3 Flash, DeepSeek V4.1 Flash) which serve fp8/fp4/unknown
+  # quantizations rather than bf16.
+  openrouter-teacher:
+    base_url: https://openrouter.ai/api/v1
+    key_env: [OPENROUTER_API_KEY, openrouter_key]
+    tool_calls: native
+    structured: json_schema
+    thinking_off: {reasoning: {enabled: false}}
+    thinking_on: {reasoning: {effort: low}}
+    extra_body: {provider: {sort: price, require_parameters: true}, usage: {include: true}}
+    schema_with_tools: prompt
+  vllm:
+    base_url: http://127.0.0.1:8000/v1
+    key_env: [VLLM_API_KEY]
+    tool_calls: native
+    structured: json_schema
+    schema_with_tools: prompt   # as on OpenRouter: constrained decoding would block tool calls
+    thinking_on: {chat_template_kwargs: {enable_thinking: true}}
+    thinking_off: {chat_template_kwargs: {enable_thinking: false}}
+
+# Total OpenRouter $ since `since`, over every ledger under data/synth and runs/; reaching it stops new calls
+# (guards.LimitReached) and the run resumes after the cap is raised on purpose. C5 Q3+Q4 without Smogon (user,
+# 2026-11-30): $2.083 spent, forecast about $4.73 at the end; the monitor's 80% alert ($4.80) is not a stop reason.
+spend_cap: {usd: 15.0, since: "2026-11-28T13:00:00Z", backends: [openrouter, openrouter-teacher]}
+
+timeout_s: 60
+max_retries: 2   # the openai SDK's own back-off on 429, 5xx and connection errors
+
+# $/M tokens. CommandCode reports no cost per call, so cost = tokens x these (commandcode.ai/models, 2026-11-13).
+prices:
+  xiaomi/mimo-v2.6-flash: {in: 0.14, cached: 0.0028, out: 0.28}
+  z-ai/glm-5.3-flash: {in: 0.15, cached: 0.03, out: 0.50}
+  Qwen/Qwen3.8-Flash: {in: 0.16, cached: 0.016, out: 0.47}
+  qwen/qwen3.8-flash: {in: 0.15, cached: 0.016, out: 0.47}
+  gpt-6-luna: {in: 0.10, cached: 0.01, out: 0.50}   # context <= 272K; 0.20 / 0.02 / 0.75 above
+  qwen/qwen3.5-9b: {in: 0.08, out: 0.12}   # fallback only: on OpenRouter the cost of record is the reply's usage.cost
+  deepseek/deepseek-v4.1-flash: {in: 0.0507, cached: 0.001014, out: 0.2028}
+  deepseek/deepseek-v4.1-flash-1017: {in: 0.036, cached: 0.01, out: 0.50}   # Wafer; fallback only (usage.cost wins)

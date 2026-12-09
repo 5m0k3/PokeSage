@@ -1,0 +1,11 @@
+# Deterministic tools (roadmap M1): pokesage/tools, built on the DuckDB store (pokesage/kb/duck.py).
+duckdb_path: data/kb/pokesage.duckdb   # python -m pokesage.kb.duck build
+calc_timeout_s: 2.0                    # per damage_calc request to the @smogon/calc stdio worker (tools/calc.py)
+search_parents: 7                      # k: parent sections per search_knowledge call. Tune split (928 + 66 dev), quote in
+                                       # context: k=3 81.9%, 4 86.2%, 5 87.9%, 7 90.9%; rule "smallest k within 1 point of
+                                       # k=7" keeps 7 (2026-11-13). Parent promotion keeps the Composer's prompt small.
+low_confidence_signals: "[]"           # which knowledge.signals() set low_confidence. Rule: miss rate when fired >= 2x
+                                       # when quiet, on tune AND confirm. no_entity 2.15x / 1.67x, one_side 1.39x / 2.85x,
+                                       # small_margin 0.42x / 0.44x (inverted): none adopted (2026-11-13). Signals are still
+                                       # returned to the agent.
+data_version: null                     # read from the database's meta table (sha of the merged-structured manifest)

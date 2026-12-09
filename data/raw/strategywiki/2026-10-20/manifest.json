@@ -1,0 +1,89 @@
+{
+  "source": "strategywiki",
+  "snapshot": "2026-10-20",
+  "created_at": "2026-10-21T07:22:38+00:00",
+  "licence": "CC BY-SA 3.0",
+  "upstream": {
+    "api_url": "https://strategywiki.org/w/api.php",
+    "generator": "MediaWiki 1.43.11",
+    "max_revid": 1203671,
+    "site_articles": 51652
+  },
+  "config": {
+    "enabled": true,
+    "api_url": "https://strategywiki.org/w/api.php",
+    "page_url": "https://strategywiki.org/wiki/",
+    "licence": "CC BY-SA 3.0",
+    "exclude_patterns": [],
+    "seeds": [
+      {
+        "kind": "prefix",
+        "value": "Pokémon Red and Blue/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "red-blue",
+        "gen": 1,
+        "priority": "P0"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Ruby and Sapphire/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "ruby-sapphire",
+        "gen": 3,
+        "priority": "P0"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Emerald/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "emerald",
+        "gen": 3,
+        "priority": "P0"
+      },
+      {
+        "kind": "prefix",
+        "value": "Pokémon Scarlet and Violet/",
+        "depth": 0,
+        "group": "walkthrough",
+        "game": "scarlet-violet",
+        "gen": 9,
+        "priority": "P0"
+      }
+    ],
+    "max_priority": "P1"
+  },
+  "stats": {
+    "group:walkthrough": 172,
+    "pages": 172,
+    "missing": 0,
+    "excluded_by_category": 0,
+    "missing_titles": [],
+    "http_requests": 0,
+    "http_cache_hits": 9
+  },
+  "totals": {
+    "files": 2,
+    "bytes": 1452889
+  },
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-15.8.1-arm64-arm-64bit"
+  },
+  "files": [
+    {
+      "path": "excluded.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "path": "pages.jsonl",
+      "bytes": 1452887,
+      "sha256": "4398696f23793b9c7e266faf597b5d52955cbddd5033abf93a7a0d354339deb5",
+      "records": 172
+    }
+  ]
+}

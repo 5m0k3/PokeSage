@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "uvx $*" >> "$FAKEBOX_CALLS"
+[ "${FAKEBOX_HF:-ok}" = fail ] && { echo "hf download failed (FAKEBOX_HF=fail)" >&2; exit 1; }
+exit 0

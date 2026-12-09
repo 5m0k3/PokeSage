@@ -1,0 +1,1298 @@
+{
+  "source": "merged/structured",
+  "snapshot": "",
+  "created_at": "2026-11-11T08:05:44+00:00",
+  "licence": "see each source's manifest",
+  "upstream": {
+    "inputs": "data/processed/* and the dossiers/Smogon folders inside data/merged"
+  },
+  "config": {},
+  "stats": {
+    "pokemon_by_gen": 5528,
+    "form_match_exact": 1226,
+    "form_match_default": 37,
+    "form_match_species": 54,
+    "form_match_prefix": 24,
+    "species": 1025,
+    "evolutions": 657,
+    "encounters": 109920,
+    "wild_held_items": 5413,
+    "dex_numbers": 8010,
+    "learnsets": 318931,
+    "learnsets_by_game": 609651,
+    "moves_by_gen": 4570,
+    "moves_by_game": 17975,
+    "abilities_by_gen": 1370,
+    "items_by_gen": 1897,
+    "items_pokeapi_only": 1587,
+    "natures": 25,
+    "type_chart_by_gen": 2756,
+    "machines": 2347,
+    "tm_locations_unmatched": 0,
+    "game_text": 16154,
+    "competitive_rows": 1583455,
+    "sets_rows": 19987,
+    "usage_rows": 35723,
+    "usage_details_rows": 1523728,
+    "metagame_styles_rows": 4017,
+    "legends_za_tables": 65,
+    "conflicts_learnset": 19166,
+    "conflicts": 19263,
+    "entities": 5111,
+    "aliases": 1405,
+    "game_contents": 1474,
+    "game_contents_matched": 1376
+  },
+  "totals": {
+    "files": 207,
+    "bytes": 178559118
+  },
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-15.8.1-arm64-arm-64bit"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 12723,
+      "sha256": "97b6cdc52346fd49f61c918efa5706bba2371a25fdd60ce02dae0b7165c97a37",
+      "records": null
+    },
+    {
+      "path": "aliases.csv",
+      "bytes": 55818,
+      "sha256": "8cbe7d76797b28063b44da8592a0e2d23642f091f5afcc5633b8d436e919ba5b",
+      "records": 1405
+    },
+    {
+      "path": "battle/abilities_by_gen.csv",
+      "bytes": 355473,
+      "sha256": "8f590ae1870d17ea01e20786215bcd3aea2de275219347a471f53b5b2ebaab39",
+      "records": 1370
+    },
+    {
+      "path": "battle/items_by_gen.csv",
+      "bytes": 377300,
+      "sha256": "b307f9a9358a3cc58e7ff4d571db6d32b44e513fd8fd70df7a59f46ef8151d4a",
+      "records": 1897
+    },
+    {
+      "path": "battle/items_pokeapi_only.csv",
+      "bytes": 98927,
+      "sha256": "78c8cd9fc627b16643d724469031356d57780497f9b29a85d28fd897870de67f",
+      "records": 1587
+    },
+    {
+      "path": "battle/machines.csv",
+      "bytes": 215492,
+      "sha256": "910678a0c283f84d1aa9fdd91aa5ccfa9a82e16353d4319b5a642e3718ad5043",
+      "records": 2347
+    },
+    {
+      "path": "battle/moves_by_game.csv",
+      "bytes": 2782009,
+      "sha256": "65b177e0a978be406c54826ae15397397638f1e7ac067977d332a1690c8f064a",
+      "records": 17975
+    },
+    {
+      "path": "battle/moves_by_gen.csv",
+      "bytes": 1386680,
+      "sha256": "8ccbe2d840076cab9f5ad5241e41ee26db96db6bbcb16b0bacb1deb059fe8201",
+      "records": 4570
+    },
+    {
+      "path": "battle/natures.csv",
+      "bytes": 634,
+      "sha256": "8fff1df4111373a099f0c9fba3e04231b3dab1379d54db6cdfeb3a77da6613e3",
+      "records": 25
+    },
+    {
+      "path": "battle/type_chart_by_gen.csv",
+      "bytes": 49843,
+      "sha256": "af8e53f63a546c8c04a46e4c3864cea8886b3675fe8bd7d47811aac94a38ccd7",
+      "records": 2756
+    },
+    {
+      "path": "catalog.csv",
+      "bytes": 24952,
+      "sha256": "4df42b56f55d3111212bdce19bcac5a1f24ec6081a0b4b26540b5a08da3d365f",
+      "records": 205
+    },
+    {
+      "path": "competitive/metagame_styles.csv",
+      "bytes": 219448,
+      "sha256": "0d2b43bac6192c173b34302f79fc98e4092d845abcb35899d8aa55902ccdd42b",
+      "records": 4017
+    },
+    {
+      "path": "competitive/sets.csv",
+      "bytes": 3505935,
+      "sha256": "fb5f7e6550ea8e50203e048bb1f206a3e17dc47ce358e532fa593c2b9e378707",
+      "records": 19987
+    },
+    {
+      "path": "competitive/usage.csv",
+      "bytes": 2660074,
+      "sha256": "cc1fd06df5e13acc8316ee2e3b82c218e55eca21d3964f0612f616e315b718c4",
+      "records": 35723
+    },
+    {
+      "path": "competitive/usage_details.csv",
+      "bytes": 83058479,
+      "sha256": "82122db7203e6e1af3b10652c24deb739c1a4bf5d4a70abcb4b00418c6dbc4e7",
+      "records": 1523728
+    },
+    {
+      "path": "conflicts.csv",
+      "bytes": 1659631,
+      "sha256": "1a4ca198fe8967096089f631ca6345441be278553d650b3e702ccb4fc3bfe3a7",
+      "records": 19263
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 354807,
+      "sha256": "3ff9cadcf9854153196bc83780b62ada84636c2737b5c3577c96bee69e96807e",
+      "records": 5111
+    },
+    {
+      "path": "game_text.csv",
+      "bytes": 3078424,
+      "sha256": "da09102d00029f40351302bd5d31c685db3a4bface98104c4d20974fc9db38fe",
+      "records": 16154
+    },
+    {
+      "path": "games/game_contents.csv",
+      "bytes": 214240,
+      "sha256": "cd719e38d2c5794e51a0c1d542fccee9727fe3f3478611ac348aca1ef9cfdd4e",
+      "records": 1474
+    },
+    {
+      "path": "legends_za/alphapokemon.csv",
+      "bytes": 245,
+      "sha256": "c38feb6993ebd320d107c8050cb40f83586b763aefc95e969c38117f08f870ab",
+      "records": 5
+    },
+    {
+      "path": "legends_za/anshasdonuts.csv",
+      "bytes": 3550,
+      "sha256": "7d932cd273134be99d324cd62105272788dd39ccb5c5f5fc267ce640895a2616",
+      "records": 66
+    },
+    {
+      "path": "legends_za/attacks.csv",
+      "bytes": 54949,
+      "sha256": "0d9a24ab18284a294a2881ade0c97aa52c9a7a7184485be9d2ebf03557d25f1a",
+      "records": 340
+    },
+    {
+      "path": "legends_za/availablepokemon.csv",
+      "bytes": 17254,
+      "sha256": "930aea24c6d1dee69a3915de496d486ca4647bf029ea91e734c487f79bee350b",
+      "records": 232
+    },
+    {
+      "path": "legends_za/battles.csv",
+      "bytes": 1060,
+      "sha256": "890f275cbc671e576ab0a8dfffcc84f3f978183885181b466d7986d0a9787f8d",
+      "records": 3
+    },
+    {
+      "path": "legends_za/cafes.csv",
+      "bytes": 3748,
+      "sha256": "99f3aadca905a324710ff36752fb516baa95d3df334da07dd4254a7fc3b80e34",
+      "records": 85
+    },
+    {
+      "path": "legends_za/canariplush.csv",
+      "bytes": 1211,
+      "sha256": "50081cd48e15955ca0f5da26d4b24729582434ffe36c3bdf691525144e87d4ee",
+      "records": 5
+    },
+    {
+      "path": "legends_za/characters.csv",
+      "bytes": 1952,
+      "sha256": "cd8e6a10f37035a569d94ee6f6652be9577c2ef139c3dfe696063a339bbbcbc0",
+      "records": 9
+    },
+    {
+      "path": "legends_za/customisation.csv",
+      "bytes": 113290,
+      "sha256": "af5eee1ab644de63a0ca94f13ff1a2092738aa02614c450e93233e93832ea8b5",
+      "records": 1262
+    },
+    {
+      "path": "legends_za/customisation_2.csv",
+      "bytes": 2384,
+      "sha256": "c1897d8318d8253bba49ecfffeca09885cf4866557bb3d367ce1dc59874f089f",
+      "records": 3
+    },
+    {
+      "path": "legends_za/daynightcycle.csv",
+      "bytes": 1373,
+      "sha256": "ab8b3574491b91fc83f42e1c0a315b4d57e379e3c32ce39855048eb0d7adec9f",
+      "records": 24
+    },
+    {
+      "path": "legends_za/dlc-megaevolutions.csv",
+      "bytes": 2498,
+      "sha256": "80dc97df9193c5d11bbc27bcf2a9d65254a70f0c01dc66fc370c6d5015758289",
+      "records": 22
+    },
+    {
+      "path": "legends_za/flavorpowers.csv",
+      "bytes": 2018,
+      "sha256": "f1beb7c4b62c85091f4cb4c5415cf2296ad862040f4e5624b749f1f9fe17fc1c",
+      "records": 15
+    },
+    {
+      "path": "legends_za/floatingpokeballs.csv",
+      "bytes": 8110,
+      "sha256": "dd7f9a297941849ce8823e27328027eab41e7deeb29049ac0dff8766ce7ffa40",
+      "records": 13
+    },
+    {
+      "path": "legends_za/floatingpokeballs_2.csv",
+      "bytes": 411,
+      "sha256": "e28e7b11112b03175427b18d3cbb06b56dd3550a8bb5c8178f3469a209f69ef0",
+      "records": 6
+    },
+    {
+      "path": "legends_za/floatingpokeballs_3.csv",
+      "bytes": 912,
+      "sha256": "40d7fb799db613a60d45127f4ffb00bac951da122b08dbb6e004337307b35015",
+      "records": 3
+    },
+    {
+      "path": "legends_za/friendship.csv",
+      "bytes": 949,
+      "sha256": "b8b3168c1480f2e5ffb9d31d392767836fcb44e645c06f0327845729b44ffd30",
+      "records": 12
+    },
+    {
+      "path": "legends_za/friendship_2.csv",
+      "bytes": 960,
+      "sha256": "a7f505ec8f844bcf68cc7b950bc530f7bdf8f63b25fe9867dff6d124ccb7516a",
+      "records": 8
+    },
+    {
+      "path": "legends_za/hyperspacelumiose.csv",
+      "bytes": 3738,
+      "sha256": "8b6a7bbf61cf16acef8551122a235464196cfc76170105ccfc70af9a16d4a0e2",
+      "records": 46
+    },
+    {
+      "path": "legends_za/hyperspacemissions.csv",
+      "bytes": 3518,
+      "sha256": "c914114a102549d250aeb633222d3adce78d9c4f8f7203cfd234033d3f4c5a69",
+      "records": 14
+    },
+    {
+      "path": "legends_za/hyperspacepokedex.csv",
+      "bytes": 10309,
+      "sha256": "54bed261e79d22a93e667025827f97ed3d4c12112c09b1dcde19311264fa9508",
+      "records": 132
+    },
+    {
+      "path": "legends_za/items.csv",
+      "bytes": 131788,
+      "sha256": "12957f8f378eb718f7ce6eed5acf5301cf721f3cb6ba862627b71802b9ca7c37",
+      "records": 370
+    },
+    {
+      "path": "legends_za/mablesresearch.csv",
+      "bytes": 28882,
+      "sha256": "70893419574d9bb6e4427fc49fcd888715cfe2b7971b47488a40a32560d20a4d",
+      "records": 315
+    },
+    {
+      "path": "legends_za/mablesresearch_2.csv",
+      "bytes": 1708,
+      "sha256": "c70804ee900242ec14f09cec4c6c9ea29077be08a673467f991955a486c5552d",
+      "records": 49
+    },
+    {
+      "path": "legends_za/mainmissions.csv",
+      "bytes": 8790,
+      "sha256": "58bb645155daa323ad24a715266d6a4dc8fd9547eea8d69e223620a90b2b595a",
+      "records": 42
+    },
+    {
+      "path": "legends_za/megadimension.csv",
+      "bytes": 6621,
+      "sha256": "daabc22c0775e770519edd6d452d9c0d8e6b259929486b69ae29e2d4eedf4ce5",
+      "records": 138
+    },
+    {
+      "path": "legends_za/megadimension_2.csv",
+      "bytes": 1106,
+      "sha256": "758c9e0fe495061d688dfef7997431860c2e7e457990b0b3012e4e822882e909",
+      "records": 22
+    },
+    {
+      "path": "legends_za/megaevolutions.csv",
+      "bytes": 4627,
+      "sha256": "6575da761b5e32c3e5f46c11b5cedd5d7484d6554b5b7ae23d5e4f39b1335121",
+      "records": 48
+    },
+    {
+      "path": "legends_za/megastones.csv",
+      "bytes": 16272,
+      "sha256": "beaad468034aa1a970f6ed5db91186b3a87f053c9c6d041e8eda03e3a5691be9",
+      "records": 92
+    },
+    {
+      "path": "legends_za/movesetchange.csv",
+      "bytes": 51468,
+      "sha256": "72822dd88c4b006d84e900d22119d08a1b482d57d4747be5336924f533f382d5",
+      "records": 641
+    },
+    {
+      "path": "legends_za/newitems.csv",
+      "bytes": 18566,
+      "sha256": "0d6fd6f6ae3d5ca589f4071c9e3313665957bf5e97234b5e6a12527712cb2633",
+      "records": 118
+    },
+    {
+      "path": "legends_za/overworldobstacles.csv",
+      "bytes": 873,
+      "sha256": "f7f209d10a021e268b81f28fb3cfd850e4d6f74b7237384c4e101ac7291449dc",
+      "records": 6
+    },
+    {
+      "path": "legends_za/passiveeffects.csv",
+      "bytes": 1840,
+      "sha256": "a848e4e8df4fecb4f02dbc712b3791a9605324e464194a639be8ca8df4619426",
+      "records": 13
+    },
+    {
+      "path": "legends_za/patch.csv",
+      "bytes": 2171,
+      "sha256": "7f96c271aafd02680ffc0e02d8b60f6776b6bbe925f8078faeb901445d0f92c2",
+      "records": 4
+    },
+    {
+      "path": "legends_za/playerhealth.csv",
+      "bytes": 125,
+      "sha256": "2eb80713cea9b70ce5523c1f4c3ad3d6d03612e0f9ec891247d40f0ec11f110e",
+      "records": 5
+    },
+    {
+      "path": "legends_za/playerhealth_2.csv",
+      "bytes": 141,
+      "sha256": "f2c542f117d8fba18bce0060d490223a5e41e91f9ef14d6c8b773a8bdbf4ce15",
+      "records": 5
+    },
+    {
+      "path": "legends_za/playerhealth_3.csv",
+      "bytes": 187,
+      "sha256": "21fcad6a6bee712e9951893e9e4c31b9b4dd77a4ea3bdff58c5cc57c2e54b7dd",
+      "records": 4
+    },
+    {
+      "path": "legends_za/plusmoves.csv",
+      "bytes": 1689,
+      "sha256": "91dd489ba0e7899bb07c1ce640f2c60774189f51088097f7b1be18c1432d4953",
+      "records": 16
+    },
+    {
+      "path": "legends_za/pokemonsize.csv",
+      "bytes": 171,
+      "sha256": "785b3b7b1b364fc2670df8bb64e50cff415bbcf174c2a59afe6083942db3b5f0",
+      "records": 5
+    },
+    {
+      "path": "legends_za/rankedbattle.csv",
+      "bytes": 1419,
+      "sha256": "3f0e326a68dd78cb93e1056266a7cfaf36487b6a347e16a419923137a0101c9c",
+      "records": 19
+    },
+    {
+      "path": "legends_za/roguerematch.csv",
+      "bytes": 14059,
+      "sha256": "d1c882b0bf565920a4ba3965601539e7f1fa50fbfeb38c3b9f956a89ea004e08",
+      "records": 28
+    },
+    {
+      "path": "legends_za/serialcode.csv",
+      "bytes": 451,
+      "sha256": "0dee07348cef52a550ac7902fbda706824242e49c6019e18479500f69e19abe8",
+      "records": 5
+    },
+    {
+      "path": "legends_za/shinypokemon.csv",
+      "bytes": 422,
+      "sha256": "023a39b5e77df14c7dd6b9db3b6a4ec43f53261c95497c0a2a85264267295c54",
+      "records": 4
+    },
+    {
+      "path": "legends_za/sidemissions.csv",
+      "bytes": 40096,
+      "sha256": "787b07dc364173fd21a9fad0c1a54046e24b21a2b8eee60996bd232c2a770ab2",
+      "records": 203
+    },
+    {
+      "path": "legends_za/statusconditions.csv",
+      "bytes": 796,
+      "sha256": "c1cee2c7718922c7f33744a9459be8a567b08f03699bb4c67448e9abc4f567bd",
+      "records": 6
+    },
+    {
+      "path": "legends_za/titles.csv",
+      "bytes": 6832,
+      "sha256": "4f014c6b06cde3b707c7f92861b5c75d45d6dea7016f8c064edceae38e3873a3",
+      "records": 55
+    },
+    {
+      "path": "legends_za/tm.csv",
+      "bytes": 33982,
+      "sha256": "a1bd3b7958b4998c0f80f5ef1e19a100c2d06661353fe4048845654e7d04b6e5",
+      "records": 160
+    },
+    {
+      "path": "legends_za/unobtainable.csv",
+      "bytes": 35912,
+      "sha256": "820b040ec506ab47e09f2416be8bf23af3a078df4241e70128a563468d6f0e2b",
+      "records": 661
+    },
+    {
+      "path": "legends_za/unobtainablealpha.csv",
+      "bytes": 1559,
+      "sha256": "545b340e5ece16471f2c9b6ad17277f8f88af79130957264b597179779bfae6c",
+      "records": 25
+    },
+    {
+      "path": "legends_za/updatedstats.csv",
+      "bytes": 625,
+      "sha256": "24cdda6c3ad99b6f391306a2433c55cd807dc61ec4a98ed6325752f62686f509",
+      "records": 8
+    },
+    {
+      "path": "legends_za/useful.csv",
+      "bytes": 349,
+      "sha256": "dfb69e57a69ce46004b683426ff457fae72563e439dc02cd9e1be3a2383a1b5b",
+      "records": 10
+    },
+    {
+      "path": "legends_za/useful_2.csv",
+      "bytes": 960,
+      "sha256": "a7f505ec8f844bcf68cc7b950bc530f7bdf8f63b25fe9867dff6d124ccb7516a",
+      "records": 8
+    },
+    {
+      "path": "legends_za/weather.csv",
+      "bytes": 520,
+      "sha256": "995bbe00174189c57350b9518f81fcbe4a67dcc5d397e442176b732456e584e3",
+      "records": 6
+    },
+    {
+      "path": "legends_za/wildzones.csv",
+      "bytes": 3254,
+      "sha256": "62d3bb5aaeec7405ae7b85562b56ea393cd5ed42129be70bbab2528f9404f008",
+      "records": 20
+    },
+    {
+      "path": "legends_za/z-abattleclub.csv",
+      "bytes": 2507,
+      "sha256": "72956834be8f8f5b2faf003ebed8329cd1df7540edab88c2d79027e4650dd2fc",
+      "records": 40
+    },
+    {
+      "path": "legends_za/z-abattleclub_2.csv",
+      "bytes": 1606,
+      "sha256": "f6153ffc69e92911d5d421f95b6dfd5ed6e4c3c3ea2e04d18aab91f50d06228a",
+      "records": 14
+    },
+    {
+      "path": "legends_za/z-abattleclub_3.csv",
+      "bytes": 125,
+      "sha256": "6f3250a2674b4fb4b273943599f9999c0b6bd940b7f0965f6a17d64c606ec6bf",
+      "records": 4
+    },
+    {
+      "path": "legends_za/z-abattleclub_4.csv",
+      "bytes": 189,
+      "sha256": "f65b04af42722bee32aa2ca7bcf9ae1d23dde0376b747f5c2491ff9a7cf048de",
+      "records": 3
+    },
+    {
+      "path": "legends_za/z-aroyale.csv",
+      "bytes": 1217,
+      "sha256": "769f2409ebe74e651bffd6671d70fdb96500724cc0eb94608d0f7b5342042892",
+      "records": 21
+    },
+    {
+      "path": "legends_za/z-aroyale_2.csv",
+      "bytes": 608,
+      "sha256": "3f67480c4abb5af5eb8b9735f21a0a9e7acdb194991e2308df59979fd7fd1277",
+      "records": 13
+    },
+    {
+      "path": "legends_za/z-aroyale_3.csv",
+      "bytes": 782,
+      "sha256": "b7ed39bc8e8191c01dc8912b73202f7568b72bfa4f0f98709bb89d22d55e11e3",
+      "records": 13
+    },
+    {
+      "path": "legends_za/z-aroyale_4.csv",
+      "bytes": 447,
+      "sha256": "0a0b2b13caedb8d255ab6b20967d5aed6ccb8cff93afb63e9cca5aaf22b916c1",
+      "records": 7
+    },
+    {
+      "path": "legends_za/z-aroyale_5.csv",
+      "bytes": 121,
+      "sha256": "d04ebb2503a0f6416ac3cd000cb107f91937bae508171b129c60dda5f032a227",
+      "records": 5
+    },
+    {
+      "path": "legends_za/z-aroyale_6.csv",
+      "bytes": 210,
+      "sha256": "78d5cd21532e7bd856231370b3cdfc2d775a7efa5335cab8c3975910a888badd",
+      "records": 4
+    },
+    {
+      "path": "legends_za/z-aroyale_7.csv",
+      "bytes": 170,
+      "sha256": "2d3ec21356ff97cd6cfc7fa788110515d51ab91711f7cb018f3b68bd996ef64f",
+      "records": 3
+    },
+    {
+      "path": "pokemon/dex_numbers.csv",
+      "bytes": 230905,
+      "sha256": "c591657397a4c160805005a13c7e5533a24e13e6c08a60e6e7b306790b79e7e4",
+      "records": 8010
+    },
+    {
+      "path": "pokemon/encounters.csv",
+      "bytes": 17828241,
+      "sha256": "afa825242355a06d9fefa9066273ab84650b8bd899053400edadbe008992ff8a",
+      "records": 109920
+    },
+    {
+      "path": "pokemon/evolutions.csv",
+      "bytes": 49893,
+      "sha256": "b8b86476b783ec27d7d5ab76b992e97bb2aa2e252ad122f2f21dc7f0231f8807",
+      "records": 657
+    },
+    {
+      "path": "pokemon/learnsets.csv",
+      "bytes": 13174669,
+      "sha256": "16eb518477627285f8ac3b6c68129da8bade0b02988a84817fde677e204d0aef",
+      "records": 318931
+    },
+    {
+      "path": "pokemon/learnsets_by_game.csv",
+      "bytes": 43022991,
+      "sha256": "f016fa1650961d7d542ea89f5d8525bb2aa53759923c04aca0f1697174b3759a",
+      "records": 609651
+    },
+    {
+      "path": "pokemon/pokemon_by_gen.csv",
+      "bytes": 1012476,
+      "sha256": "9cedf57ba5520412b6d217da693cf9132b7a16495aac07fe8f5e19e99356365f",
+      "records": 5528
+    },
+    {
+      "path": "pokemon/species.csv",
+      "bytes": 116353,
+      "sha256": "68bba88231e523a7e0ce81024257e80c53a328d0d6e1662f2fc6a16c670b8300",
+      "records": 1025
+    },
+    {
+      "path": "pokemon/wild_held_items.csv",
+      "bytes": 301768,
+      "sha256": "ddbe17a2114fa187379573352ee8623b970702e2de1a158d13b5d82099c83db3",
+      "records": 5413
+    },
+    {
+      "path": "reference/games/black-2-white-2/items.csv",
+      "bytes": 66413,
+      "sha256": "14c20bde40c00024906a608b247aecd896136cd6fd0d79b52c9cf35fcf52deab",
+      "records": 294
+    },
+    {
+      "path": "reference/games/black-2-white-2/items_2.csv",
+      "bytes": 8177,
+      "sha256": "72c91885cc67c858d44fb2af23ecd2532334265a7bc0a9d493b5ba5878110191",
+      "records": 73
+    },
+    {
+      "path": "reference/games/black-2-white-2/pokemon-black-and-white-versions-2.csv",
+      "bytes": 1434,
+      "sha256": "a0ac22ae47b61a0e2ceeaa8231228105988f7935d8b3a806d4c6d3fa81ee98f0",
+      "records": 28
+    },
+    {
+      "path": "reference/games/black-2-white-2/pokemon-black-and-white-versions-2_2.csv",
+      "bytes": 1271,
+      "sha256": "de9b4695095e7e0f42dfe7631bd864215e13bf682b027cdde81b1a9b207dc1d6",
+      "records": 25
+    },
+    {
+      "path": "reference/games/black-white/pokemon-black-and-white-versions.csv",
+      "bytes": 848,
+      "sha256": "f5eb1e679c4c758ed812c0161bc964ae542297c90d34c02e604f38db6ce65484",
+      "records": 16
+    },
+    {
+      "path": "reference/games/black-white/pokemon-black-and-white-versions_2.csv",
+      "bytes": 829,
+      "sha256": "c151c6730726d876df55e8285ddf8983ca5cd4c8a6e4842118eed4654b7df080",
+      "records": 16
+    },
+    {
+      "path": "reference/games/black-white/pokemon-black-and-white-versions_3.csv",
+      "bytes": 1594,
+      "sha256": "c8293b59271df31bb65a0e4845da76c853f960c6a60a564b76881e42666c10f4",
+      "records": 32
+    },
+    {
+      "path": "reference/games/brilliant-diamond-shining-pearl/customisation.csv",
+      "bytes": 1147,
+      "sha256": "693b0e869d1d4d71708a40fa7cb94895d279571da3586e7b2bf1d74c3c7e7cc3",
+      "records": 13
+    },
+    {
+      "path": "reference/games/brilliant-diamond-shining-pearl/pokemon-brilliant-diamond-and-shining-pearl.csv",
+      "bytes": 270,
+      "sha256": "1b0c02acdd1f848ae46b75ebe429c2acec183c68a34886ea2844cdfe5b6f9aeb",
+      "records": 6
+    },
+    {
+      "path": "reference/games/brilliant-diamond-shining-pearl/pokemon-brilliant-diamond-and-shining-pearl_2.csv",
+      "bytes": 263,
+      "sha256": "cd41dfe7b9f94fa8422d9f37587c9ec4c43173a915512db4d83c6aa2a3915ed4",
+      "records": 6
+    },
+    {
+      "path": "reference/games/brilliant-diamond-shining-pearl/pokemon-brilliant-diamond-and-shining-pearl_3.csv",
+      "bytes": 1188,
+      "sha256": "4815a54c9a87469a999fecc6d66e27c1721d7dcee483d4104918eb8fe6885d2c",
+      "records": 29
+    },
+    {
+      "path": "reference/games/brilliant-diamond-shining-pearl/pokemon-brilliant-diamond-and-shining-pearl_4.csv",
+      "bytes": 1213,
+      "sha256": "fbf364fc151074023c33bc868fb7e9c4416f7927d0995e9cd46fdb52768c18e0",
+      "records": 29
+    },
+    {
+      "path": "reference/games/champions/customisation.csv",
+      "bytes": 21233,
+      "sha256": "e2236c81a830e3085575aa2966d2a473a60fd01cf5568557e7e9c77d4bb811fb",
+      "records": 506
+    },
+    {
+      "path": "reference/games/champions/customisation_2.csv",
+      "bytes": 2164,
+      "sha256": "6ea1c07bbe6ee8eb78fd16b7a48d3f5cde97baf24959453ba3931d8932cc0ba4",
+      "records": 59
+    },
+    {
+      "path": "reference/games/crystal/items.csv",
+      "bytes": 19562,
+      "sha256": "8d3267378c4441b75588b6a3a3aa0b9c0dfadab73a5efc13b55bdca059bd6508",
+      "records": 168
+    },
+    {
+      "path": "reference/games/crystal/pokemon-crystal-version.csv",
+      "bytes": 720,
+      "sha256": "5097a7ea94c87a4d05137a016077a940c8581dcc75fa0162102b4fdc69809cec",
+      "records": 17
+    },
+    {
+      "path": "reference/games/diamond-pearl/items.csv",
+      "bytes": 8620,
+      "sha256": "180b726f4dd6196eff26927a62e8b419f6ad518231debd5457e64dc353ed5eb5",
+      "records": 53
+    },
+    {
+      "path": "reference/games/diamond-pearl/items_2.csv",
+      "bytes": 18229,
+      "sha256": "82eee46de799b73977c398a76b7235a89c2b72e97e2f4513e037a3ff1a400bc6",
+      "records": 165
+    },
+    {
+      "path": "reference/games/diamond-pearl/items_3.csv",
+      "bytes": 829,
+      "sha256": "3d7790e18609da17072dcf27ec29026441fc8e821cb6ca9c0b13386eee0b7188",
+      "records": 7
+    },
+    {
+      "path": "reference/games/diamond-pearl/pokemon-diamond-and-pearl-versions.csv",
+      "bytes": 975,
+      "sha256": "acb4ac0cdfc9636a1c3aae62418dc183e3c3e65df4862f665cc072e6d8240f98",
+      "records": 19
+    },
+    {
+      "path": "reference/games/diamond-pearl/pokemon-diamond-and-pearl-versions_2.csv",
+      "bytes": 982,
+      "sha256": "45e0dccea0bc6706070d27448f7713c65e2c94335b51fc8dff6945575e57268f",
+      "records": 19
+    },
+    {
+      "path": "reference/games/emerald/items.csv",
+      "bytes": 10097,
+      "sha256": "76311ea5775e677afed07e37955ce19733bd8a00d2b77bccf1fedebc525c20b8",
+      "records": 164
+    },
+    {
+      "path": "reference/games/emerald/items_2.csv",
+      "bytes": 4034,
+      "sha256": "1eace9fd841e6f0f9b450cc956d3e63d060833601093c09acdb2d4103e4363f4",
+      "records": 44
+    },
+    {
+      "path": "reference/games/firered-leafgreen/pokemon-firered-and-leafgreen-versions.csv",
+      "bytes": 1129,
+      "sha256": "a7ee2f3ca1e18ac6b10068ad16bd6f4bd9e01797aff959f477dedb57cb02184d",
+      "records": 22
+    },
+    {
+      "path": "reference/games/firered-leafgreen/pokemon-firered-and-leafgreen-versions_2.csv",
+      "bytes": 1168,
+      "sha256": "eeb6cb1fb7f3df08f6966ee77a8a8ad286aacb2b16e11d9aff03bca968f11fc8",
+      "records": 23
+    },
+    {
+      "path": "reference/games/firered-leafgreen/pokemon-firered-and-leafgreen-versions_3.csv",
+      "bytes": 1446,
+      "sha256": "54864b7cf885b45b7cb5b7dc5595b2f7f05b38b8f54eeedd3db76c2ddd52b66d",
+      "records": 27
+    },
+    {
+      "path": "reference/games/gold-silver/items.csv",
+      "bytes": 5378,
+      "sha256": "3406ca4348e061182ae1b1da87c1a18fb91822fd189f41aa95e5a3a9ec703e5f",
+      "records": 46
+    },
+    {
+      "path": "reference/games/gold-silver/items_2.csv",
+      "bytes": 591,
+      "sha256": "bb67f21e45fc4d62eab1efb965f3faeb99c66c30ec20c03ab01fd72698e0accf",
+      "records": 10
+    },
+    {
+      "path": "reference/games/gold-silver/pokemon-gold-and-silver-versions.csv",
+      "bytes": 478,
+      "sha256": "4f0112dcea4dbf206125b96a43b719310547383c7fd979091db996e23ca6fb90",
+      "records": 9
+    },
+    {
+      "path": "reference/games/gold-silver/pokemon-gold-and-silver-versions_2.csv",
+      "bytes": 464,
+      "sha256": "2f2bf226115f082081cc4954fbdcc524a0dcef42e508f899ae4f0e53791ba48e",
+      "records": 9
+    },
+    {
+      "path": "reference/games/gold-silver/pokemon-gold-and-silver-versions_3.csv",
+      "bytes": 3476,
+      "sha256": "b9ee44b578d890cbdd8abc3c44e80f3e0996980406567995485c2ae0dc2dc5a7",
+      "records": 12
+    },
+    {
+      "path": "reference/games/gold-silver/pokemon-gold-and-silver-versions_4.csv",
+      "bytes": 252,
+      "sha256": "79396d81ac22d45e3fd29169326539ac3821bb8f3b94907127d47149f4af7173",
+      "records": 8
+    },
+    {
+      "path": "reference/games/heartgold-soulsilver/items.csv",
+      "bytes": 50439,
+      "sha256": "8662a3ffefb01789ff7d94e73217b53a1f0fd18459d2e36e31af95d42b65a0ef",
+      "records": 232
+    },
+    {
+      "path": "reference/games/heartgold-soulsilver/items_2.csv",
+      "bytes": 4135,
+      "sha256": "d89314d139619eccc9c6780e73a5176fa8e6bd9908918a5fd556e17c1dae9bd8",
+      "records": 9
+    },
+    {
+      "path": "reference/games/heartgold-soulsilver/items_3.csv",
+      "bytes": 1304,
+      "sha256": "82b310dd86e727b8e34a078a73e0b4b92587a38291ffee10365c44bc68e54557",
+      "records": 6
+    },
+    {
+      "path": "reference/games/heartgold-soulsilver/pokemon-heartgold-and-soulsilver-versions.csv",
+      "bytes": 1040,
+      "sha256": "5fa5fc1d3b18b9120b2c1636b3f462baad09688265d9b33e4a8b0c6df302bdc7",
+      "records": 20
+    },
+    {
+      "path": "reference/games/heartgold-soulsilver/pokemon-heartgold-and-soulsilver-versions_2.csv",
+      "bytes": 909,
+      "sha256": "117676e04d62912c450933d07de0496c69951b8c012c66d0f858bdd57dbbc010",
+      "records": 18
+    },
+    {
+      "path": "reference/games/legends-arceus/customisation.csv",
+      "bytes": 33276,
+      "sha256": "16cf7e7b0ac5cd1074d63883c93523f5b9fe7dd8109d372f1a8a3a58174a25dc",
+      "records": 784
+    },
+    {
+      "path": "reference/games/legends-arceus/customisation_2.csv",
+      "bytes": 2067,
+      "sha256": "03c3e771084fe24559947f67513081c39062228326040401cd705d15370e8f84",
+      "records": 60
+    },
+    {
+      "path": "reference/games/legends-arceus/daybreak.csv",
+      "bytes": 11788,
+      "sha256": "e14732464ed7061b268b54cac2c99549a51763783fbdb2b0747eede4cd49e04c",
+      "records": 28
+    },
+    {
+      "path": "reference/games/legends-arceus/items.csv",
+      "bytes": 57619,
+      "sha256": "087622affc9d1e2300b8dc2d6b06bd6d051d328724d7b8a2721233e2d9fdbba2",
+      "records": 196
+    },
+    {
+      "path": "reference/games/legends-arceus/items_2.csv",
+      "bytes": 18090,
+      "sha256": "213db870ffc7ff205c9776fc42a04012e315a77729fc670b82b6609193063950",
+      "records": 80
+    },
+    {
+      "path": "reference/games/legends-za/customisation.csv",
+      "bytes": 829,
+      "sha256": "073e54f60e0690dbfa6493229257f5d5c8356110e56630b250e23c9b3ffe7ff1",
+      "records": 11
+    },
+    {
+      "path": "reference/games/legends-za/customisation_2.csv",
+      "bytes": 113290,
+      "sha256": "af5eee1ab644de63a0ca94f13ff1a2092738aa02614c450e93233e93832ea8b5",
+      "records": 1262
+    },
+    {
+      "path": "reference/games/legends-za/items.csv",
+      "bytes": 98260,
+      "sha256": "15d4a8516e0c9a538a207945acd4598a03c3b87c19acac0ab1cf6691155a8731",
+      "records": 244
+    },
+    {
+      "path": "reference/games/legends-za/items_2.csv",
+      "bytes": 36849,
+      "sha256": "eaed2f485c7957c3a6136988d4cf850710746a4f132635867d8c369d022f2177",
+      "records": 131
+    },
+    {
+      "path": "reference/games/legends-za/list-of-items-by-pocket-in-pokemon-legends-z-a.csv",
+      "bytes": 18501,
+      "sha256": "43fa69f019c3b6e6efec04c8280d68e4a83c1861fce099e10386d1c7cd950d72",
+      "records": 531
+    },
+    {
+      "path": "reference/games/legends-za/mega-dimension.csv",
+      "bytes": 2100,
+      "sha256": "9f81febdf52256150bbadb4be61b6c7d93fb8ee247e23ffb2ff9bbd577329859",
+      "records": 53
+    },
+    {
+      "path": "reference/games/lets-go-pikachu-lets-go-eevee/customisation.csv",
+      "bytes": 2207,
+      "sha256": "1f53aee40b7819247ff17242e908aaf324137f0d01588907306f70460c073be6",
+      "records": 19
+    },
+    {
+      "path": "reference/games/lets-go-pikachu-lets-go-eevee/customisation_2.csv",
+      "bytes": 4560,
+      "sha256": "1301363df4849dca93fd047fe8864540cd52964eae700a55be103b41f3927fa5",
+      "records": 94
+    },
+    {
+      "path": "reference/games/lets-go-pikachu-lets-go-eevee/items.csv",
+      "bytes": 72805,
+      "sha256": "2e3841382519abc0544cb5f4c0ff8632960b1cf368d2924c56c193539388b6c6",
+      "records": 163
+    },
+    {
+      "path": "reference/games/lets-go-pikachu-lets-go-eevee/items_2.csv",
+      "bytes": 8039,
+      "sha256": "0e2c6c297c00fad449c834efe1f36607eb2de3e30b01f3ab1ae4770064b6937b",
+      "records": 43
+    },
+    {
+      "path": "reference/games/lets-go-pikachu-lets-go-eevee/pokemon-let-s-go-pikachu-and-let-s-go-eevee.csv",
+      "bytes": 795,
+      "sha256": "9b25c425331b9f166773b88525b7bda5d92939e014382c1529ac4245f1d0c31c",
+      "records": 15
+    },
+    {
+      "path": "reference/games/lets-go-pikachu-lets-go-eevee/pokemon-let-s-go-pikachu-and-let-s-go-eevee_2.csv",
+      "bytes": 763,
+      "sha256": "45dffde2bd36443e50a91ac14807dfd989d215e9278ead6a9a33e26031c75d40",
+      "records": 15
+    },
+    {
+      "path": "reference/games/lets-go-pikachu-lets-go-eevee/pokemon-let-s-go-pikachu-and-let-s-go-eevee_3.csv",
+      "bytes": 571,
+      "sha256": "f5da0e47c9a003ad926e22d741eddc52f2a91d797734dbec2bd5982931917c9a",
+      "records": 8
+    },
+    {
+      "path": "reference/games/omega-ruby-alpha-sapphire/items.csv",
+      "bytes": 1086,
+      "sha256": "e9fcdc37d0ccbc9ddf1699cf7f23a0570b86abdf6add8cb74f6c30e69854e9ee",
+      "records": 6
+    },
+    {
+      "path": "reference/games/omega-ruby-alpha-sapphire/pokemon-omega-ruby-and-alpha-sapphire.csv",
+      "bytes": 1150,
+      "sha256": "8e14fc2baa3ffaf4ba21f14d9797a6be9b5769115fd3c9eebc497e281bc5eac8",
+      "records": 22
+    },
+    {
+      "path": "reference/games/omega-ruby-alpha-sapphire/pokemon-omega-ruby-and-alpha-sapphire_2.csv",
+      "bytes": 1156,
+      "sha256": "84030d059865cdc92325fc930e24f7b4764bbc46a5f1fa07eb2e5fab9ccf464c",
+      "records": 22
+    },
+    {
+      "path": "reference/games/red-blue/items.csv",
+      "bytes": 2397,
+      "sha256": "89e3f442989c95bd74909acafb6e512ce675a41249a47f207dd1bae7d61045b8",
+      "records": 32
+    },
+    {
+      "path": "reference/games/red-blue/items_2.csv",
+      "bytes": 3626,
+      "sha256": "d9064ad5db1e10bdebb999272883064baafac47756228691e2195f87c8b66ec7",
+      "records": 39
+    },
+    {
+      "path": "reference/games/red-blue/items_3.csv",
+      "bytes": 2159,
+      "sha256": "5f3d6d91af10fb8a94f81124e794d0950ede8f7019171d1f6b61681f51f873ed",
+      "records": 50
+    },
+    {
+      "path": "reference/games/red-blue/items_4.csv",
+      "bytes": 270,
+      "sha256": "ba55745d987c77acf44be8491e9f215c9464ef08dd7acf1ad93ec895fc1661e3",
+      "records": 5
+    },
+    {
+      "path": "reference/games/red-blue/pokemon-red-and-blue-versions.csv",
+      "bytes": 523,
+      "sha256": "b4b67ee5135fea1fafbf03c0ae419050ad2277de37fd1d0900355b03b94c2dae",
+      "records": 10
+    },
+    {
+      "path": "reference/games/red-blue/pokemon-red-and-blue-versions_2.csv",
+      "bytes": 518,
+      "sha256": "f9c3c56fea2f730ee5c909c57c8fd85d361b75cb8a3305f71657964ab248a35b",
+      "records": 10
+    },
+    {
+      "path": "reference/games/red-blue/pokemon-red-and-blue-versions_3.csv",
+      "bytes": 2574,
+      "sha256": "daf4baf9db61a0d01488a929cd7ff72b794d91f4034c14ad0262408d1684692f",
+      "records": 70
+    },
+    {
+      "path": "reference/games/ruby-sapphire/items.csv",
+      "bytes": 16034,
+      "sha256": "e407b036a91abc6aea92a0b9371a9cfe783aad7c6e16c2058a0292ad79381033",
+      "records": 139
+    },
+    {
+      "path": "reference/games/ruby-sapphire/items_2.csv",
+      "bytes": 6659,
+      "sha256": "426178db4021c0489149b05ee727bf3821ed719b2a7d211bf7a4dcc05ce1d355",
+      "records": 43
+    },
+    {
+      "path": "reference/games/ruby-sapphire/pokemon-ruby-and-sapphire-versions.csv",
+      "bytes": 375,
+      "sha256": "601e0325936aab4803f3ba5c72fb7f8b977482e92cf39a1a1f3298cd468e7c4a",
+      "records": 7
+    },
+    {
+      "path": "reference/games/ruby-sapphire/pokemon-ruby-and-sapphire-versions_2.csv",
+      "bytes": 386,
+      "sha256": "488aa4f4e92f7628d12214708ab464f892db881798f2960175d96cdf2c43a16e",
+      "records": 7
+    },
+    {
+      "path": "reference/games/scarlet-violet/customisation.csv",
+      "bytes": 951,
+      "sha256": "4bbc2705632b7e3e400ec26a378bd7d5aae250d37c60e6d506716f99592767ab",
+      "records": 13
+    },
+    {
+      "path": "reference/games/scarlet-violet/customisation_2.csv",
+      "bytes": 109404,
+      "sha256": "5f2649875e164d83c6d561f034af89c95fbbd2ba0acabce1fa21f49547a28345",
+      "records": 1661
+    },
+    {
+      "path": "reference/games/scarlet-violet/items.csv",
+      "bytes": 141619,
+      "sha256": "7f7ad0ae466747d66ca2ff44e6157ddaac148758bd80ec658a56301ecd44c8e9",
+      "records": 409
+    },
+    {
+      "path": "reference/games/scarlet-violet/items_2.csv",
+      "bytes": 76364,
+      "sha256": "170ce87f16852444e79a330d4e6031d835cba8870e258fa3570d8d8b13acc3a2",
+      "records": 103
+    },
+    {
+      "path": "reference/games/scarlet-violet/pokemon-scarlet-and-violet.csv",
+      "bytes": 1273,
+      "sha256": "097626f159cfe9db3e909420e6fceb4c68398b2f2d1c8850e157af442059e802",
+      "records": 22
+    },
+    {
+      "path": "reference/games/scarlet-violet/pokemon-scarlet-and-violet_2.csv",
+      "bytes": 1218,
+      "sha256": "21c02fccf6afd138fc670f4700ebe7a0fb2b3c16db86a8ad863e64b2c681579d",
+      "records": 22
+    },
+    {
+      "path": "reference/games/scarlet-violet/pokemon-scarlet-and-violet_3.csv",
+      "bytes": 710,
+      "sha256": "9101a8932448f2c3e8889da508a1719f211456a2ea9a1bc97ca662c0da7ff25d",
+      "records": 16
+    },
+    {
+      "path": "reference/games/scarlet-violet/pokemon-scarlet-and-violet_4.csv",
+      "bytes": 764,
+      "sha256": "b04de29d736429075e23a7d6b3707061a2189d3c313ab15e63acb507ab856435",
+      "records": 16
+    },
+    {
+      "path": "reference/games/scarlet-violet/pokemon-scarlet-and-violet_5.csv",
+      "bytes": 7417,
+      "sha256": "96ed161fe1ab05ebfc63f6a7586c9e888626f06eccd93bcec7cb5cf74f226f57",
+      "records": 143
+    },
+    {
+      "path": "reference/games/scarlet-violet/pokemon-scarlet-and-violet_6.csv",
+      "bytes": 1679,
+      "sha256": "6fe05b316c81ae10d5338e5f67e4dde43b8a4ecf43f4240ca5e758c1761c92e4",
+      "records": 40
+    },
+    {
+      "path": "reference/games/scarlet-violet/pokemon-scarlet-and-violet_7.csv",
+      "bytes": 468,
+      "sha256": "35325e51c45687fdb6d5ea690a11e6fb6970d38a80c796a84701463d915e726f",
+      "records": 8
+    },
+    {
+      "path": "reference/games/scarlet-violet/tera_raids.csv",
+      "bytes": 461843,
+      "sha256": "16c95f58e60169fc5351971bee2e213a404c24e2475ccc0c6c2177995bffff88",
+      "records": 696
+    },
+    {
+      "path": "reference/games/scarlet-violet/the-indigo-disk.csv",
+      "bytes": 6573,
+      "sha256": "aa412a469c6a72f96d0b018ee41f85c95660bebf514b9f65728901b34debce61",
+      "records": 139
+    },
+    {
+      "path": "reference/games/scarlet-violet/the-indigo-disk_2.csv",
+      "bytes": 1402,
+      "sha256": "72d6427d6f6e6d50c275c13788a39171d28c2dd748d75c4ec2352c1d24ebf7e4",
+      "records": 28
+    },
+    {
+      "path": "reference/games/scarlet-violet/the-teal-mask.csv",
+      "bytes": 5172,
+      "sha256": "a05b27473243736499c1d50df506d819acaff7c17e76dc64ece0b495541cf145",
+      "records": 110
+    },
+    {
+      "path": "reference/games/scarlet-violet/the-teal-mask_2.csv",
+      "bytes": 2148,
+      "sha256": "34910f4decf5d2eb23faf6cdc72cc35f891e130ab7f0d57894b7b289276a5cef",
+      "records": 30
+    },
+    {
+      "path": "reference/games/sun-moon/customisation.csv",
+      "bytes": 313,
+      "sha256": "ae51f082d28351cc697621562b9eeb4da86dff9698547f9460f98c2f3ee8d506",
+      "records": 5
+    },
+    {
+      "path": "reference/games/sun-moon/customisation_2.csv",
+      "bytes": 42638,
+      "sha256": "bf0d39093ca96a130ee2114b0edbbd0864e472d640d161cb862445a51b653f06",
+      "records": 604
+    },
+    {
+      "path": "reference/games/sun-moon/pokemon-sun-and-moon.csv",
+      "bytes": 767,
+      "sha256": "8e510cb6074e9dfa6cf93f166c0ed318eb738ff35d30cad58b8ce16e0815808b",
+      "records": 14
+    },
+    {
+      "path": "reference/games/sun-moon/pokemon-sun-and-moon_2.csv",
+      "bytes": 775,
+      "sha256": "e9215a9aa1f34b08334836397ea18a7c92a839a02ef251227361674e67295c4c",
+      "records": 14
+    },
+    {
+      "path": "reference/games/sword-shield/maxraidbattledens.csv",
+      "bytes": 117395,
+      "sha256": "053d55f9fbd60d11b2dd72e2832c4e8ea324635901e53df530dc242030ec87f8",
+      "records": 252
+    },
+    {
+      "path": "reference/games/sword-shield/maxraidbattles.csv",
+      "bytes": 574,
+      "sha256": "40e70c9e6e8eac213aec83b8a8c4f20668397008c4f4521bd31fd719fe825052",
+      "records": 7
+    },
+    {
+      "path": "reference/games/sword-shield/maxraidbattles_2.csv",
+      "bytes": 1620,
+      "sha256": "d9af7f2c69caf88e4839f5da0960178ae8b7834e1ec9417a6176ff17e95c8764",
+      "records": 10
+    },
+    {
+      "path": "reference/games/sword-shield/maxraidbattles_3.csv",
+      "bytes": 264,
+      "sha256": "cda89bc9bffc4dc61a1329612ad42e491ad290c6ec0c1efdbbaa0cafb50f1be6",
+      "records": 5
+    },
+    {
+      "path": "reference/games/sword-shield/maxraidbattles_4.csv",
+      "bytes": 48086,
+      "sha256": "d49a0205e5fdfe154fbf0a062613bb1c6a7d5149cf0999db278f2d8f9a849983",
+      "records": 536
+    },
+    {
+      "path": "reference/games/sword-shield/pokemon-sword-and-shield.csv",
+      "bytes": 1024,
+      "sha256": "1c9ee67bdfe1627806eefea046e2da4ff7c64c8d5fcf08086926099e75b15465",
+      "records": 29
+    },
+    {
+      "path": "reference/games/sword-shield/pokemon-sword-and-shield_2.csv",
+      "bytes": 1019,
+      "sha256": "a2ead9a26e68d5f250f74a13d3a6d2ac0a68b7a6dce49181482893509ce79ec7",
+      "records": 29
+    },
+    {
+      "path": "reference/games/sword-shield/pokemon-sword-and-shield_3.csv",
+      "bytes": 610,
+      "sha256": "295753383d4d5f6c9bad5bb27294b087d9a6203dbbc158cdbcaa3b1d7649f09a",
+      "records": 14
+    },
+    {
+      "path": "reference/games/sword-shield/pokemon-sword-and-shield_4.csv",
+      "bytes": 639,
+      "sha256": "992b685cbbcdabbeb7de2ef520f2d83f18fe9dbf532f8d3893d9ad256a16fc69",
+      "records": 14
+    },
+    {
+      "path": "reference/games/sword-shield/pokemon-sword-and-shield_5.csv",
+      "bytes": 5650,
+      "sha256": "a35a6387aa7d86c52c7e6617ce1cbd9dc247a93d84bd47ea50621f7876d8cf81",
+      "records": 108
+    },
+    {
+      "path": "reference/games/sword-shield/pokemon-sword-and-shield_6.csv",
+      "bytes": 1645,
+      "sha256": "020b131d8625c813306cc6a8375ebd7fdf4b33c016b2f60e007ad92c6284a379",
+      "records": 39
+    },
+    {
+      "path": "reference/games/sword-shield/the-crown-tundra.csv",
+      "bytes": 5914,
+      "sha256": "c1686b72b389325d3628397fa9ddafebd7625b4b6b7403e45538400c30ae1f6b",
+      "records": 128
+    },
+    {
+      "path": "reference/games/sword-shield/the-crown-tundra_2.csv",
+      "bytes": 1248,
+      "sha256": "b0d704c87f8b7a1a53d6772b4e67bc2e849767bb232165c5fcf3a275012f1e38",
+      "records": 35
+    },
+    {
+      "path": "reference/games/sword-shield/the-isle-of-armor.csv",
+      "bytes": 5151,
+      "sha256": "40bfc5140e1f53ad85bc6c38ac6deebd7f360f2e20b22904dee631db574c1eb6",
+      "records": 110
+    },
+    {
+      "path": "reference/games/sword-shield/the-isle-of-armor_2.csv",
+      "bytes": 1194,
+      "sha256": "34daef53a0bfeb7d0be2e026c96a88a3e7fba3b9890f726db1cfc0eac0c90bff",
+      "records": 34
+    },
+    {
+      "path": "reference/games/ultra-sun-ultra-moon/pokemon-ultra-sun-and-ultra-moon.csv",
+      "bytes": 1481,
+      "sha256": "14a6de51de85b4f29192abb40c6b1d1ba45b82b638c30326f3a36c7525cec278",
+      "records": 28
+    },
+    {
+      "path": "reference/games/ultra-sun-ultra-moon/pokemon-ultra-sun-and-ultra-moon_2.csv",
+      "bytes": 1509,
+      "sha256": "d5cbfedeb5419cda15a8f4d2733bdbba8dcb82db2002f244d67beced3f1906f8",
+      "records": 28
+    },
+    {
+      "path": "reference/games/x-y/customisation.csv",
+      "bytes": 25733,
+      "sha256": "36635ef7de74214cfcfd4fa9f8b3ee800fb4b468eaffe6c7b98f8b760dc9451f",
+      "records": 307
+    },
+    {
+      "path": "reference/games/x-y/pokemon-x-and-y.csv",
+      "bytes": 671,
+      "sha256": "acd981ea0be8612d640f00f3dcdc1a6452b704d7b25a3bfd1f538c4488326176",
+      "records": 13
+    },
+    {
+      "path": "reference/games/x-y/pokemon-x-and-y_2.csv",
+      "bytes": 446,
+      "sha256": "9c34629d12250856e8ca9be84528107f95d4a25b97bb63b5fcfd11582bb6111e",
+      "records": 8
+    },
+    {
+      "path": "reference/games/x-y/pokemon-x-and-y_3.csv",
+      "bytes": 152,
+      "sha256": "b974649cf40cca2ee3aade7702942c9f173f852e058b821a812129b68d4ae2ae",
+      "records": 5
+    },
+    {
+      "path": "reference/games/x-y/pokemon-x-and-y_4.csv",
+      "bytes": 315,
+      "sha256": "3fb9c8742be18f7760bb6dd972fe30838c08861f3c627a3d3332674cbdb755f8",
+      "records": 10
+    },
+    {
+      "path": "reference/mechanics/petting.csv",
+      "bytes": 67360,
+      "sha256": "b9ff55bbd58ae4be844dc47b40386f86ce0f04ed60c7bdd4a948ae780deae4c7",
+      "records": 910
+    },
+    {
+      "path": "reference/mechanics/petting_2.csv",
+      "bytes": 4025,
+      "sha256": "b6838fe3bcc9e54134720468b12560ad4702228888a33179db4c002733953f60",
+      "records": 89
+    },
+    {
+      "path": "reference/mechanics/research-task-legends-arceus.csv",
+      "bytes": 263,
+      "sha256": "bf6ae9426bd76e254818e9b61cb8641f12629029dc933cba56a7015bc05f1ff5",
+      "records": 6
+    },
+    {
+      "path": "reference/mechanics/research-task-legends-arceus_2.csv",
+      "bytes": 127142,
+      "sha256": "b04bb6e4184414a705e45fd412ab43dc61e51d4a6fa9d25a94ed4464a7025dd2",
+      "records": 1611
+    }
+  ]
+}

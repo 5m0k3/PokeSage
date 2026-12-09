@@ -1,0 +1,4 @@
+#!/bin/sh
+# Fake nvcc (fake box): the image's CUDA toolkit. FAKEBOX_NVCC = its release (default 13.0; R7's image had 12.1).
+v=${FAKEBOX_NVCC:-13.0}
+printf 'nvcc: NVIDIA (R) Cuda compiler driver\nCuda compilation tools, release %s, V%s.0\n' "$v" "$v"

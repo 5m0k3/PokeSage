@@ -1,0 +1,170 @@
+{
+ "tool_call_thinking_on": {
+  "id": "chatcmpl-x",
+  "choices": [
+   {
+    "finish_reason": "tool_calls",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": null,
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [
+      {
+       "id": "call_x",
+       "function": {
+        "arguments": "{\"pokemon\": \"Dugtrio\", \"stat\": \"speed\"}",
+        "name": "get_base_stat"
+       },
+       "type": "function"
+      }
+     ],
+     "reasoning": "The user is asking about Dugtrio's base Speed. I need to use the get_base_stat function to retrieve this information. Let me check what parameters are required:\n\n- pokemon: \"Dugtrio\"\n- stat: \"speed\" \n"
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null,
+    "weight_versions": null
+   }
+  ],
+  "created": 0,
+  "model": "Qwen/Qwen3.5-9B",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.34.0-3262222b",
+  "usage": {
+   "completion_tokens": 156,
+   "prompt_tokens": 607,
+   "total_tokens": 763,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 112,
+    "rejected_prediction_tokens": null,
+    "text_tokens": null
+   },
+   "prompt_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+ },
+ "answer_thinking_on": {
+  "id": "chatcmpl-x",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "{\n  \"answer_type\": \"answer\",\n  \"answer\": \"Igglybuff is classified as a Normal/Fairy-type Pokémon in modern games. Prior to Generation VI, it was a Normal-type only.\",\n  \"value\": [\"Normal\", \"Fairy\"],\n  \"game_assumed\": [\"Pokémon Main Series (Generation VI onwards)\"],\n  \"assumptions\": [\n    \"Igglybuff's typing changed in Generation VI when the Fairy type was introduced. In Generations II through V, it was exclusively Normal.\"\n  ],\n  \"citations\": [],\n  \"confidence\": \"high\",\n  \"flags\": []\n}",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": null,
+     "reasoning": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Role: PokéSage (expert on Pokémon games).\n    *   Task: Answer the user's question (\"What type is Igglybuff?\").\n    *   Constraints: Reply with "
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null,
+    "weight_versions": null
+   }
+  ],
+  "created": 0,
+  "model": "Qwen/Qwen3.5-9B",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.34.0-3262222b",
+  "usage": {
+   "completion_tokens": 6469,
+   "prompt_tokens": 253,
+   "total_tokens": 6722,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 6326,
+    "rejected_prediction_tokens": null,
+    "text_tokens": null
+   },
+   "prompt_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+ },
+ "error_400": {
+  "error": {
+   "message": "System message must be at the beginning.",
+   "type": "BadRequestError",
+   "param": null,
+   "code": 400
+  }
+ },
+ "answer_thinking_off": {
+  "id": "chatcmpl-x",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "logprobs": null,
+    "message": {
+     "content": "{\n  \"answer_type\": \"answer\",\n  \"answer\": \"Igglybuff is classified as a Normal/Fairy-type Pokémon in modern games. Prior to Generation VI, it was a Normal-type only.\",\n  \"value\": [\"Normal\", \"Fairy\"],\n  \"game_assumed\": [\"Pokémon Main Series (Generation VI onwards)\"],\n  \"assumptions\": [\n    \"Igglybuff's typing changed in Generation VI when the Fairy type was introduced. In Generations II through V, it was exclusively Normal.\"\n  ],\n  \"citations\": [],\n  \"confidence\": \"high\",\n  \"flags\": []\n}",
+     "refusal": null,
+     "role": "assistant",
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": null,
+     "reasoning": null
+    },
+    "stop_reason": null,
+    "token_ids": null,
+    "routed_experts": null,
+    "weight_versions": null
+   }
+  ],
+  "created": 0,
+  "model": "Qwen/Qwen3.5-9B",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.34.0-3262222b",
+  "usage": {
+   "completion_tokens": 6469,
+   "prompt_tokens": 253,
+   "total_tokens": 6722,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": null,
+    "audio_tokens": null,
+    "reasoning_tokens": 6326,
+    "rejected_prediction_tokens": null,
+    "text_tokens": null
+   },
+   "prompt_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "prompt_text": null,
+  "kv_transfer_params": null,
+  "ec_transfer_params": null,
+  "metrics": null
+ },
+ "_note": "Recorded on the M7 box (vLLM 0.34.0, Qwen3.5-9B, 2026-11-22) by temp_files/scripts/m7/extract_vllm_fixtures.py; answer_thinking_off is derived (reasoning null), no thinking-off call was kept in a run."
+}

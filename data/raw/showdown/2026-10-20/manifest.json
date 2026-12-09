@@ -1,0 +1,504 @@
+{
+  "source": "showdown",
+  "snapshot": "2026-10-20",
+  "created_at": "2026-10-21T07:24:20+00:00",
+  "licence": "MIT (Pokémon Showdown / pkmn data)",
+  "upstream": {
+    "npm_packages": {
+      "@pkmn/data": "0.10.11",
+      "@pkmn/dex": "0.10.11",
+      "@pkmn/dex-types": "0.10.11",
+      "@pkmn/types": "4.0.0"
+    },
+    "node": "v26.12.0"
+  },
+  "config": {
+    "enabled": true,
+    "gens": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "licence": "MIT (Pokémon Showdown / pkmn data)"
+  },
+  "stats": {
+    "gen1": {
+      "species": 151,
+      "moves": 165,
+      "abilities": 0,
+      "items": 9,
+      "types": 15,
+      "learnsets": 151
+    },
+    "gen2": {
+      "species": 251,
+      "moves": 267,
+      "abilities": 0,
+      "items": 62,
+      "types": 18,
+      "learnsets": 251
+    },
+    "gen3": {
+      "species": 392,
+      "moves": 370,
+      "abilities": 76,
+      "items": 106,
+      "types": 18,
+      "learnsets": 386
+    },
+    "gen4": {
+      "species": 526,
+      "moves": 483,
+      "abilities": 123,
+      "items": 210,
+      "types": 18,
+      "learnsets": 501
+    },
+    "gen5": {
+      "species": 694,
+      "moves": 575,
+      "abilities": 164,
+      "items": 239,
+      "types": 17,
+      "learnsets": 658
+    },
+    "gen6": {
+      "species": 834,
+      "moves": 634,
+      "abilities": 191,
+      "items": 284,
+      "types": 18,
+      "learnsets": 741
+    },
+    "gen7": {
+      "species": 984,
+      "moves": 725,
+      "abilities": 233,
+      "items": 339,
+      "types": 18,
+      "learnsets": 865
+    },
+    "gen8": {
+      "species": 771,
+      "moves": 665,
+      "abilities": 267,
+      "items": 354,
+      "types": 18,
+      "learnsets": 729
+    },
+    "gen9": {
+      "species": 876,
+      "moves": 685,
+      "abilities": 310,
+      "items": 249,
+      "types": 19,
+      "learnsets": 818
+    }
+  },
+  "totals": {
+    "files": 65,
+    "bytes": 34714118
+  },
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-15.8.1-arm64-arm-64bit"
+  },
+  "files": [
+    {
+      "path": "aliases.json",
+      "bytes": 142198,
+      "sha256": "d57139b0e67633ef9dfbc05f23514286e7f6fb51f1bf9005772639dbc57c513d",
+      "records": 2544
+    },
+    {
+      "path": "gen1/abilities.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "path": "gen1/items.json",
+      "bytes": 3863,
+      "sha256": "24014ff6fcc74a85e7aaf78f3688b0bee4b03dcf82daf7d66a9b9a6e0b1837e0",
+      "records": 9
+    },
+    {
+      "path": "gen1/learnsets.json",
+      "bytes": 237684,
+      "sha256": "436208255dbeb1664f244e278b74d6982c3faf1105f032d69d6c4b54e3b9f083",
+      "records": 151
+    },
+    {
+      "path": "gen1/moves.json",
+      "bytes": 140022,
+      "sha256": "2025ecc86c5b2d7f020f635ef446ad2f9dd8c4a64116dd19c6b59e82668a8909",
+      "records": 165
+    },
+    {
+      "path": "gen1/natures.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "path": "gen1/species.json",
+      "bytes": 134432,
+      "sha256": "d5f828259487fa3cb62a6af47978636feafae0e916e16fb1fd5ae5b7a8996771",
+      "records": 151
+    },
+    {
+      "path": "gen1/typechart.json",
+      "bytes": 3871,
+      "sha256": "18bee3768301131e031e0056a00f0fd90cba09b705159ea2e875859534dd851b",
+      "records": 15
+    },
+    {
+      "path": "gen2/abilities.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "path": "gen2/items.json",
+      "bytes": 26901,
+      "sha256": "4880c2ac6ac1204e83ae6657f6d0dc4ee70c6c475fec13aa9a2bed3fc418d26f",
+      "records": 62
+    },
+    {
+      "path": "gen2/learnsets.json",
+      "bytes": 347571,
+      "sha256": "25c3b9042b8e94a7cd746395756bb59b0b656fde8859d75c026c1feef528735b",
+      "records": 251
+    },
+    {
+      "path": "gen2/moves.json",
+      "bytes": 229110,
+      "sha256": "33efb05489e1da7a1b8bc7d584cf1050968bf819a1987ccfb105396f63095d02",
+      "records": 267
+    },
+    {
+      "path": "gen2/natures.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "path": "gen2/species.json",
+      "bytes": 226063,
+      "sha256": "488eef5bf55259d73f5fcc56e794e0b8a3598aeac3023dfe866881d50bb634e3",
+      "records": 251
+    },
+    {
+      "path": "gen2/typechart.json",
+      "bytes": 4591,
+      "sha256": "b7d2eed95385db74d294dae4a230bf67f1e7d340089f1c7318e16a92d15d1ce4",
+      "records": 18
+    },
+    {
+      "path": "gen3/abilities.json",
+      "bytes": 33810,
+      "sha256": "98887182952d946042e83e4cd6dbfa5185bfa624671d7289bd53d9c11f2ddc83",
+      "records": 76
+    },
+    {
+      "path": "gen3/items.json",
+      "bytes": 48846,
+      "sha256": "74d039faa481e3d9363ebe2b06f647d043fe1be8c29e10a379e4b5c1908e36c6",
+      "records": 106
+    },
+    {
+      "path": "gen3/learnsets.json",
+      "bytes": 2279201,
+      "sha256": "c3a31825b22211f588d7b969262a5f59f464e37f2558e0175a7121b2b3d9763c",
+      "records": 386
+    },
+    {
+      "path": "gen3/moves.json",
+      "bytes": 322373,
+      "sha256": "e0df4e9288df6e0cc471c93dd1e835ce8c392d9b44ab21c5d8a0bf79bcef0997",
+      "records": 370
+    },
+    {
+      "path": "gen3/natures.json",
+      "bytes": 6213,
+      "sha256": "61b09e8d94708f07389050a44d2f0e1ff8bb11d23f106bcb5160d575b866182f",
+      "records": 25
+    },
+    {
+      "path": "gen3/species.json",
+      "bytes": 359021,
+      "sha256": "bbbfb5d239977ebf84348067c8f3cd4fc2162bccf776e3019e40be05be5bc001",
+      "records": 392
+    },
+    {
+      "path": "gen3/typechart.json",
+      "bytes": 4605,
+      "sha256": "463badc1ea0ec01f9d084b8a31a33d6e5d0a84752753cfeea8094ef6bf8373f5",
+      "records": 18
+    },
+    {
+      "path": "gen4/abilities.json",
+      "bytes": 58102,
+      "sha256": "0f266ea80ae6ab0c117c98dcf225aff0de9f8e0626c4c63cbfd97ecb06ea1cb8",
+      "records": 123
+    },
+    {
+      "path": "gen4/items.json",
+      "bytes": 94256,
+      "sha256": "f9f72bf44794dff249979a5d726c13fb4ed050fa4b79c1c9476ade3376eca04f",
+      "records": 210
+    },
+    {
+      "path": "gen4/learnsets.json",
+      "bytes": 2822551,
+      "sha256": "af4bbc055a86c98d44d25d84ee4fbfda6f17797ed79f6adc56cf18e287b789c0",
+      "records": 501
+    },
+    {
+      "path": "gen4/moves.json",
+      "bytes": 429402,
+      "sha256": "910f7165ba557020e316e1f69b3bc88ce8a58e668d37b7aba4d5d6d096a08ea2",
+      "records": 483
+    },
+    {
+      "path": "gen4/natures.json",
+      "bytes": 6213,
+      "sha256": "61b09e8d94708f07389050a44d2f0e1ff8bb11d23f106bcb5160d575b866182f",
+      "records": 25
+    },
+    {
+      "path": "gen4/species.json",
+      "bytes": 488992,
+      "sha256": "6430377e8e71d99a27ae33716c54eee9ba66b8e49f033bd9c4b92991fedb02ab",
+      "records": 526
+    },
+    {
+      "path": "gen4/typechart.json",
+      "bytes": 4605,
+      "sha256": "463badc1ea0ec01f9d084b8a31a33d6e5d0a84752753cfeea8094ef6bf8373f5",
+      "records": 18
+    },
+    {
+      "path": "gen5/abilities.json",
+      "bytes": 80476,
+      "sha256": "82da532bed5e544f9fd2d80f25c7f6150ce4c84a9c6a51b3a193ab6b7d0a76c5",
+      "records": 164
+    },
+    {
+      "path": "gen5/items.json",
+      "bytes": 105771,
+      "sha256": "947d183ba6c8e5caf3c1940120092ea7156d3cd3974454cf53cbda434cae98e2",
+      "records": 239
+    },
+    {
+      "path": "gen5/learnsets.json",
+      "bytes": 3465804,
+      "sha256": "06b631967a927dc7357359bf61a4867431d67aba285c7c57de28b85fbc16f65c",
+      "records": 658
+    },
+    {
+      "path": "gen5/moves.json",
+      "bytes": 514992,
+      "sha256": "47a6eb149ef31e2fc41d26ef063cae8c63c650fb7bc3fa0a35230a5cd3bb3913",
+      "records": 575
+    },
+    {
+      "path": "gen5/natures.json",
+      "bytes": 6213,
+      "sha256": "61b09e8d94708f07389050a44d2f0e1ff8bb11d23f106bcb5160d575b866182f",
+      "records": 25
+    },
+    {
+      "path": "gen5/species.json",
+      "bytes": 658247,
+      "sha256": "13bef63863e196169dc38adc0c4c031cbf759f7934a168dd57a255fd7032b8cc",
+      "records": 694
+    },
+    {
+      "path": "gen5/typechart.json",
+      "bytes": 4593,
+      "sha256": "6bfb48a6426122215f5c821dcfba118052d5a69cdfa9a61e82a8d3a6b5f65cec",
+      "records": 17
+    },
+    {
+      "path": "gen6/abilities.json",
+      "bytes": 95394,
+      "sha256": "fab486ddb349f6dd12190a1a352933d4ba32d732ce8a897f7b7b1279b9ff32a3",
+      "records": 191
+    },
+    {
+      "path": "gen6/items.json",
+      "bytes": 128811,
+      "sha256": "8769af6b8389ab0d9523fc7647f17ab0d13dc1c6e951dae4cdb83c8c27888281",
+      "records": 284
+    },
+    {
+      "path": "gen6/learnsets.json",
+      "bytes": 3735966,
+      "sha256": "14b302d60eba6a9c6e4c1abe403c3a1fd702cb284db205130f84ffed9399d7cd",
+      "records": 741
+    },
+    {
+      "path": "gen6/moves.json",
+      "bytes": 575510,
+      "sha256": "de1e0ab626fb9da5f6557398a5f82f15fefb5f810cbeebd37d3f9ad3c97084a5",
+      "records": 634
+    },
+    {
+      "path": "gen6/natures.json",
+      "bytes": 6213,
+      "sha256": "61b09e8d94708f07389050a44d2f0e1ff8bb11d23f106bcb5160d575b866182f",
+      "records": 25
+    },
+    {
+      "path": "gen6/species.json",
+      "bytes": 808695,
+      "sha256": "ef18179864b85db4c178963349062dbaf0b191834a87f2d24c2d974603a7ba10",
+      "records": 834
+    },
+    {
+      "path": "gen6/typechart.json",
+      "bytes": 4922,
+      "sha256": "4fef2a6a98d304edfbf7b836c9703cb3479038593ec83304ae4da9ae5b104105",
+      "records": 18
+    },
+    {
+      "path": "gen7/abilities.json",
+      "bytes": 118161,
+      "sha256": "c96353bd2f46f8e311b06893dafe2fb0aef0dc6cd0a2b683a96e037ae1f2912f",
+      "records": 233
+    },
+    {
+      "path": "gen7/items.json",
+      "bytes": 154280,
+      "sha256": "a427cebb7c5acc26748d56bba511efe7fb9e4f6a807b16e123ff2121bc48e0dc",
+      "records": 339
+    },
+    {
+      "path": "gen7/learnsets.json",
+      "bytes": 4104714,
+      "sha256": "770fffd44c13d74de792ab95e2e05745f03edc99d73a731dd772936ae2667604",
+      "records": 865
+    },
+    {
+      "path": "gen7/moves.json",
+      "bytes": 655226,
+      "sha256": "8cdf7ee7ce0d77f212d65bf863c1a5878bb941148f0ddcd85f042cc0023f0413",
+      "records": 725
+    },
+    {
+      "path": "gen7/natures.json",
+      "bytes": 6213,
+      "sha256": "61b09e8d94708f07389050a44d2f0e1ff8bb11d23f106bcb5160d575b866182f",
+      "records": 25
+    },
+    {
+      "path": "gen7/species.json",
+      "bytes": 959854,
+      "sha256": "55c4d27103b1edcf10e04aa1d89a3e4eb2c7102701f6e62a788340a3e2e03d70",
+      "records": 984
+    },
+    {
+      "path": "gen7/typechart.json",
+      "bytes": 4922,
+      "sha256": "6ccc85df2746ad18cfc38223fdabb39ef2fae565cb45dc017c27e0828c1a6d9f",
+      "records": 18
+    },
+    {
+      "path": "gen8/abilities.json",
+      "bytes": 137726,
+      "sha256": "b2106f12a742cdd5fccb6ed95d5cbf8af0d6de07b74b53afb19c216e6e26a4bb",
+      "records": 267
+    },
+    {
+      "path": "gen8/items.json",
+      "bytes": 147026,
+      "sha256": "bf1284b05ea0707246858a319d859bea6b9f3ae95046a01f43679a25899c37fa",
+      "records": 354
+    },
+    {
+      "path": "gen8/learnsets.json",
+      "bytes": 3231170,
+      "sha256": "080acfe1737d578de283878dd9eb1490bb4f0b4856605e90a9c9dec762c5055d",
+      "records": 729
+    },
+    {
+      "path": "gen8/moves.json",
+      "bytes": 610741,
+      "sha256": "82b38d2e4a803a058e2faaa8e0374fff93fd8aec0946ec7fdafb3602608d66ff",
+      "records": 665
+    },
+    {
+      "path": "gen8/natures.json",
+      "bytes": 6213,
+      "sha256": "61b09e8d94708f07389050a44d2f0e1ff8bb11d23f106bcb5160d575b866182f",
+      "records": 25
+    },
+    {
+      "path": "gen8/species.json",
+      "bytes": 746229,
+      "sha256": "88458288cedbc81df83297978fbe7a03d5bb14e130d66e72a9251d8ce1c47114",
+      "records": 771
+    },
+    {
+      "path": "gen8/typechart.json",
+      "bytes": 4922,
+      "sha256": "6ccc85df2746ad18cfc38223fdabb39ef2fae565cb45dc017c27e0828c1a6d9f",
+      "records": 18
+    },
+    {
+      "path": "gen9/abilities.json",
+      "bytes": 162666,
+      "sha256": "0974aa291b4f3c50646667014d98376cbcd959c41a1fb744dd42a438cab067c0",
+      "records": 310
+    },
+    {
+      "path": "gen9/items.json",
+      "bytes": 111237,
+      "sha256": "07afedc266b59f81612624416594db47458362be1738360ff74056a99b23e80e",
+      "records": 249
+    },
+    {
+      "path": "gen9/learnsets.json",
+      "bytes": 3405444,
+      "sha256": "1b95bdb080a0062a56e9cc03c88e18e3d3071c5ba342544cea138db90f356834",
+      "records": 818
+    },
+    {
+      "path": "gen9/moves.json",
+      "bytes": 634387,
+      "sha256": "91036c56e2a3e0f891c87dfe75bef3a65bfc0df39719476fa73fb58c1ae1cc25",
+      "records": 685
+    },
+    {
+      "path": "gen9/natures.json",
+      "bytes": 6213,
+      "sha256": "61b09e8d94708f07389050a44d2f0e1ff8bb11d23f106bcb5160d575b866182f",
+      "records": 25
+    },
+    {
+      "path": "gen9/species.json",
+      "bytes": 854401,
+      "sha256": "e36fbe0ddd8d6696111f82828b96a24082169f27126fce60da980c41b11dc760",
+      "records": 876
+    },
+    {
+      "path": "gen9/typechart.json",
+      "bytes": 5197,
+      "sha256": "0eb54d205e80b033b1eba364e65d465a92fee100c94a74eb28203a40c2ab1456",
+      "records": 19
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1065,
+      "sha256": "2cbddf54998eb01fd70f3faeb2e78a44d9a14d0e90679690abf4a59ab9b44cab",
+      "records": 9
+    }
+  ]
+}

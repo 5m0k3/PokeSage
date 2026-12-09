@@ -1,0 +1,40 @@
+# Agent systems (roadmap sections 2, 9, 10.2). Starting values; set from pilot p95 times and record the reason.
+interaction_mode: benchmark   # benchmark: answer every relevant game | chat: ask "which game?"
+# The step budgets are the stop rule in benchmark mode; the wall clock is only a safety fuse, because queue and network
+# time on a hosted API vary between runs and must not decide which questions finish (roadmap 10.2, review 2026-11-13).
+budgets:
+  tool_calls: 8            # per question; malformed tool calls count too
+  repair_tool_calls: 2     # extra calls the critic may grant for missing evidence (+1 when none are left)
+  tool_cap: 12             # hard ceiling including repairs
+  specialist_turns: 3      # model turns per specialist, so a specialist that never calls a tool still stops
+  model_turns: 6           # S2a's ReAct loop
+  critic_loops: 2
+  wall_clock_s: 180        # fuse per question on CommandCode (set for GLM's 26 s calls; Luna's answer p95 is 7.5 s, re-set after the pilot)
+  tool_result_chars: 30000  # one tool result is cut above this (~7,500 tokens; a 7-parent search is ~5,100). Pilot
+                            # rule: revisit if more than 5% of results are cut (M4 plan)
+timeouts_s: {router: 45, planner: 45, specialist: 45, composer: 45, critic: 45}   # per node call, on CommandCode
+# Phase 1b (Japan, 2026-11-23): node = p99 x 1.5, wall = max(180, 4 x node) from the C = 48 sweep (p99 422.4 s).
+# Replaces timeouts_s and budgets.wall_clock_s when the client's thinking is on (settings.agents_for).
+thinking_on: {timeouts_s: {router: 634, planner: 634, specialist: 634, composer: 634, critic: 634}, wall_clock_s: 2536}
+# Phase 1b (Japan, 2026-11-23): node = p99 x 1.5, wall = max(180, 4 x node), measured under base-dev's full load (C = 48,
+# ~21 waiting): thinking-off p99 116.7 s over 47 calls -> 175 -> 180 s. Step 15's 48 s / 192 s came from the presence step's
+# half-load (~3 waiting) and timed out in base-dev's first minutes. Thinking off on vLLM queues behind thinking-on requests.
+# Applies only when the backend is vllm and thinking is off (settings.agents_for).
+vllm_off: {timeouts_s: {router: 180, planner: 180, specialist: 180, composer: 180, critic: 180}, wall_clock_s: 720}
+# which nodes run (ablations switch them off); prefetch = get_pokemon for named Pokémon before any LLM step.
+# S2 honours only router, planner, prefetch and critic; data/calc/knowledge/strategist are reserved for M6 ablations.
+nodes: {router: true, planner: true, prefetch: true, data: true, calc: true, knowledge: true, strategist: true, critic: true}
+# prompt name -> pinned version; loading a prompt whose file has another version is an error
+prompts:
+  answer_closed_book: 1.0.0
+  answer_with_context: 1.0.0
+  react_agent: 1.3.0   # 1.1.0: gen='all'; 1.2.0 plan 38: no answer tool, typed args, search first, cite exact ids; 1.3.0 C5 Q1: search_knowledge(games/gens) & attack_type='all' schema + get_usage fallback + return-JSON-directly cue
+  data_agent: 1.3.0   # 1.1.0: matchup via type_effectiveness; 1.2.0 plan 38: exact tool names, typed args; 1.3.0 C5 Q1: attack_type='all' + no memory fallback on tool fail
+  calc_agent: 1.2.0   # 1.1.0 plan 38: exact tool names, typed args; 1.2.0 C5 Q1: compute only for returned species forms
+  knowledge_agent: 1.2.0   # 1.1.0 plan 38: exact tool names, typed args; 1.2.0 C5 Q1: exact search_knowledge games=[...]/gens=[...] schema keys
+  strategist: 1.3.0   # 1.1.0: type_effectiveness; 1.2.0 plan 38: exact tool names, typed args; 1.3.0 C5 Q1: attack_type='all' + get_usage->search_knowledge fallback
+  composer: 1.2.0   # 1.2.0: grounding policy — checkable facts cited, explanations from known mechanics allowed (score-loss plan C2)
+  critic: 1.3.0   # 1.2.0: grounding policy; 1.3.0 C5 Q1: de-proceduralized framing (no Flag/Do-not-flag/Let-me-check triggers) + paraphrase allowance while keeping factual contradictions caught
+  router: 1.1.0   # 1.1.0 C5 Q1: tighten out_of_scope (named Pokémon/location/trainer class is in-scope) + suppress meta-commentary
+  planner: 1.1.0   # 1.1.0 C5 Q1: de-proceduralized Plan design framing to stop meta/rules leaks while keeping 100% schema_valid
+  judge: 1.1.0   # 1.1.0 (R3, 2026-11-26): premise note from the flag; key facts = what the question asks

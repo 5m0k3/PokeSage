@@ -1,0 +1,208 @@
+# Manual review of the largest merged pages (temp.md), applied on every `python -m pokesage.merge`.
+#
+# Patterns are fnmatch globs on the output path under data/merged/unstructured/ ("*" also crosses "/").
+# The first matching rule wins. Actions (pokesage/merge/review.py):
+#   drop            leave the page out
+#   extract_tables  tables of 5+ rows -> data/merged/structured/reference/<path>.csv, a pointer left in place
+#   drop_tables     remove tables of at least `min_rows` rows (default: every table), keep the prose
+#                   `sections: [...]` limits it to tables under those headings (and their subheadings)
+#   drop_sections   remove the listed `sections`: each heading and everything under it
+#   drop_dialogue   remove quoted in-game dialogue lines (TV show transcripts)
+#   prose_only      headings and paragraphs only (lists and tables removed)
+#   names_only      keep the intro and one "- #013 Weedle" line per Pokémon heading; optional `rename`, `title`
+#   tera_raids      keep the intro; the raid data is processed/serebii/tables/sv_tera_raids.csv
+#   keep            reviewed, no change
+#   exclude         kept on disk, tagged `use: exclude` (neither path); applied by merge/metadata.py
+# Rules for dossiers/* are applied by kb/dossiers.py when it writes them.
+# Comments give the temp.md row each rule comes from.
+
+rules:
+  # --- rows 1, 3, 4, 23, 28: redundant with structured tables (learnsets_by_game, moves_by_game, legends_za/)
+  - {match: mechanics/list-of-censored-words.md, action: drop}
+  - {match: games/*/movesetchange.md, action: drop}
+  - {match: games/heartgold-soulsilver/moveset.md, action: drop}
+  - {match: games/lets-go-pikachu-lets-go-eevee/movesetadditions.md, action: drop}
+  - {match: games/*/eggchange.md, action: drop}
+  - {match: games/*/neweggmoves.md, action: drop}
+  - {match: games/*/eggtmchange.md, action: drop}
+  - {match: games/*/updatedattacks.md, action: drop}
+  - {match: games/*/attacks.md, action: drop}
+  - {match: games/*/allattacks.md, action: drop}
+  - {match: games/champions/moves.md, action: drop}
+
+  # --- row 10: no strategy outside Smogon and the dossiers (StrategyWiki species strategies, "raising champions")
+  - {match: games/*/species-strategies-*.md, action: drop}
+  - {match: games/*/raising-champions.md, action: drop}
+
+  # --- rows 13, 14 (+ your question): dex lists are in dex_numbers, pokemon_by_gen, encounters, game_text
+  - {match: games/black-2-white-2/unovadex.md, action: drop}
+  - {match: games/black-white/unovadex.md, action: drop}
+  - {match: games/black-white/pokedex.md, action: drop}
+  - {match: games/brilliant-diamond-shining-pearl/sinnohpokedex.md, action: drop}
+  - {match: games/crystal/pokedex.md, action: drop}
+  - {match: games/diamond-pearl/pokedex-2.md, action: drop}
+  - {match: games/diamond-pearl/shinoudex.md, action: drop}
+  - {match: games/emerald/pokedex.md, action: drop}
+  - {match: games/firered-leafgreen/pokedex.md, action: drop}
+  - {match: games/heartgold-soulsilver/johtodex.md, action: drop}
+  - {match: games/heartgold-soulsilver/pokedex.md, action: drop}
+  - {match: games/legends-arceus/hisuipokedex.md, action: drop}
+  - {match: games/legends-za/pokedex.md, action: drop}
+  - {match: games/omega-ruby-alpha-sapphire/hoenndex.md, action: drop}
+  - {match: games/omega-ruby-alpha-sapphire/pokedex.md, action: drop}
+  - {match: games/platinum/nationaldex.md, action: drop}
+  - {match: games/platinum/sinnohdex.md, action: drop}
+  - {match: games/red-blue/pokedex.md, action: drop}
+  - {match: games/scarlet-violet/blueberrypokedex.md, action: drop}
+  - {match: games/scarlet-violet/kitakamipokedex.md, action: drop}
+  - {match: games/scarlet-violet/paldeapokedex.md, action: drop}
+  - {match: games/scarlet-violet/pokemonnotindex.md, action: drop}
+  - {match: games/sword-shield/galarpokedex.md, action: drop}
+  - {match: walkthroughs/red-blue/pokemon-red-version-and-pokemon-blue-version-walkthrough-pokedex.md, action: drop}
+  - {match: walkthroughs/x-y/kalos-*-dex.md, action: drop}
+
+  # --- your question on TMs: locations go into structured/battle/machines.csv (process/serebii.tm_tables)
+  - {match: games/*/tmhm.md, action: drop}
+  - {match: games/*/tm.md, action: drop}
+  - {match: games/*/tms.md, action: drop}
+
+  # --- rows 2, 6, 7-9, 15, 18-22, 26, 27: reshape
+  - {match: games/sword-shield/hometm.md, action: names_only, rename: excludedpokemon,
+     title: "Pokémon Sword & Shield - Pokémon not in the game (HOME transfer TMs only)"}
+  - {match: mechanics/list-of-nintendo-3ds-country-and-region-settings.md, action: drop_tables}
+  - {match: mechanics/geonet.md, action: drop_tables, min_rows: 100}
+  - {match: mechanics/easy-chat-system.md, action: prose_only}  # word lists lost their other-language columns
+  - {match: games/scarlet-violet/teraraidbattles-*star.md, action: tera_raids}
+  - {match: mechanics/research-task-legends-arceus.md, action: extract_tables}
+  - {match: games/*/items.md, action: extract_tables}
+  - {match: games/*/customisation.md, action: extract_tables}
+  - {match: games/sword-shield/maxraidbattledens.md, action: extract_tables}
+
+  # --- rows 12, 17, 22, 31: keep as is (22's table is fixed in kb/wikitext.render_table)
+  - {match: walkthroughs/legends-arceus/pokemon-legends-arceus-part-5.md, action: keep}
+  - {match: walkthroughs/the-crown-tundra/the-crown-tundra-part-2.md, action: keep}
+  - {match: mechanics/mission-legends-z-a.md, action: keep}  # games/legends-za/ before the 2026-10-26 snapshot
+  - {match: games/heartgold-soulsilver/pokewalker-area.md, action: keep}
+
+  # ===== rows 33-73 and the "additional things" (temp.md, second pass)
+
+  # --- rows 35, 61, 65 (+ the same layout on every type and move-category page): the big lists are in
+  #     moves_by_game (type, category, power per game) and pokemon_by_gen; their broken numbers ("340", "(max )")
+  #     are fixed in kb/expand.py, so the small tables kept read right
+  - {match: mechanics/physical-move.md, action: drop_sections, sections: ["List of moves"]}
+  - {match: mechanics/special-move.md, action: drop_sections, sections: ["List of moves"]}
+  - {match: mechanics/status-move.md, action: drop_sections, sections: ["List of moves"]}
+  - {match: mechanics/*-type.md, action: drop_tables, sections: ["Pokémon", "Moves"], min_rows: 20}
+  # --- row 73: the cells are fixed in kb/tables.py (Typetable, Statustable, Gentable); the full list is in abilities
+  - {match: mechanics/ability.md, action: drop_tables, sections: ["List of Abilities"]}
+  # --- row 49: header rowspans fixed in kb/wikitext; the two event tables go
+  - {match: mechanics/mark.md, action: drop_tables, sections: ["Poké Portal News events"]}
+  # --- rows 38, 43: translation tables / the Dream World ability list (hidden abilities are in pokemon_by_gen)
+  - {match: mechanics/text-entry.md, action: drop_tables}
+  - {match: games/black-white/dreamworldabilities.md, action: drop_tables}
+  # --- row 57
+  - {match: mechanics/pokemon-home.md, action: drop_sections, sections: ["Premium Plan pricing", "Version history"]}
+  # --- row 50: the show transcripts go, the description of each program stays (applied by kb/dossiers)
+  - {match: dossiers/location/tv-mauville.md, action: drop_dialogue}
+  # --- extra points 3, 4 and row 53: the tables are fixed in kb/tables.py (Lop/Petting, Hexlist), then extracted
+  - {match: mechanics/petting.md, action: extract_tables}
+  - {match: games/legends-za/list-of-items-by-pocket-in-pokemon-legends-z-a.md, action: extract_tables}
+  - {match: games/sword-shield/maxraidbattles.md, action: extract_tables}
+
+  # --- rows 37, 44, 45, 47, 48, 52, 55, 58, 60, 62, 67, 70, 72 (45 and 48 are fixed in process/serebii, htmlmd;
+  #     row 66, the Gen 4 Jirachi analysis, is now under the Gen 1-7 exclude rule below)
+  - {match: walkthroughs/sword-shield/pokemon-sword-and-shield-part-9.md, action: keep}
+  - {match: mechanics/task-legends-arceus.md, action: keep}
+  - {match: games/legends-arceus/movemastery.md, action: keep}
+  - {match: dossiers/location/mount-coronet.md, action: keep}
+  - {match: games/lets-go-pikachu-lets-go-eevee/mastertrainers.md, action: keep}
+  - {match: dossiers/location/join-avenue.md, action: keep}
+  - {match: games/black-2-white-2/joinavenue.md, action: keep}
+  - {match: walkthroughs/legends-arceus/pokemon-legends-arceus-requests-1-30.md, action: keep}
+  - {match: dossiers/location/johto-safari-zone.md, action: keep}
+  - {match: mechanics/days-of-the-week.md, action: keep}
+  - {match: dossiers/location/festival-plaza.md, action: keep}
+  - {match: mechanics/shiny-pokemon.md, action: keep}
+  - {match: mechanics/gift-pokemon.md, action: keep}
+  # row 68 (mechanics/festival-plaza): the same Bulbapedia page as its dossier; dropped with the other 12 such
+  # pages in merge/unstructured.py (DOSSIER_SOURCE)
+
+  # --- extra points 1, 2 (+ row 33) and the off-topic sweep: not what players ask about
+  # organised play: past online seasons' rulesets and eligible-Pokémon lists
+  - {match: mechanics/ranked-battles-*, action: drop}
+  - {match: mechanics/regulation-set*, action: drop}
+  - {match: mechanics/online-competitions-*, action: drop}
+  - {match: mechanics/friendly-competition.md, action: drop}
+  - {match: mechanics/live-competition.md, action: drop}
+  - {match: mechanics/download-rules.md, action: drop}
+  - {match: games/*/rankedbattle.md, action: drop}
+  - {match: games/*/onlinecompetitions.md, action: drop}
+  - {match: games/*/battlecompetitions.md, action: drop}
+  - {match: games/*/wificompetitions.md, action: drop}
+  - {match: games/*/downloadrules.md, action: drop}
+  - {match: games/legends-za/ranked-battles-*, action: drop}
+  # ROM internals: byte layouts and index tables for hackers
+  - {match: mechanics/*data-structure*, action: drop}
+  - {match: mechanics/*data-substructures*, action: drop}
+  - {match: mechanics/list-of-*-by-index-number-*, action: drop}
+  - {match: mechanics/index-number.md, action: drop}
+  - {match: mechanics/list-of-npc-s-pokemon-s-dvs-in-generation-ii.md, action: drop}
+  - {match: mechanics/rom-hacking.md, action: drop}
+  - {match: mechanics/color-palette-generations-iii.md, action: drop}
+  - {match: mechanics/list-of-environments-in-*, action: drop}
+  - {match: mechanics/pokedex-flags.md, action: drop}
+  # hardware, online services and credits
+  - {match: mechanics/game-boy-printer.md, action: drop}
+  - {match: mechanics/game-link-cable.md, action: drop}
+  - {match: mechanics/game-boy-advance-wireless-adapter.md, action: drop}
+  - {match: mechanics/mobile-game-boy-adapter.md, action: drop}
+  - {match: mechanics/mobile-system-gb.md, action: drop}
+  - {match: mechanics/nintendo-network.md, action: drop}
+  - {match: mechanics/nintendo-switch-online.md, action: drop}
+  - {match: mechanics/nintendo-wi-fi-connection.md, action: drop}
+  - {match: mechanics/pokemon-global-link.md, action: drop}
+  - {match: mechanics/spotpass.md, action: drop}
+  - {match: mechanics/streetpass.md, action: drop}
+  - {match: mechanics/software-region.md, action: drop}
+  - {match: mechanics/game-credits.md, action: drop}
+  - {match: mechanics/language-of-origin.md, action: drop}
+  - {match: games/*/globallink*.md, action: drop}
+  - {match: games/*/nintendoswitch.md, action: drop}
+  - {match: games/*/virtualconsole.md, action: drop}
+  - {match: games/*/demo.md, action: drop}
+  - {match: games/*/staff-of-*.md, action: drop}
+  # past event distributions (the Mystery Gift mechanic itself is explained in the game and mechanic pages)
+  - {match: games/*/wifievents.md, action: drop}
+  - {match: games/*/internetevents.md, action: drop}
+  - {match: games/*/mysterygift.md, action: drop}
+  - {match: games/*/qrevents.md, action: drop}
+  - {match: games/*/events.md, action: drop}
+  - {match: mechanics/wireless-event.md, action: drop}
+  - {match: mechanics/serial-code.md, action: drop}
+
+  # ===== `exclude`: kept on disk, tagged `use: exclude` (neither fine-tuning nor RAG) by merge/metadata.py
+  # (your list, 2026-10-26: sample teams and the Gen 1-7 analyses add little; Gen 8-9 and Champions stay)
+  - {match: strategy/smogon/teams/*, action: exclude}
+  - {match: "strategy/smogon/analyses/gen[1-7]/*", action: exclude}
+  # an audit log of Showdown/PokeAPI disagreements, not facts (also set in merge/metadata.CATALOG)
+  - {match: structured/conflicts.csv, action: exclude}
+
+  # ===== game, DLC and story pages (2026-10-26 snapshot): their big Pokémon/TM/item lists go to structured/reference/;
+  # what they add is also in structured/games/game_contents.csv (kb/overview.py). Prose and trainer teams stay.
+  - {match: "games/*/pokemon-*-version*.md", action: extract_tables}
+  - {match: "games/*/pokemon-*-and-*.md", action: extract_tables}
+  - {match: games/legends-arceus/pokemon-legends-arceus.md, action: extract_tables}
+  - {match: games/legends-za/pokemon-legends-z-a.md, action: extract_tables}
+  - {match: games/champions/pokemon-champions.md, action: extract_tables}
+  - {match: "games/*/the-teal-mask.md", action: extract_tables}
+  - {match: "games/*/the-indigo-disk.md", action: extract_tables}
+  - {match: "games/*/the-hidden-treasure-of-area-zero.md", action: extract_tables}
+  - {match: "games/*/mochi-mayhem.md", action: extract_tables}
+  - {match: "games/*/the-isle-of-armor.md", action: extract_tables}
+  - {match: "games/*/the-crown-tundra.md", action: extract_tables}
+  - {match: "games/*/pokemon-sword-and-shield-expansion-pass.md", action: extract_tables}
+  - {match: "games/*/mega-dimension.md", action: extract_tables}
+  - {match: "games/*/daybreak.md", action: extract_tables}
+  - {match: "games/*/delta-episode.md", action: extract_tables}
+  - {match: "games/*/looker-episode.md", action: extract_tables}
+  - {match: "games/*/episode-rr.md", action: extract_tables}

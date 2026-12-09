@@ -1,0 +1,2 @@
+# serve venv: vLLM + the harness, which runs next to the server (the project's deps come from pyproject.toml).
+vllm==0.34.0

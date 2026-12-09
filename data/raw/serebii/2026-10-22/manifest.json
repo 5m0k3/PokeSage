@@ -1,0 +1,231 @@
+{
+  "source": "serebii",
+  "snapshot": "2026-10-22",
+  "created_at": "2026-10-22T11:34:37+00:00",
+  "licence": "",
+  "upstream": {
+    "base_url": "https://www.serebii.net",
+    "fetched_on": "2026-10-22",
+    "note": "no revision ids or Last-Modified; each record carries the sha256 of its HTML"
+  },
+  "config": {
+    "enabled": true,
+    "base_url": "https://www.serebii.net",
+    "min_interval": 2.0,
+    "skip_patterns": [
+      "(?i)/(pics|videos?|wallpapers?|music|screenshots?|artwork)\\.shtml$"
+    ],
+    "hubs": [
+      {
+        "path": "/rb/",
+        "game": "red-blue",
+        "gen": 1,
+        "priority": "P1"
+      },
+      {
+        "path": "/yellow/",
+        "game": "yellow",
+        "gen": 1,
+        "priority": "P1"
+      },
+      {
+        "path": "/gs/",
+        "game": "gold-silver",
+        "gen": 2,
+        "priority": "P1"
+      },
+      {
+        "path": "/crystal/",
+        "game": "crystal",
+        "gen": 2,
+        "priority": "P1"
+      },
+      {
+        "path": "/rubysapphire/",
+        "game": "ruby-sapphire",
+        "gen": 3,
+        "priority": "P1"
+      },
+      {
+        "path": "/emerald/",
+        "game": "emerald",
+        "gen": 3,
+        "priority": "P1"
+      },
+      {
+        "path": "/fireredleafgreen/",
+        "game": "firered-leafgreen",
+        "gen": 3,
+        "priority": "P1"
+      },
+      {
+        "path": "/colosseum/",
+        "game": "colosseum",
+        "gen": 3,
+        "priority": "P1"
+      },
+      {
+        "path": "/xd/",
+        "game": "xd",
+        "gen": 3,
+        "priority": "P1"
+      },
+      {
+        "path": "/diamondpearl/",
+        "game": "diamond-pearl",
+        "gen": 4,
+        "priority": "P1"
+      },
+      {
+        "path": "/platinum/",
+        "game": "platinum",
+        "gen": 4,
+        "priority": "P1"
+      },
+      {
+        "path": "/heartgoldsoulsilver/",
+        "game": "heartgold-soulsilver",
+        "gen": 4,
+        "priority": "P1"
+      },
+      {
+        "path": "/blackwhite/",
+        "game": "black-white",
+        "gen": 5,
+        "priority": "P1"
+      },
+      {
+        "path": "/black2white2/",
+        "game": "black-2-white-2",
+        "gen": 5,
+        "priority": "P1"
+      },
+      {
+        "path": "/xy/",
+        "game": "x-y",
+        "gen": 6,
+        "priority": "P1"
+      },
+      {
+        "path": "/omegarubyalphasapphire/",
+        "game": "omega-ruby-alpha-sapphire",
+        "gen": 6,
+        "priority": "P1"
+      },
+      {
+        "path": "/sunmoon/",
+        "game": "sun-moon",
+        "gen": 7,
+        "priority": "P1"
+      },
+      {
+        "path": "/ultrasunultramoon/",
+        "game": "ultra-sun-ultra-moon",
+        "gen": 7,
+        "priority": "P1"
+      },
+      {
+        "path": "/letsgopikachueevee/",
+        "game": "lets-go-pikachu-lets-go-eevee",
+        "gen": 7,
+        "priority": "P1"
+      },
+      {
+        "path": "/swordshield/",
+        "game": "sword-shield",
+        "gen": 8,
+        "priority": "P1"
+      },
+      {
+        "path": "/brilliantdiamondshiningpearl/",
+        "game": "brilliant-diamond-shining-pearl",
+        "gen": 8,
+        "priority": "P1"
+      },
+      {
+        "path": "/legendsarceus/",
+        "game": "legends-arceus",
+        "gen": 8,
+        "priority": "P1"
+      },
+      {
+        "path": "/scarletviolet/",
+        "game": "scarlet-violet",
+        "gen": 9,
+        "priority": "P0"
+      },
+      {
+        "path": "/legendsz-a/",
+        "game": "legends-za",
+        "gen": 9,
+        "priority": "P0"
+      },
+      {
+        "path": "/pokemonchampions/",
+        "game": "champions",
+        "gen": 9,
+        "priority": "P0"
+      }
+    ],
+    "max_priority": "P1"
+  },
+  "stats": {
+    "game:black-2-white-2": 73,
+    "group:game_overview": 25,
+    "pages": 1421,
+    "group:reference": 1396,
+    "game:black-white": 88,
+    "game:brilliant-diamond-shining-pearl": 65,
+    "game:colosseum": 22,
+    "game:crystal": 27,
+    "game:diamond-pearl": 59,
+    "game:emerald": 50,
+    "game:firered-leafgreen": 34,
+    "game:gold-silver": 27,
+    "game:heartgold-soulsilver": 66,
+    "game:legends-arceus": 68,
+    "game:legends-za": 57,
+    "game:lets-go-pikachu-lets-go-eevee": 60,
+    "game:omega-ruby-alpha-sapphire": 79,
+    "game:platinum": 50,
+    "game:champions": 25,
+    "game:red-blue": 16,
+    "game:ruby-sapphire": 32,
+    "game:scarlet-violet": 121,
+    "game:sun-moon": 86,
+    "game:sword-shield": 118,
+    "game:ultra-sun-ultra-moon": 65,
+    "game:xd": 29,
+    "game:x-y": 88,
+    "game:yellow": 16,
+    "missing": 1,
+    "missing_urls": [
+      "https://www.serebii.net/sunmoon/trials.shtml"
+    ],
+    "skipped": 30,
+    "http_requests": 1397,
+    "http_cache_hits": 50
+  },
+  "totals": {
+    "files": 2,
+    "bytes": 152344045
+  },
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-15.8.1-arm64-arm-64bit"
+  },
+  "files": [
+    {
+      "path": "excluded.json",
+      "bytes": 4535,
+      "sha256": "a397501e6f0467da340419b44bfc146d7c1f282e021470003cbf047a86ec3136",
+      "records": 30
+    },
+    {
+      "path": "pages.jsonl",
+      "bytes": 152339510,
+      "sha256": "b6a8ea9a7fd9b9f79e610508477ab8a85e98e7ee6ba716824375e9ec687b61ee",
+      "records": 1421
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+#!/bin/sh
+# fake curl: -o FILE URL writes a placeholder (sha256 is checked by the fake sha256sum); other calls go to the real curl
+out=; prev=
+for a in "$@"; do [ "$prev" = -o ] && out=$a; prev=$a; done
+# -w '%{speed_download}' (setup's PyPI probe): real curl prints bytes/s as an integer, after the body
+# FAKEBOX_PYPI_BPS: one rate for every address, or per address "IP=BPS,IP=BPS" (others 30 MB/s)
+case "$*" in *speed_download*) echo "curl $*" >> "$FAKEBOX_CALLS"
+  ip=$(printf '%s\n' "$@" | sed -n 's/^files.pythonhosted.org:443://p'); bps=${FAKEBOX_PYPI_BPS:-30000000}
+  case $bps in *=*) bps=$(printf '%s\n' "$bps" | tr , '\n' | sed -n "s/^$ip=//p"); bps=${bps:-30000000} ;; esac
+  printf '%s' "$bps"; exit 0 ;; esac
+if [ -n "$out" ]; then echo "curl $*" >> "$FAKEBOX_CALLS"; echo "fake download" > "$out"; exit 0; fi
+exec /usr/bin/curl "$@"

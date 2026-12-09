@@ -1,0 +1,350 @@
+# =============================================================================
+# Phase 1 ingest config: WHAT to download. The code in pokesage/ingest/ is HOW.
+#
+# Why a config file instead of hard-coding? Two reasons from the project plan:
+#   1. Reproducibility: the manifest of every snapshot copies the config block
+#      that produced it, so anyone can re-run the exact same pull.
+#   2. Widening scope later (more games, more gens) should be a YAML edit,
+#      not a code change.
+#
+# The file is validated by pydantic models in pokesage/ingest/config.py, so a
+# typo like `prioirty:` fails loudly instead of being silently ignored.
+# =============================================================================
+
+# Every snapshot lands in data/raw/<source>/<snapshot_date>/ .
+# Leave null to use today's date; set e.g. "2026-10-20" to resume or re-create
+# a specific snapshot.
+snapshot: null
+
+# Seeds tagged with a priority above this are skipped (P0 < P1 < P2 < P3).
+max_priority: P1
+
+sources:
+  # ---------------------------------------------------------------------------
+  # PokeAPI: the cleanest structured Pokémon data there is (species, stats,
+  # learnsets per version group, encounters per route, items, flavour text).
+  # We take the CSVs straight from git, so the "version" is a commit hash.
+  # ---------------------------------------------------------------------------
+  pokeapi:
+    enabled: true
+    repo: https://github.com/PokeAPI/pokeapi.git
+    ref: master          # branch or full commit SHA. Pin a SHA to reproduce exactly.
+    paths: [data/v2/csv]
+    licence: "BSD-3-Clause (code); data compiled from the games, see repo README"
+
+  # ---------------------------------------------------------------------------
+  # Showdown data via @pkmn/dex + @pkmn/data (npm). This is the generation-
+  # correct view: Gen 1 Charizard has a single "Special" stat, Steel resists
+  # Ghost only up to Gen 5, etc. Exported to JSON per generation by a small
+  # Node script (pokesage/ingest/node/export_showdown.mjs).
+  # Package versions are pinned in pokesage/ingest/node/package.json.
+  # ---------------------------------------------------------------------------
+  showdown:
+    enabled: true
+    gens: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    licence: "MIT (Pokémon Showdown / pkmn data)"
+
+  # ---------------------------------------------------------------------------
+  # Smogon strategy data, as published by pkmn/smogon (the same files served at
+  # data.pkmn.cc). Analyses + sets are copyrighted by Smogon and contributors
+  # (research use only, don't redistribute); usage stats are public domain.
+  # ---------------------------------------------------------------------------
+  smogon:
+    enabled: true
+    repo: https://github.com/pkmn/smogon.git
+    ref: main
+    kinds: [analyses, sets, stats, teams, formats]
+    # All gens are cheap (~300 MB total); plan priority is P0 for gen 9, P1 rest.
+    gens: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    licence: "Analyses/sets (c) Smogon & contributors - research use only; usage stats public domain"
+
+  # ---------------------------------------------------------------------------
+  # Serebii.net: per-game reference pages (TM locations, trades, NPCs, legendaries,
+  # raids, mechanics of each game) and the newest games before PokeAPI has them.
+  # Plain HTML, no API: we crawl each game's hub page plus every page it links to
+  # inside its own folder (one level). Raw HTML is kept; Phase 2 extracts text.
+  # Skips its site-wide Pokédex (PokeAPI/Showdown have it) and media pages.
+  # ---------------------------------------------------------------------------
+  serebii:
+    enabled: true
+    base_url: https://www.serebii.net
+    min_interval: 2.0
+    skip_patterns:
+      - "(?i)/(pics|videos?|wallpapers?|music|screenshots?|artwork)\\.shtml$"
+    hubs:
+      - {path: /rb/, game: red-blue, gen: 1, priority: P1}
+      - {path: /yellow/, game: yellow, gen: 1, priority: P1}
+      - {path: /gs/, game: gold-silver, gen: 2, priority: P1}
+      - {path: /crystal/, game: crystal, gen: 2, priority: P1}
+      - {path: /rubysapphire/, game: ruby-sapphire, gen: 3, priority: P1}
+      - {path: /emerald/, game: emerald, gen: 3, priority: P1}
+      - {path: /fireredleafgreen/, game: firered-leafgreen, gen: 3, priority: P1}
+      - {path: /colosseum/, game: colosseum, gen: 3, priority: P1}
+      - {path: /xd/, game: xd, gen: 3, priority: P1}
+      - {path: /diamondpearl/, game: diamond-pearl, gen: 4, priority: P1}
+      - {path: /platinum/, game: platinum, gen: 4, priority: P1}
+      - {path: /heartgoldsoulsilver/, game: heartgold-soulsilver, gen: 4, priority: P1}
+      - {path: /blackwhite/, game: black-white, gen: 5, priority: P1}
+      - {path: /black2white2/, game: black-2-white-2, gen: 5, priority: P1}
+      - {path: /xy/, game: x-y, gen: 6, priority: P1}
+      - {path: /omegarubyalphasapphire/, game: omega-ruby-alpha-sapphire, gen: 6, priority: P1}
+      - {path: /sunmoon/, game: sun-moon, gen: 7, priority: P1}
+      - {path: /ultrasunultramoon/, game: ultra-sun-ultra-moon, gen: 7, priority: P1}
+      - {path: /letsgopikachueevee/, game: lets-go-pikachu-lets-go-eevee, gen: 7, priority: P1}
+      - {path: /swordshield/, game: sword-shield, gen: 8, priority: P1}
+      - {path: /brilliantdiamondshiningpearl/, game: brilliant-diamond-shining-pearl, gen: 8, priority: P1}
+      - {path: /legendsarceus/, game: legends-arceus, gen: 8, priority: P1}
+      - {path: /scarletviolet/, game: scarlet-violet, gen: 9, priority: P0}
+      - {path: /legendsz-a/, game: legends-za, gen: 9, priority: P0}
+      - {path: /pokemonchampions/, game: champions, gen: 9, priority: P0}
+
+  # ---------------------------------------------------------------------------
+  # Wikis (unstructured prose). All use the same MediaWiki API client.
+  #
+  # Seed kinds:
+  #   category: every page in a category (and sub-categories up to `depth`)
+  #   prefix:   every page whose title starts with `value` (walkthrough subpages)
+  #   titles:   an explicit list of page titles
+  # `group` and `game`/`gen` are tags copied onto every page the seed finds,
+  # so Phase 2 can filter and chunk by game without re-guessing.
+  # ---------------------------------------------------------------------------
+  wikis:
+    strategywiki:
+      enabled: true
+      api_url: https://strategywiki.org/w/api.php
+      page_url: https://strategywiki.org/wiki/
+      licence: "CC BY-SA 3.0"
+      seeds:
+        # Templates the processor expands to read trainer, wild-encounter and shop rows (added 2026-10-23).
+        - {kind: titles, value: ["Template:Pokemon/Trainer", "Template:Pokemon/Trainer row", "Template:Pokemon/Trainer row2",
+                                 "Template:Pokemon/Trainer mon", "Template:Pokemon/Wild", "Template:Pokemon/Wild header",
+                                 "Template:Pokemon/Wild row", "Template:Pokemon/Fishing", "Template:Pokemon/Fishing row",
+                                 "Template:Pokemon/Shop", "Template:Pokemon/New", "Template:Pokemon/P"], group: template, priority: P0}
+        - {kind: prefix, value: "Pokémon Red and Blue/", group: walkthrough, game: red-blue, gen: 1, priority: P0}
+        # StrategyWiki has no full Emerald walkthrough; Emerald shares most of
+        # its route with Ruby/Sapphire, so we take that and tag it honestly.
+        - {kind: prefix, value: "Pokémon Ruby and Sapphire/", group: walkthrough, game: ruby-sapphire, gen: 3, priority: P0}
+        - {kind: prefix, value: "Pokémon Emerald/", group: walkthrough, game: emerald, gen: 3, priority: P0}
+        - {kind: prefix, value: "Pokémon Scarlet and Violet/", group: walkthrough, game: scarlet-violet, gen: 9, priority: P0}
+        # --- P1: every other game StrategyWiki covers (added 2026-10-22) ---
+        - {kind: prefix, value: "Pokémon Yellow/", group: walkthrough, game: yellow, gen: 1, priority: P1}
+        - {kind: prefix, value: "Pokémon Gold and Silver/", group: walkthrough, game: gold-silver, gen: 2, priority: P1}
+        - {kind: prefix, value: "Pokémon Crystal/", group: walkthrough, game: crystal, gen: 2, priority: P1}
+        - {kind: prefix, value: "Pokémon FireRed and LeafGreen/", group: walkthrough, game: firered-leafgreen, gen: 3, priority: P1}
+        - {kind: prefix, value: "Pokémon Colosseum/", group: walkthrough, game: colosseum, gen: 3, priority: P1}
+        - {kind: prefix, value: "Pokémon XD: Gale of Darkness/", group: walkthrough, game: xd, gen: 3, priority: P1}
+        - {kind: prefix, value: "Pokémon Diamond and Pearl/", group: walkthrough, game: diamond-pearl, gen: 4, priority: P1}
+        - {kind: prefix, value: "Pokémon Platinum/", group: walkthrough, game: platinum, gen: 4, priority: P1}
+        - {kind: prefix, value: "Pokémon HeartGold and SoulSilver/", group: walkthrough, game: heartgold-soulsilver, gen: 4, priority: P1}
+        - {kind: prefix, value: "Pokémon Black and White/", group: walkthrough, game: black-white, gen: 5, priority: P1}
+        - {kind: prefix, value: "Pokémon Black 2 and White 2/", group: walkthrough, game: black-2-white-2, gen: 5, priority: P1}
+        - {kind: prefix, value: "Pokémon X and Y/", group: walkthrough, game: x-y, gen: 6, priority: P1}
+        - {kind: prefix, value: "Pokémon Omega Ruby and Alpha Sapphire/", group: walkthrough, game: omega-ruby-alpha-sapphire, gen: 6, priority: P1}
+        - {kind: prefix, value: "Pokémon Sun and Moon/", group: walkthrough, game: sun-moon, gen: 7, priority: P1}
+        - {kind: prefix, value: "Pokémon Ultra Sun and Ultra Moon/", group: walkthrough, game: ultra-sun-ultra-moon, gen: 7, priority: P1}
+        - {kind: prefix, value: "Pokémon: Let's Go, Pikachu! and Let's Go, Eevee!/", group: walkthrough, game: lets-go-pikachu-lets-go-eevee, gen: 7, priority: P1}
+        - {kind: prefix, value: "Pokémon Sword and Shield/", group: walkthrough, game: sword-shield, gen: 8, priority: P1}
+        - {kind: prefix, value: "Pokémon Brilliant Diamond and Shining Pearl/", group: walkthrough, game: brilliant-diamond-shining-pearl, gen: 8, priority: P1}
+        - {kind: prefix, value: "Pokémon Legends: Arceus/", group: walkthrough, game: legends-arceus, gen: 8, priority: P1}
+        - {kind: prefix, value: "Pokémon Legends: Z-A/", group: walkthrough, game: legends-za, gen: 9, priority: P1}
+
+    fandom:
+      enabled: true
+      api_url: https://pokemon.fandom.com/api.php
+      page_url: https://pokemon.fandom.com/wiki/
+      licence: "CC BY-SA 3.0"
+      # Drop list from the plan's Bulbapedia filter: anime, manga, TCG, episodes...
+      exclude_patterns:
+        - "(?i)episode"
+        - "(?i)transcript"
+        - "(?i)\\(anime\\)"
+        - "(?i)manga"
+        - "(?i)trading card|\\bTCG\\b"
+        - "(?i)detective pikachu"
+        - "(?i)artwork|sprites|images"
+      seeds:
+        # --- P0: walkthrough + mechanics for the three first-pass games ---
+        - {kind: prefix, value: "Pokémon Red Version and Pokémon Blue Version/", group: walkthrough, game: red-blue, gen: 1, priority: P0}
+        - {kind: titles, value: ["Pokémon Red Version and Pokémon Blue Version", "Pokémon Emerald Version", "Pokémon Scarlet and Pokémon Violet"], group: game_overview, priority: P0}
+        - {kind: category, value: "Game mechanics", depth: 1, group: mechanics, priority: P0}
+        - {kind: category, value: "Status conditions", depth: 0, group: mechanics, priority: P0}
+        - {kind: category, value: "Kanto Routes", depth: 0, group: location, game: red-blue, gen: 1, priority: P0}
+        - {kind: category, value: "Hoenn locations", depth: 1, group: location, gen: 3, priority: P0}
+        - {kind: category, value: "Paldea locations", depth: 0, group: location, game: scarlet-violet, gen: 9, priority: P0}
+        - {kind: category, value: "Paldea Gyms", depth: 0, group: location, game: scarlet-violet, gen: 9, priority: P0}
+        # --- P1: walkthroughs for every other game Fandom covers (added 2026-10-21).
+        # Game ids follow PokeAPI's version-group names. Several are partial on
+        # Fandom itself (e.g. Sun/Moon is one page); see docs/progress.md.
+        - {kind: prefix, value: "Pokémon Yellow Version: Special Pikachu Edition/Walkthrough", group: walkthrough, game: yellow, gen: 1, priority: P1}
+        - {kind: prefix, value: "Pokémon Ruby Version and Pokémon Sapphire Version/Walkthrough", group: walkthrough, game: ruby-sapphire, gen: 3, priority: P1}
+        - {kind: prefix, value: "Pokémon FireRed Version and Pokémon LeafGreen Version/Walkthrough", group: walkthrough, game: firered-leafgreen, gen: 3, priority: P1}
+        - {kind: prefix, value: "Pokémon Diamond Version and Pokémon Pearl Version/Walkthrough", group: walkthrough, game: diamond-pearl, gen: 4, priority: P1}
+        - {kind: prefix, value: "Pokémon Platinum Version/Walkthrough", group: walkthrough, game: platinum, gen: 4, priority: P1}
+        - {kind: prefix, value: "Pokémon HeartGold Version and Pokémon SoulSilver Version/Walkthrough", group: walkthrough, game: heartgold-soulsilver, gen: 4, priority: P1}
+        - {kind: prefix, value: "Pokémon Black Version and Pokémon White Version/Walkthrough", group: walkthrough, game: black-white, gen: 5, priority: P1}
+        - {kind: prefix, value: "Pokémon X and Pokémon Y/Walkthrough", group: walkthrough, game: x-y, gen: 6, priority: P1}
+        - {kind: prefix, value: "Pokémon Omega Ruby and Alpha Sapphire/Walkthrough", group: walkthrough, game: omega-ruby-alpha-sapphire, gen: 6, priority: P1}
+        - {kind: prefix, value: "Pokémon Sun and Pokémon Moon/Walkthrough", group: walkthrough, game: sun-moon, gen: 7, priority: P1}
+        # Legends: Z-A: the only open walkthrough found, plus its plot page and DLC.
+        - {kind: prefix, value: "Pokémon Legends: Z-A/", group: walkthrough, game: legends-za, gen: 9, priority: P1}
+        - {kind: titles, value: ["Pokémon Legends: Z-A", "Pokémon Legends: Z-A – Mega Dimension"], group: game_overview, game: legends-za, gen: 9, priority: P1}
+        # --- P1: everything else useful for lore / effects questions ---
+        - {kind: category, value: "Game locations", depth: 1, group: location, priority: P1}
+        - {kind: category, value: "Items", depth: 0, group: item, priority: P1}
+        - {kind: category, value: "Abilities", depth: 0, group: ability, priority: P1}
+        - {kind: category, value: "Moves", depth: 0, group: move, priority: P1}
+        - {kind: category, value: "Generation I Pokémon", depth: 0, group: species, gen: 1, priority: P1}
+        - {kind: category, value: "Generation II Pokémon", depth: 0, group: species, gen: 2, priority: P1}
+        - {kind: category, value: "Generation III Pokémon", depth: 0, group: species, gen: 3, priority: P1}
+        - {kind: category, value: "Generation IV Pokémon", depth: 0, group: species, gen: 4, priority: P1}
+        - {kind: category, value: "Generation V Pokémon", depth: 0, group: species, gen: 5, priority: P1}
+        - {kind: category, value: "Generation VI Pokémon", depth: 0, group: species, gen: 6, priority: P1}
+        - {kind: category, value: "Generation VII Pokémon", depth: 0, group: species, gen: 7, priority: P1}
+        - {kind: category, value: "Generation VIII Pokémon", depth: 0, group: species, gen: 8, priority: P1}
+        - {kind: category, value: "Generation IX Pokémon", depth: 0, group: species, gen: 9, priority: P1}
+
+    # Bulbapedia: the plan's first choice. On 2026-10-20 its API showed a
+    # Cloudflare check to curl but answered Python `requests` normally (same
+    # honest User-Agent; nothing is evaded). If the check appears, PoliteSession
+    # raises BlockedError and the run stops - we never try to get around it.
+    # Licence is NC-SA: research use only, never redistribute the raw text.
+    bulbapedia:
+      enabled: true
+      api_url: https://bulbapedia.bulbagarden.net/w/api.php
+      page_url: https://bulbapedia.bulbagarden.net/wiki/
+      licence: "CC BY-NC-SA 2.5 - research use only, don't redistribute raw text"
+      exclude_patterns:
+        - "(?i)\\(anime\\)|\\(manga\\)|\\(TCG\\)|\\(Adventures\\)"
+        # "episode" is for anime episodes; the game stories Delta Episode, Looker Episode and Episode RR stay (2026-10-26)
+        - "(?i)(?<!delta )(?<!looker )episode(?! rr\\b)|anime|manga|trading card game|\\bTCG\\b|merchandise"
+        - "(?i)sprites|images|artwork|navigation templates"
+        # Game-category noise (added 2026-10-26): soundtracks, credits, demos, books, cheat devices, event archives
+        - "(?i)super music collection|sounds collection|^staff of |\\bdemo\\b|demo version|making-of|quiz encyclopedia|pokesav|^poké portal news/|official wi-fi competitions|^online competitions in|sepultura|pokémon pikachu 2"
+      seeds:
+        # --- P0: the three first-pass walkthroughs + mechanics + their regions ---
+        # Walkthroughs live in the "Walkthrough:" namespace (id 108; the client
+        # resolves it). The old "Appendix:" titles only redirect here now.
+        # Teal Mask / Indigo Disk are subpages of the Scarlet/Violet walkthrough.
+        - {kind: prefix, value: "Walkthrough:Pokémon Red and Blue", group: walkthrough, game: red-blue, gen: 1, priority: P0}
+        - {kind: prefix, value: "Walkthrough:Pokémon Yellow", group: walkthrough, game: yellow, gen: 1, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Gold and Silver", group: walkthrough, game: gold-silver, gen: 2, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Crystal", group: walkthrough, game: crystal, gen: 2, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Ruby and Sapphire", group: walkthrough, game: ruby-sapphire, gen: 3, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Emerald", group: walkthrough, game: emerald, gen: 3, priority: P0}
+        - {kind: prefix, value: "Walkthrough:Pokémon FireRed and LeafGreen", group: walkthrough, game: firered-leafgreen, gen: 3, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Colosseum", group: walkthrough, game: colosseum, gen: 3, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon XD", group: walkthrough, game: xd, gen: 3, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Diamond and Pearl", group: walkthrough, game: diamond-pearl, gen: 4, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Platinum", group: walkthrough, game: platinum, gen: 4, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon HeartGold and SoulSilver", group: walkthrough, game: heartgold-soulsilver, gen: 4, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Black and White", group: walkthrough, game: black-white, gen: 5, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Black 2 and White 2", group: walkthrough, game: black-2-white-2, gen: 5, priority: P1}
+        # Full "Pokémon X and Y": the shorter "Pokémon X" would also match "Pokémon XD".
+        - {kind: prefix, value: "Walkthrough:Pokémon X and Y", group: walkthrough, game: x-y, gen: 6, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Omega Ruby and Alpha Sapphire", group: walkthrough, game: omega-ruby-alpha-sapphire, gen: 6, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Sun and Moon", group: walkthrough, game: sun-moon, gen: 7, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Ultra Sun and Ultra Moon", group: walkthrough, game: ultra-sun-ultra-moon, gen: 7, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon: Let's Go, Pikachu! and Let's Go, Eevee!", group: walkthrough, game: lets-go-pikachu-lets-go-eevee, gen: 7, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Sword and Shield", group: walkthrough, game: sword-shield, gen: 8, priority: P1}
+        - {kind: prefix, value: "Walkthrough:The Isle of Armor", group: walkthrough, game: the-isle-of-armor, gen: 8, priority: P1}
+        - {kind: prefix, value: "Walkthrough:The Crown Tundra", group: walkthrough, game: the-crown-tundra, gen: 8, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Brilliant Diamond and Shining Pearl", group: walkthrough, game: brilliant-diamond-shining-pearl, gen: 8, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Legends: Arceus", group: walkthrough, game: legends-arceus, gen: 8, priority: P1}
+        - {kind: prefix, value: "Walkthrough:Pokémon Scarlet and Violet", group: walkthrough, game: scarlet-violet, gen: 9, priority: P0}
+        - {kind: prefix, value: "Walkthrough:Pokémon Legends: Z-A", group: walkthrough, game: legends-za, gen: 9, priority: P1}
+        # Useful NPCs: one page per NPC type answers "where is the Move Reminder in X?"
+        - {kind: titles, value: ["Move Reminder", "Move Deleter", "Name Rater", "Move Tutor", "In-game trade", "Pokémon Day Care", "Pokémon Nursery", "Pokémon Center", "Poké Mart", "Effort values", "Individual values"], group: npc, priority: P0}
+        # Each game's own category (added 2026-10-26): its game page, DLC pages (The Teal Mask, The Isle of Armor, ...),
+        # story pages (Delta Episode, Daybreak, Mochi Mayhem) and system pages (Herba Mystica, Totem Pokémon). Only
+        # Legends: Z-A's category was seeded before, so the other games' DLC and story pages were missing.
+        - {kind: category, value: "Pokémon Red and Blue", depth: 0, group: game_overview, game: red-blue, gen: 1, priority: P1}
+        - {kind: category, value: "Pokémon Yellow", depth: 0, group: game_overview, game: yellow, gen: 1, priority: P1}
+        - {kind: category, value: "Pokémon Gold and Silver", depth: 0, group: game_overview, game: gold-silver, gen: 2, priority: P1}
+        - {kind: category, value: "Pokémon Crystal", depth: 0, group: game_overview, game: crystal, gen: 2, priority: P1}
+        - {kind: category, value: "Pokémon Ruby and Sapphire", depth: 0, group: game_overview, game: ruby-sapphire, gen: 3, priority: P1}
+        - {kind: category, value: "Pokémon Emerald", depth: 0, group: game_overview, game: emerald, gen: 3, priority: P1}
+        - {kind: category, value: "Pokémon FireRed and LeafGreen", depth: 0, group: game_overview, game: firered-leafgreen, gen: 3, priority: P1}
+        - {kind: category, value: "Pokémon Diamond and Pearl", depth: 0, group: game_overview, game: diamond-pearl, gen: 4, priority: P1}
+        - {kind: category, value: "Pokémon Platinum", depth: 0, group: game_overview, game: platinum, gen: 4, priority: P1}
+        - {kind: category, value: "Pokémon HeartGold and SoulSilver", depth: 0, group: game_overview, game: heartgold-soulsilver, gen: 4, priority: P1}
+        - {kind: category, value: "Pokémon Black and White", depth: 0, group: game_overview, game: black-white, gen: 5, priority: P1}
+        - {kind: category, value: "Pokémon Black 2 and White 2", depth: 0, group: game_overview, game: black-2-white-2, gen: 5, priority: P1}
+        - {kind: category, value: "Pokémon X and Y", depth: 0, group: game_overview, game: x-y, gen: 6, priority: P1}
+        - {kind: category, value: "Pokémon Omega Ruby and Alpha Sapphire", depth: 0, group: game_overview, game: omega-ruby-alpha-sapphire, gen: 6, priority: P1}
+        - {kind: category, value: "Pokémon Sun and Moon", depth: 0, group: game_overview, game: sun-moon, gen: 7, priority: P1}
+        - {kind: category, value: "Pokémon Ultra Sun and Ultra Moon", depth: 0, group: game_overview, game: ultra-sun-ultra-moon, gen: 7, priority: P1}
+        - {kind: category, value: "Pokémon: Let's Go, Pikachu! and Let's Go, Eevee!", depth: 0, group: game_overview, game: lets-go-pikachu-lets-go-eevee, gen: 7, priority: P1}
+        - {kind: category, value: "Pokémon Sword and Shield", depth: 0, group: game_overview, game: sword-shield, gen: 8, priority: P1}
+        - {kind: category, value: "Pokémon Brilliant Diamond and Shining Pearl", depth: 0, group: game_overview, game: brilliant-diamond-shining-pearl, gen: 8, priority: P1}
+        - {kind: category, value: "Pokémon Legends: Arceus", depth: 0, group: game_overview, game: legends-arceus, gen: 8, priority: P1}
+        - {kind: category, value: "Pokémon Scarlet and Violet", depth: 0, group: game_overview, game: scarlet-violet, gen: 9, priority: P1}
+        - {kind: category, value: "Pokémon Champions", depth: 0, group: game_overview, game: champions, gen: 9, priority: P1}
+        # Story characters who don't battle (Professor Turo, Briar, Rose, the Legends casts): character dossiers
+        # (kb/dossiers.py). Spin-off-only characters are skipped by the dossier spec, as for trainers.
+        - {kind: category, value: "Characters by game", depth: 1, group: character, priority: P1}
+        # Trainer classes (Ace Trainer, Hiker): documents in characters/trainer-classes/.
+        - {kind: category, value: "Trainer classes", depth: 1, group: trainer_class, priority: P1}
+        # Legends: Z-A: no structured source has it yet, so take its locations and game pages.
+        - {kind: category, value: "Legends: Z-A locations", depth: 0, group: location, game: legends-za, gen: 9, priority: P1}
+        - {kind: category, value: "Pokémon Legends: Z-A", depth: 0, group: game_overview, game: legends-za, gen: 9, priority: P1}
+        - {kind: category, value: "Game mechanics", depth: 1, group: mechanics, priority: P0}
+        - {kind: category, value: "Kanto locations", depth: 0, group: location, gen: 1, priority: P0}
+        - {kind: category, value: "Hoenn locations", depth: 0, group: location, gen: 3, priority: P0}
+        - {kind: category, value: "Paldea locations", depth: 0, group: location, game: scarlet-violet, gen: 9, priority: P0}
+        # --- P1: item and ability effect pages, all other locations ---
+        - {kind: category, value: "Abilities", depth: 0, group: ability, priority: P1}
+        - {kind: category, value: "Items", depth: 0, group: item, priority: P1}
+        - {kind: category, value: "Locations", depth: 1, group: location, priority: P1}
+        # --- P1: entity pages for the Phase 2 dossiers (added 2026-10-22) ---
+        # Species pages are ~100 KB each (learnset tables), so 50-page batches come back
+        # in several parts; the client merges them.
+        - {kind: category, value: "Generation I Pokémon", depth: 0, group: species, gen: 1, priority: P1}
+        - {kind: category, value: "Generation II Pokémon", depth: 0, group: species, gen: 2, priority: P1}
+        - {kind: category, value: "Generation III Pokémon", depth: 0, group: species, gen: 3, priority: P1}
+        - {kind: category, value: "Generation IV Pokémon", depth: 0, group: species, gen: 4, priority: P1}
+        - {kind: category, value: "Generation V Pokémon", depth: 0, group: species, gen: 5, priority: P1}
+        - {kind: category, value: "Generation VI Pokémon", depth: 0, group: species, gen: 6, priority: P1}
+        - {kind: category, value: "Generation VII Pokémon", depth: 0, group: species, gen: 7, priority: P1}
+        - {kind: category, value: "Generation VIII Pokémon", depth: 0, group: species, gen: 8, priority: P1}
+        - {kind: category, value: "Generation IX Pokémon", depth: 0, group: species, gen: 9, priority: P1}
+        - {kind: category, value: "Moves by generation", depth: 1, group: move, priority: P1}
+        # Templates the move dossiers read (added 2026-10-23): the move infobox's own rules (range
+        # diagram, availability lines) and the "Variations of the move" navboxes.
+        - {kind: titles, value: ["Template:MoveInfobox"], group: template, priority: P1}
+        - {kind: category, value: "Move navigation templates", depth: 0, namespaces: [10], group: template, priority: P1}
+        # Templates the location and walkthrough documents expand (added 2026-10-23): wild-encounter rows
+        # (one Catch/entry* per game, each with its own version and time/weather columns), trainer rows,
+        # item lists and shops. The processor fills them with each row's values instead of guessing columns.
+        - {kind: category, value: "Catch templates", depth: 0, namespaces: [10], group: template, priority: P1}
+        - {kind: titles, value: ["Template:Trainerentry", "Template:Trainerentry/Pokémon", "Template:Trainerheader", "Template:Trainerfooter", "Template:Trainerdiv",
+                                 "Template:Itemlist", "Template:Itlisth", "Template:Itlistfoot", "Template:Shopitem",
+                                 "Template:Shoprow", "Template:Shop", "Template:Shopfooter"], group: template, priority: P1}
+        # More data-table templates found by the location template inventory (added 2026-10-23, round 2):
+        # clothing/decoration/prize shops, Pokéwalker areas, move tutors, Safari Zone, Frontier prints,
+        # Elite Four lists, and inline game-name templates ({{game2|Gold|Silver|Crystal}}).
+        - {kind: titles, value: ["Template:Fashion/s2", "Template:Fashion/l2", "Template:Fashion/l", "Template:Fashion/footer",
+                                 "Template:Fashion/header", "Template:Clothing/l", "Template:Clothing/8/header",
+                                 "Template:Clothing/header", "Template:Clothing/footer", "Template:Shopdec", "Template:Shopmon",
+                                 "Template:PokéWalkerarea", "Template:PokéWalkerarea/h", "Template:PokéWalkeritem",
+                                 "Template:PokéWalkeritem/h", "Template:PokéWalkeritem/TM", "Template:Tutormv", "Template:Tutormv/header",
+                                 "Template:Movelist", "Template:Movelist/battle", "Template:Movelist/category",
+                                 "Template:Movelist/contest-hearts", "Template:Movelist/contest-jam", "Template:Movelist/battle-head",
+                                 "Template:Movelist/battle-foot", "Template:Movelist/category/shadow", "Template:Movelist/category-foot",
+                                 "Template:Movelist/category-head", "Template:Movelist/category-head/shadow", "Template:Routelist",
+                                 "Template:JohtoSafariZoneB1", "Template:JohtoSafariZoneB2", "Template:JohtoSafariZone/h",
+                                 "Template:Print", "Template:Elt", "Template:Elt/h", "Template:Eltb", "Template:Eltb2", "Template:Elt2",
+                                 "Template:Game2", "Template:Game3", "Template:2v2", "Template:3v2",
+                                 "Template:Trainerentry/suffix", "Template:Trainerentry/master", "Template:Itemlist/2",
+                                 "Template:Itemlist/3", "Template:Itemlist/4", "Template:Itemlist/5", "Template:Itemlist/6",
+                                 "Template:Itemlist/7", "Template:Itemlist/8", "Template:Gdis", "Template:TMtable/row",
+                                 "Template:TMtable/header", "Template:HMtable/row", "Template:HMtable/header"], group: template, priority: P1}
+        # Trainers: spin-off versions like "Allister (Masters)" are kept raw and skipped by the dossier builder.
+        - {kind: category, value: "Gym Leaders", depth: 0, group: trainer, priority: P1}
+        - {kind: category, value: "Elite Four Trainers", depth: 0, group: trainer, priority: P1}
+        - {kind: category, value: "Champions", depth: 0, group: trainer, priority: P1}
+        - {kind: category, value: "Rival characters", depth: 0, group: trainer, priority: P1}
+        - {kind: category, value: "Villainous team leaders", depth: 0, group: trainer, priority: P1}
+        - {kind: category, value: "Admins", depth: 0, group: trainer, priority: P1}
+        - {kind: category, value: "Frontier Brains", depth: 0, group: trainer, priority: P1}
+        - {kind: category, value: "Trial Captains", depth: 0, group: trainer, priority: P1}
+        - {kind: category, value: "Island Kahunas", depth: 0, group: trainer, priority: P1}

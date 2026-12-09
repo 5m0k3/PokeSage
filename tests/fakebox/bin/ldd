@@ -1,0 +1,10 @@
+#!/bin/sh
+# Fake ldd (fake box), strict: the real `ldd --version` (Ubuntu 24.04, glibc 2.39; a bash script) prints 5 lines in
+# separate writes, so `ldd --version | head -1` under pipefail dies of SIGPIPE (rc 141): it killed setup.sh on Japan
+# m:39312, 2026-11-23. The pause makes the late writes deterministic.
+echo "ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39"
+sleep 0.2
+echo "Copyright (C) 2024 Free Software Foundation, Inc."
+echo "This is free software; see the source for copying conditions.  There is NO"
+echo "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+echo "Written by Roland McGrath and Ulrich Drepper."

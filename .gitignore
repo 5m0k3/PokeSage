@@ -1,0 +1,74 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Data: raw snapshots are reproducible from code + manifests, and some sources
+# (Smogon analyses, wiki text) must not be redistributed. Commit manifests only.
+data/raw/**
+!data/raw/.gitkeep
+!data/raw/*/
+!data/raw/*/*/
+!data/raw/*/*/manifest.json
+data/cache/
+data/processed/*
+!data/processed/.gitkeep
+# The merged corpus is rebuilt by `python -m pokesage.merge`; only its READMEs and manifests are committed.
+data/merged/**
+!data/merged/*/
+!data/merged/*/README.md
+!data/merged/*/manifest.json
+# The unstructured manifest is 4 MB of per-file hashes; index.jsonl already lists the files.
+data/merged/unstructured/manifest.json
+# RAG chunks: wiki-derived text, rebuilt by `python -m pokesage.kb.chunks` (docs/chunking.md)
+data/index/
+# Downloaded tokenizer files (R5), fetched by pokesage/finetune/tokenizer.py
+data/models/
+
+
+# Frozen eval questions: wiki-derived (research-only licence), rebuilt from data/synth/eval_gen
+data/eval/*.jsonl
+data/eval/labels/
+data/eval/v3/
+
+
+.env
+.DS_Store
+*.egg-info/
+
+# Dataset A generation output: rebuilt by `python -m pokesage.synth` (docs/dataset_a.md)
+data/synth/
+
+# Personal editor/assistant settings
+.claude/
+.vscode/
+
+# Scripts and tests that are not part of the end-to-end flow (one-off analysis, the outside-embedding workaround,
+# Dataset A wave babysitting). Why each was moved and how to restore it: docs/progress.md
+/temp_files
+
+# Embedding artefacts (zips sent to / received from the embedding machine)
+/dist
+
+# Agent and eval runs: manifest, results, traces, ledgers (rebuilt by running)
+/runs
+
+# DuckDB store, rebuilt by `python -m pokesage.kb.duck build` (roadmap M1)
+data/kb/
+/notebooks
+
+# M7 box (scripts/m7): outputs, phase markers, box-only tools and venvs
+/out/
+/state/
+/.m7tools/
+/.venv-serve/
+/.venv-train/
+
+# written into the GPU bundle by scripts/m7/bundle.sh
+GIT_SHA
+
+# deal watcher log (scripts/m7/deal_watch.py), local only
+logs/

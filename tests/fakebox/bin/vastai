@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "vastai $*" >> "$FAKEBOX_CALLS"

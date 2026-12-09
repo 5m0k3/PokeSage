@@ -1,0 +1,12 @@
+# Eval harness (roadmap M2).
+splits: {dev: data/eval/dev.jsonl, test: data/eval/test.jsonl,
+         adversarial: data/eval/adversarial.jsonl,      # hand-written traps (roadmap 9.13): reported, never a gate or tuned on
+         out_of_scope: data/eval/out_of_scope.jsonl,    # 20 non-Pokemon questions for the router's out-of-scope metrics
+         dev3: data/eval/v3/dev.jsonl, test3: data/eval/v3/test.jsonl,   # eval v3 (R3, plan 36; docs/eval_v3.md)
+         calib3: data/synth/eval_gen3/calib.jsonl}      # R3's one calibration read (E7/E18), before the freeze
+# tool-computed gold, kept out of the frozen eval files; one map by row id (v2 and v3 share 16 code ids with equal gold,
+# checked 2026-11-25; data.gold() raises if a shared id ever differs). A missing file is skipped (v3 before freeze).
+gold_tools: [data/eval/gold_tools.jsonl, data/synth/eval_v3/gold_tools.jsonl, data/eval/v3/gold_tools.jsonl]
+judge_alias: pokesage-judge
+bootstrap_samples: 10000
+report_dir: runs
